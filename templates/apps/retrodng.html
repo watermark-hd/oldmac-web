@@ -1,0 +1,325 @@
+{% extends "base.html" %}
+
+{% block title %}{% if lang == 'en' %}{{ app.name_en }} – {{ app.platform_en }}{% else %}{{ app.name }} – {{ app.platform }}{% endif %}{% endblock %}
+
+{% block content %}
+
+  <a class="back-link" href="{{ url_for('top', lang=lang) }}">
+    &laquo; {% if lang == 'en' %}Back to Applications{% else %}アプリ一覧に戻る{% endif %}
+  </a>
+
+  <h1>RetroDNG</h1>
+  <div>
+    <span class="platform-badge">{% if lang == 'en' %}{{ app.platform_en }}{% else %}{{ app.platform }}{% endif %}</span>
+    <span class="app-card-status source-status">{% if lang == 'en' %}Source Available{% else %}ソース公開中{% endif %}</span>
+  </div>
+
+  {% if lang == 'en' %}
+  <div class="tabs">
+    <input type="radio" name="tabset" id="tab-overview" class="tab-input" checked>
+    <label for="tab-overview" class="tab-label">Overview</label>
+    <input type="radio" name="tabset" id="tab-tech" class="tab-input">
+    <label for="tab-tech" class="tab-label">Technical Info</label>
+
+    <div id="panel-overview" class="tab-panel">
+    <p>
+      A small app for PowerMac G4s, iBook G4s and other Macs on Tiger, that turns RAW files from current
+      cameras into DNGs. Camera Raw in Photoshop CS2/CS4 doesn't know cameras made after it, so it can't open
+      their RAW files &mdash; but it can open a DNG. Convert first, then develop in the Photoshop you already have.
+    </p>
+    <ul>
+      <li>The original RAW is only read, never changed.</li>
+      <li>Sensor values go into the DNG as they are (Fujifilm X-Trans is the one exception, see below).</li>
+      <li>It can add Camera Raw starting settings that roughly match your camera's picture style.</li>
+      <li>Up to 10 files at a time, to go easy on an old Mac.</li>
+    </ul>
+
+    <div class="download-box">
+      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug) }}">Download RetroDNG.zip</a>
+      <div class="meta">Downloads so far: {{ download_count }}</div>
+      {% if updated_at %}<div class="meta">Last updated: {{ updated_at }}{% if app.version %} (v{{ app.version }}){% endif %}</div>{% endif %}
+      <div class="meta"><a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">Source code on GitHub</a></div>
+      <div class="meta">Note: Tiger's stock Safari/curl can't verify today's HTTPS certificates, so downloading here directly can fail. We recommend <a href="{{ url_for('app_detail', lang=lang, slug='aquafox-ja') }}">Aquafox</a> &mdash; the PowerPC-era browser we make a Japanese language pack for &mdash; which handles modern HTTPS fine. Failing that, fetch the file on a modern machine and copy it over.</div>
+    </div>
+
+    {% if app.changelog %}
+    <h2>Changelog</h2>
+    <ul>
+      {% for entry in app.changelog %}
+      <li><strong>{{ entry.date }}</strong> &mdash; {{ entry.note_en }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <h2>Requirements</h2>
+    <ul>
+      <li>Mac OS X 10.4 Tiger or 10.5 Leopard on a PowerPC Mac. Checked on an iBook G4 and a PowerMac G4.</li>
+      <li>Intel Macs on 10.4&ndash;10.6 should run it through Rosetta, but that hasn't been tested.</li>
+      <li>More memory helps: high-resolution cameras and Nikon HE files use a lot of it.</li>
+    </ul>
+
+    <h2>Using It</h2>
+    <p>
+      <strong>Heads-up: the app's interface is in Japanese only for now.</strong> The window is simple, so the
+      button names are given below with their English meaning.
+    </p>
+    <ol>
+      <li>Unzip <code>RetroDNG.zip</code> and copy <code>RetroDNG</code> anywhere you like (the Applications folder, for example).</li>
+      <li>Add RAW files with 「ファイルを選択…」 (Choose Files), 「フォルダを選択…」 (Choose Folder), or by dragging them onto the window.</li>
+      <li>Pick a save location, speed and look if you want to, then press 「変換」 (Convert). A progress bar and elapsed seconds are shown.</li>
+    </ol>
+    <p>
+      With no save location chosen, the DNG goes next to the original RAW. If a DNG with the same name already
+      exists, nothing is overwritten &mdash; the new one is saved as <code>name-1.dng</code> and so on.
+    </p>
+    <p>
+      <strong>Speed:</strong> Gentle uses about 40% of the CPU (good while you're doing other things), Normal about
+      60%, and Fast has no limit.
+    </p>
+
+    <h2>The "look" setting</h2>
+    <p>
+      Opened as-is, a RAW looks dark and flat, because the camera's own picture style isn't applied. With the
+      「カメラの設定に近い初期値を付ける」 checkbox on (it is by default), RetroDNG reads the camera's
+      setting &mdash; Canon Picture Style, Nikon Picture Control, Fujifilm Film Simulation, and "Standard" for
+      everything else &mdash; and writes Camera Raw starting values for brightness, contrast, saturation and the
+      tone curve into the DNG.
+    </p>
+    <p>
+      The image data itself is never touched. Choose "Camera Raw Defaults" in Camera Raw and you're back to the
+      plain file. Each maker's processing is secret, so this is a close combination of settings, not an exact copy.
+    </p>
+
+    <h2>Cameras checked</h2>
+    <p>
+      Canon 5D Mark II, 80D, R5 (RAW/cRAW), R6 Mark II, R50 / Nikon D850, Z8, Z9 (lossless/HE), Zf /
+      Sony &alpha;1 (compressed/lossless), &alpha;7 IV, &alpha;7R V, &alpha;6700 / Fujifilm X-T5, X100VI, GFX100S /
+      OM System OM-1 Mark II, OM-3, E-M1 Mark III / Panasonic GH7, S5 II, S1R II / Pentax K-3 Mark III (PEF/DNG) /
+      Ricoh GR IIIx / Leica Q2 / Hasselblad X2D / Sigma fp. Most other cameras convert fine too.
+    </p>
+
+    <h2>Known Limitations</h2>
+    <ul>
+      <li>Nikon HE / HE* files use 400&ndash;500MB of memory while converting, so they're slow on a Mac with little RAM.</li>
+      <li>Not supported: Canon sRAW/mRAW, Nikon M/S-size RAW, monochrome-only cameras, Sigma Foveon, Fuji SuperCCD.</li>
+      <li>Always keep your original RAW files.</li>
+    </ul>
+
+    <p class="credit">
+      Free software under the GNU GPL version 2 or later, provided with no warranty. RAW decoding uses
+      <a href="https://www.libraw.org/" target="_blank" rel="noopener noreferrer">LibRaw</a> under the LGPL 2.1; the
+      license texts are in the zip, and the full source (including the modified LibRaw) is on GitHub.
+    </p>
+    </div>
+
+    <div id="panel-tech" class="tab-panel">
+    <p>
+      RetroDNG is two parts: a command-line conversion engine in C/C++ built on a development snapshot of
+      LibRaw (roughly 0.23.0, picked for its support of the newest cameras), and a small Cocoa GUI on top,
+      built in code with no nib and only Tiger-era APIs. The DNG it writes sticks to tags from DNG 1.1, so the
+      old Camera Raw in CS2 and CS4 can read it.
+    </p>
+
+    <h3>Two ways of writing the DNG</h3>
+    <p>
+      For almost every camera (Bayer sensors), the sensor values go into the DNG untouched &mdash; not a single
+      value changes, and the test suite checks that pixel by pixel against the original RAW. Fujifilm X-Trans is
+      different: old Camera Raw can't read that sensor layout at all, so those files become a "linear DNG", with
+      only the color interpolation done (a weighted average of nearby same-color pixels). No tone curve,
+      sharpening, noise reduction or color tweaks. To stay fast and small on a G4, this interpolation is simpler
+      than LibRaw's high-quality one, so fine detail comes out slightly softer.
+    </p>
+
+    <h3>Memory: one row at a time</h3>
+    <p>
+      Both paths write the DNG out row by row straight from the RAW data, so memory use is basically just the RAW
+      data itself (2 bytes per pixel). Nothing holds a full RGB image in memory.
+    </p>
+
+    <h3>Limiting the CPU on a single-core G4</h3>
+    <p>
+      The Gentle and Normal speeds work by running the conversion in a child process and pausing and resuming it
+      in short slices with SIGSTOP and SIGCONT. Crude, but it works on Tiger without any special scheduler support,
+      and it keeps the Mac usable while a batch runs.
+    </p>
+
+    <h3>Bugs and lessons along the way</h3>
+    <div class="tech-note">
+      <strong>LibRaw had big-endian bugs that only show up on PowerPC.</strong> Nikon HE and newer Panasonic RW2
+      files decoded wrongly on a PowerPC Mac, because parts of LibRaw assumed a little-endian CPU. Both are fixed
+      with small patches kept in the repository, and the conversion output on Intel and PowerPC is now
+      byte-for-byte identical.
+    </div>
+    <div class="tech-note">
+      <strong>Two compilers in one app.</strong> LibRaw is modern C++ and needs GCC 14, while a Cocoa GUI on Tiger
+      has to be built with Apple's gcc-4.0 from Xcode 2.5. The engine is built with GCC 14 and links its C++ runtime
+      statically, so the finished app runs on a Mac that doesn't have GCC 14 installed.
+    </div>
+    <div class="tech-note">
+      <strong>A progress bar that actually moves.</strong> The engine reports progress stage by stage, based on how
+      much of the RAW data has been read. Nikon HE decompression used to sit silent for a long time, so a third
+      LibRaw patch makes it report progress while it unpacks.
+    </div>
+    <div class="tech-note">
+      <strong>Tested on 31 camera models on an iBook G4,</strong> using sample files from
+      <a href="https://raw.pixls.us/" target="_blank" rel="noopener noreferrer">raw.pixls.us</a> (CC0). The "look"
+      starting values were checked by opening the DNGs in Camera Raw in Photoshop CS2.
+    </div>
+
+    <p class="credit">
+      Full source code is on <a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>.
+    </p>
+    </div>
+  </div>
+  {% else %}
+  <div class="tabs">
+    <input type="radio" name="tabset" id="tab-overview" class="tab-input" checked>
+    <label for="tab-overview" class="tab-label">概要</label>
+    <input type="radio" name="tabset" id="tab-tech" class="tab-input">
+    <label for="tab-tech" class="tab-label">技術情報</label>
+
+    <div id="panel-overview" class="tab-panel">
+    <p>
+      PowerMac G4やiBook G4などTigerのMacで、最新のカメラのRAWをDNGに変換する小さなアプリです。
+      Photoshop CS2/CS4のCamera Rawは、自分より後に出たカメラを知らないので、そのRAWを開けません。
+      でもDNGなら開けます。先に変換しておけば、手元のPhotoshopでそのまま現像できます。
+    </p>
+    <ul>
+      <li>元のRAWファイルは読み取るだけで、変更しません。</li>
+      <li>センサーの値は変えずにDNGに入れます(富士フイルムのX-Transだけは例外です。下を参照)。</li>
+      <li>カメラの仕上がり設定(ピクチャースタイルなど)に近い、Camera Rawの初期値を付けられます。</li>
+      <li>一度に変換できるのは10枚まで(古いMacに負担をかけないため)。</li>
+    </ul>
+
+    <div class="download-box">
+      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug) }}">RetroDNG.zip をダウンロード</a>
+      <div class="meta">これまでのダウンロード数: {{ download_count }}</div>
+      {% if updated_at %}<div class="meta">最終更新日: {{ updated_at }}{% if app.version %}（v{{ app.version }}）{% endif %}</div>{% endif %}
+      <div class="meta"><a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">GitHubでソースコードを見る</a></div>
+      <div class="meta">※ Tiger標準のSafari/curlは現代のHTTPS証明書を検証できないため、ここから直接ダウンロードできない場合があります。当サイトでは <a href="{{ url_for('app_detail', lang=lang, slug='aquafox-ja') }}">Aquafox</a>（当サイトが日本語化パックを配布しているPowerPC向けブラウザ）をおすすめします。現代のHTTPSも普通に扱えます。難しい場合は、現代のMacで取得してからコピーしてください。</div>
+    </div>
+
+    {% if app.changelog %}
+    <h2>更新履歴</h2>
+    <ul>
+      {% for entry in app.changelog %}
+      <li><strong>{{ entry.date }}</strong> &mdash; {{ entry.note }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <h2>動作環境</h2>
+    <ul>
+      <li>Mac OS X 10.4 Tiger / 10.5 LeopardのPowerPC Mac。iBook G4とPowerMac G4で動作を確認しています。</li>
+      <li>Intel Macの10.4〜10.6でも、Rosetta経由で動く見込みですが、未確認です。</li>
+      <li>メモリは多いほど快適です(高画素機やNikon HEは多く使います)。</li>
+    </ul>
+
+    <h2>使い方</h2>
+    <ol>
+      <li><code>RetroDNG.zip</code>を展開して、「RetroDNG」を「アプリケーション」フォルダなど好きな場所にコピーします。</li>
+      <li>「ファイルを選択…」「フォルダを選択…」、またはウインドウへのドラッグ&amp;ドロップでRAWを追加します。</li>
+      <li>必要なら保存先・処理速度・仕上がりを選んで、「変換」を押します。進み具合のバーと経過秒数が表示されます。</li>
+    </ol>
+    <p>
+      保存先を選ばなければ、元のRAWと同じフォルダに.dngができます。同じ名前のDNGがあるときは上書きせず、
+      <code>名前-1.dng</code>のように別の名前で保存します。
+    </p>
+    <p>
+      <strong>処理速度:</strong> Gentleは CPU を約40%だけ使います(ほかの作業をしながら変換するとき)。Normalは約60%、
+      Fastは制限なしです。
+    </p>
+
+    <h2>仕上がり(Camera Rawの初期設定)</h2>
+    <p>
+      RAWをそのまま開くと、カメラ側の仕上がり設定が反映されないので、暗く地味な画像に見えます。
+      「カメラの設定に近い初期値を付ける」にチェックを入れておくと(最初から入っています)、カメラの設定
+      (キヤノンのピクチャースタイル、ニコンのピクチャーコントロール、富士フイルムのフィルムシミュレーション。
+      ほかのメーカーは「標準」相当)を読み取って、近い明るさ・コントラスト・彩度・トーンカーブを初期値として
+      DNGに書き添えます。
+    </p>
+    <p>
+      画像のデータそのものには手を加えません。Camera Rawで「Camera Rawの初期設定」を選べば、いつでも素の状態から
+      編集できます。各社の仕上がり処理の中身は公開されていないので、正確な再現ではなく「近い調整値の組み合わせ」です。
+    </p>
+
+    <h2>確認済みの機種</h2>
+    <p>
+      Canon 5D Mark II・80D・R5(RAW/cRAW)・R6 Mark II・R50 / Nikon D850・Z8・Z9(ロスレス/HE)・Zf /
+      Sony α1(圧縮/ロスレス)・α7 IV・α7R V・α6700 / Fujifilm X-T5・X100VI・GFX100S /
+      OM System OM-1 Mark II・OM-3・E-M1 Mark III / Panasonic GH7・S5 II・S1R II / Pentax K-3 Mark III(PEF/DNG) /
+      Ricoh GR IIIx / Leica Q2 / Hasselblad X2D / Sigma fp。このほかの機種も、多くはそのまま変換できます。
+    </p>
+
+    <h2>ご注意</h2>
+    <ul>
+      <li>Nikon HE / HE*は変換中に400〜500MBのメモリを使うため、メモリの少ないMacでは時間がかかります。</li>
+      <li>未対応: Canon sRAW/mRAW、Nikonの M/S サイズRAW、モノクロ専用機、SigmaのFoveon、Fuji SuperCCD。</li>
+      <li>大切な写真は、元のRAWも必ず残しておいてください。</li>
+    </ul>
+
+    <p class="credit">
+      GNU GPL バージョン2以降で配布しているフリーソフトウェアです。無保証です。RAWの解読には
+      <a href="https://www.libraw.org/" target="_blank" rel="noopener noreferrer">LibRaw</a>をLGPL 2.1の条件で使っています。
+      ライセンスの全文はzipに入っていて、改変したLibRawを含むソースコードはGitHubで公開しています。
+    </p>
+    </div>
+
+    <div id="panel-tech" class="tab-panel">
+    <p>
+      RetroDNGは2つの部品でできています。C/C++で書いたコマンドラインの変換エンジン(最新機種への対応を優先して、
+      LibRawの開発版、0.23.0相当を使っています)と、その上に載せた小さなCocoaのGUIです。GUIはnibを使わずコードで組み、
+      TigerのAPIだけを使っています。書き出すDNGはDNG 1.1の範囲のタグだけを使うので、CS2やCS4の古いCamera Rawでも読めます。
+    </p>
+
+    <h3>DNGの書き出し方は2通り</h3>
+    <p>
+      ほとんどの機種(ベイヤー配列のセンサー)は、センサーの値を1つも変えずにDNGに入れます。テストでは、元のRAWと
+      1画素ずつ一致するかを確かめています。富士フイルムのX-Transだけは別で、古いCamera Rawはその配列を扱えないため、
+      色補間(周りの同じ色の画素の重み付き平均)だけを行った「リニアDNG」にします。トーンカーブ・シャープ・ノイズ除去・
+      色の味付けは一切しません。G4での速さとメモリを優先した簡単な補間なので、LibRawの高画質な補間より、細部がわずかに
+      柔らかくなります。
+    </p>
+
+    <h3>メモリは1行ずつ</h3>
+    <p>
+      どちらの方式も、RAWデータから1行ずつDNGに書き出すので、使うメモリはほぼRAWデータの大きさ(2バイト×画素数)だけです。
+      フルカラーの画像を丸ごとメモリに持つことはありません。
+    </p>
+
+    <h3>シングルコアのG4でCPUを抑える</h3>
+    <p>
+      GentleとNormalの速度は、変換を子プロセスで動かし、SIGSTOPとSIGCONTで細かく止めたり動かしたりして実現しています。
+      原始的なやり方ですが、Tigerで特別な仕組みがなくても動き、変換中もMacを普通に使えます。
+    </p>
+
+    <h3>ハマった点</h3>
+    <div class="tech-note">
+      <strong>LibRawに、PowerPCでだけ出る不具合があった。</strong> Nikon HEと新しいPanasonicのRW2が、PowerPCのMacでは
+      正しく読めませんでした。LibRawの一部が、CPUのバイトの並び順(エンディアン)をIntel側の前提で書いていたためです。
+      どちらも小さなパッチで直してリポジトリに置いてあり、今はIntelとPowerPCで変換結果がバイト単位で一致します。
+    </div>
+    <div class="tech-note">
+      <strong>1つのアプリに2つのコンパイラ。</strong> LibRawは新しいC++なのでGCC 14が要りますが、TigerのCocoa GUIは
+      Xcode 2.5のAppleのgcc-4.0でしかビルドできません。変換エンジンをGCC 14でビルドし、C++のランタイムを静的リンクして
+      いるので、できあがったアプリはGCC 14の入っていないMacでも動きます。
+    </div>
+    <div class="tech-note">
+      <strong>ちゃんと進む進捗バー。</strong> 変換エンジンは、RAWデータをどこまで読んだかを元に、工程ごとに進み具合を
+      報告します。Nikon HEは展開中に長いこと無反応だったので、3つ目のLibRawパッチで、展開中も進み具合を出すようにしました。
+    </div>
+    <div class="tech-note">
+      <strong>iBook G4で31機種のテストに合格。</strong> サンプルには<a href="https://raw.pixls.us/" target="_blank" rel="noopener noreferrer">raw.pixls.us</a>
+      (CC0)のファイルを使っています。仕上がりの初期値は、Photoshop CS2のCamera RawでDNGを開いて読み込まれることを確認しました。
+    </div>
+
+    <p class="credit">
+      ソースコードは<a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>にあります。
+    </p>
+    </div>
+  </div>
+  {% endif %}
+
+  {% include "partials/feedback_form.html" %}
+
+{% endblock %}
