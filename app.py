@@ -589,6 +589,7 @@ def sitemap():
         "/ja/apps/kodama/", "/en/apps/kodama/",
         "/ja/apps/tiger-quicklook/", "/en/apps/tiger-quicklook/",
         "/ja/apps/retrocert/", "/en/apps/retrocert/",
+        "/ja/apps/retrodng/", "/en/apps/retrodng/",
         "/ja/apps/ppc-trackpad-scroll/", "/en/apps/ppc-trackpad-scroll/",
         "/ja/apps/advisor/", "/en/apps/advisor/",
         "/ja/articles/why-old-macs/", "/en/articles/why-old-macs/",

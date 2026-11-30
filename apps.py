@@ -545,6 +545,28 @@ APPS = [
         ],
     },
     {
+        "slug": "retrodng",
+        "name": "RetroDNG",
+        "name_en": "RetroDNG",
+        "tagline": "最新カメラのRAWを、Tiger/PowerPC MacのPhotoshop CS2/CS4(Camera Raw)で開けるDNGに変換するアプリ",
+        "tagline_en": "Converts RAW files from current cameras into DNGs that Camera Raw in Photoshop CS2/CS4 can open on a Tiger-era PowerPC Mac.",
+        "platform": "PowerPC Mac (Tiger/Leopard) 向け",
+        "platform_en": "For PowerPC Macs (Tiger/Leopard)",
+        "filename": "RetroDNG.zip",
+        "version": "1.0d3",
+        "github_url": "https://github.com/watermark-hd/RetroDNG",
+        "category": "app",
+        "comment": "新しいカメラで撮ったRAWを、G4のPhotoshop CS2で現像したかったんです。古いCamera Rawは新しい機種のRAWを知らないので、それなら古いCamera Rawでも読めるDNGにしてしまえばいい、と思って作りました。",
+        "comment_en": "I wanted to develop RAW files from new cameras in Photoshop CS2 on a G4. Old Camera Raw doesn't know the newer cameras, so I figured: just turn them into DNGs that old Camera Raw can read.",
+        "changelog": [
+            {
+                "date": "2026-11-30",
+                "note": "初版公開(1.0d3)。最新カメラのRAWを、Photoshop CS2/CS4のCamera Rawで開けるDNGに変換します。元のRAWは変更せず、センサーの値もそのまま入れます(富士フイルムX-Transだけは色補間を行います)。カメラの仕上がり設定に近いCamera Rawの初期値を付けることもできます。iBook G4で31機種のテストに合格しています",
+                "note_en": "First public release (1.0d3). Converts RAW files from current cameras into DNGs that Camera Raw in Photoshop CS2/CS4 can open. The original RAW is never modified, and sensor values go into the DNG unchanged (Fujifilm X-Trans is the one exception: it gets demosaiced). It can also add Camera Raw starting settings that roughly match the camera's own picture style. Passed tests with 31 camera models on an iBook G4.",
+            },
+        ],
+    },
+    {
         "slug": "mac-snow-leopard-linux",
         "name": "Mac OSX Snow Leopard風 Linux",
         "name_en": "Mac OS X Snow Leopard-inspired Linux",
