@@ -59,18 +59,18 @@
     </ul>
 
     <h2>Using It</h2>
-    <p>
-      <strong>Heads-up: the app's interface is in Japanese only for now.</strong> The window is simple, so the
-      button names are given below with their English meaning.
-    </p>
     <ol>
       <li>Unzip <code>RetroDNG.zip</code> and copy <code>RetroDNG</code> anywhere you like (the Applications folder, for example).</li>
-      <li>Add RAW files with 「ファイルを選択…」 (Choose Files), 「フォルダを選択…」 (Choose Folder), or by dragging them onto the window.</li>
-      <li>Pick a save location, speed and look if you want to, then press 「変換」 (Convert). A progress bar and elapsed seconds are shown.</li>
+      <li>Click "Add&hellip;" and choose RAW files or a folder of them, or drag them onto the window. "Remove from List" (or the delete key) takes files back out.</li>
+      <li>Pick a save location, speed and look if you want to, then click "Convert". A progress bar and elapsed seconds are shown.</li>
     </ol>
     <p>
-      With no save location chosen, the DNG goes next to the original RAW. If a DNG with the same name already
-      exists, nothing is overwritten &mdash; the new one is saved as <code>name-1.dng</code> and so on.
+      Unless you choose a folder with "Change&hellip;", each DNG is saved next to its original RAW. If a DNG with the
+      same name already exists, nothing is overwritten &mdash; the new one is saved as <code>name-1.dng</code> and so on.
+    </p>
+    <p>
+      The app shows Japanese if your Mac's language is Japanese, and English otherwise. The zip includes a
+      "Read Me First" in both languages.
     </p>
     <p>
       <strong>Speed:</strong> Gentle uses about 40% of the CPU (good while you're doing other things), Normal about
@@ -79,8 +79,8 @@
 
     <h2>The "look" setting</h2>
     <p>
-      Opened as-is, a RAW looks dark and flat, because the camera's own picture style isn't applied. With the
-      「カメラの設定に近い初期値を付ける」 checkbox on (it is by default), RetroDNG reads the camera's
+      Opened as-is, a RAW looks dark and flat, because the camera's own picture style isn't applied. With
+      "Start from settings close to the camera's look" checked (it is by default), RetroDNG reads the camera's
       setting &mdash; Canon Picture Style, Nikon Picture Control, Fujifilm Film Simulation, and "Standard" for
       everything else &mdash; and writes Camera Raw starting values for brightness, contrast, saturation and the
       tone curve into the DNG.
@@ -218,12 +218,15 @@
     <h2>使い方</h2>
     <ol>
       <li><code>RetroDNG.zip</code>を展開して、「RetroDNG」を「アプリケーション」フォルダなど好きな場所にコピーします。</li>
-      <li>「ファイルを選択…」「フォルダを選択…」、またはウインドウへのドラッグ&amp;ドロップでRAWを追加します。</li>
+      <li>「追加…」でRAWファイル(またはRAWの入ったフォルダ)を選ぶか、ウインドウにドラッグ&amp;ドロップします。外したいときは「一覧から外す」(またはdeleteキー)を使います。</li>
       <li>必要なら保存先・処理速度・仕上がりを選んで、「変換」を押します。進み具合のバーと経過秒数が表示されます。</li>
     </ol>
     <p>
-      保存先を選ばなければ、元のRAWと同じフォルダに.dngができます。同じ名前のDNGがあるときは上書きせず、
+      保存先を「変更…」で選ばなければ、元のRAWと同じフォルダに.dngができます。同じ名前のDNGがあるときは上書きせず、
       <code>名前-1.dng</code>のように別の名前で保存します。
+    </p>
+    <p>
+      Macの言語設定が日本語なら日本語、それ以外なら英語で表示されます。zipには日本語と英語の説明書が入っています。
     </p>
     <p>
       <strong>処理速度:</strong> Gentleは CPU を約40%だけ使います(ほかの作業をしながら変換するとき)。Normalは約60%、
@@ -233,7 +236,7 @@
     <h2>仕上がり(Camera Rawの初期設定)</h2>
     <p>
       RAWをそのまま開くと、カメラ側の仕上がり設定が反映されないので、暗く地味な画像に見えます。
-      「カメラの設定に近い初期値を付ける」にチェックを入れておくと(最初から入っています)、カメラの設定
+      「カメラの設定に近い初期値を付ける(画像データはそのまま)」にチェックを入れておくと(最初から入っています)、カメラの設定
       (キヤノンのピクチャースタイル、ニコンのピクチャーコントロール、富士フイルムのフィルムシミュレーション。
       ほかのメーカーは「標準」相当)を読み取って、近い明るさ・コントラスト・彩度・トーンカーブを初期値として
       DNGに書き添えます。
