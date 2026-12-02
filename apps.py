@@ -561,7 +561,7 @@ APPS = [
         "changelog": [
             {
                 "date": "2026-11-30",
-                "note": "初版公開(1.0d3)。最新カメラのRAWを、Photoshop CS2/CS4のCamera Rawで開けるDNGに変換します。元のRAWは変更せず、センサーが記録したデータもそのままDNGに書き込みます(富士フイルムX-Transだけは色補間を行います)。カメラの仕上がり設定に近いCamera Rawの初期値を付けることもできます。画面はMacの言語設定に合わせて日本語/英語で表示されます。iBook G4で、31機種のRAWで変換を確認しました",
+                "note": "初版公開(1.0d3)。最新カメラのRAWを、Photoshop CS2/CS4のCamera Rawで開けるDNGに変換します。元のRAWは変更せず、センサーが記録したデータもそのままDNGに書き出します(富士フイルムX-Transだけは色補間を行います)。カメラの仕上がり設定に近いCamera Rawの初期値を付けることもできます。画面はMacの言語設定に合わせて日本語/英語で表示されます。iBook G4で、31機種のRAWで変換を確認しました",
                 "note_en": "First public release (1.0d3). Converts RAW files from current cameras into DNGs that Camera Raw in Photoshop CS2/CS4 can open. The original RAW is never modified, and the sensor data is written into the DNG exactly as recorded (Fujifilm X-Trans is the one exception: it gets demosaiced). It can also add Camera Raw starting settings that roughly match the camera's own picture style. The app shows Japanese or English to match your Mac's language. Conversion checked with RAW files from 31 camera models on an iBook G4.",
             },
         ],
