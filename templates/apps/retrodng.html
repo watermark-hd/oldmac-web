@@ -29,7 +29,7 @@
     </p>
     <ul>
       <li>The original RAW is only read, never changed.</li>
-      <li>Sensor values go into the DNG as they are (Fujifilm X-Trans is the one exception, see below).</li>
+      <li>The camera's sensor data is written into the DNG exactly as recorded (Fujifilm X-Trans is the one exception, see the Technical Info tab).</li>
       <li>It can add Camera Raw starting settings that roughly match your camera's picture style.</li>
       <li>Up to 10 files at a time, to go easy on an old Mac.</li>
     </ul>
@@ -186,7 +186,7 @@
     </p>
     <ul>
       <li>元のRAWファイルは読み取るだけで、変更しません。</li>
-      <li>センサーの値は変えずにDNGに入れます(富士フイルムのX-Transだけは例外です。下を参照)。</li>
+      <li>カメラのセンサーが記録したデータを、1つも変えずにそのままDNGに書き込みます(富士フイルムのX-Transだけは例外です。技術情報タブを参照)。</li>
       <li>カメラの仕上がり設定(ピクチャースタイルなど)に近い、Camera Rawの初期値を付けられます。</li>
       <li>一度に変換できるのは10枚まで(古いMacに負担をかけないため)。</li>
     </ul>
@@ -277,7 +277,7 @@
 
     <h3>DNGの書き出し方は2通り</h3>
     <p>
-      ほとんどの機種(ベイヤー配列のセンサー)は、センサーの値を1つも変えずにDNGに入れます。テストでは、元のRAWと
+      ほとんどの機種(ベイヤー配列のセンサー)は、センサーが記録したデータを1つも変えずにDNGに書き込みます。テストでは、元のRAWと
       1画素ずつ一致するかを確かめています。富士フイルムのX-Transだけは別で、古いCamera Rawはその配列を扱えないため、
       色補間(周りの同じ色の画素の重み付き平均)だけを行った「リニアDNG」にします。トーンカーブ・シャープ・ノイズ除去・
       色の味付けは一切しません。G4での速さとメモリを優先した簡単な補間なので、LibRawの高画質な補間より、細部がわずかに
