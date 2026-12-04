@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+
+{% block title %}{% if lang == 'en' %}{{ app.name_en }} – {{ app.platform_en }}{% else %}{{ app.name }} – {{ app.platform }}{% endif %}{% endblock %}
+
+{% block content %}
+
+  <a class="back-link" href="{{ url_for('top', lang=lang) }}">
+    &laquo; {% if lang == 'en' %}Back to Applications{% else %}アプリ一覧に戻る{% endif %}
+  </a>
+
+  <h1>LightWriter</h1>
+  <div>
+    <span class="platform-badge">{% if lang == 'en' %}{{ app.platform_en }}{% else %}{{ app.platform }}{% endif %}</span>
+    <span class="app-card-status source-status">{% if lang == 'en' %}Source Available{% else %}ソース公開中{% endif %}</span>
+  </div>
+
+  {% if lang == 'en' %}
+  <div class="tabs">
+    <input type="radio" name="tabset" id="tab-overview" class="tab-input" checked>
+    <label for="tab-overview" class="tab-label">Overview</label>
+    <input type="radio" name="tabset" id="tab-tech" class="tab-input">
+    <label for="tab-tech" class="tab-label">Technical Info</label>
+
+    <div id="panel-overview" class="tab-panel">
+    <p>
+      A lightweight long-form text editor for reports, papers, novels and diaries, made to feel quick even on
+      an old PowerPC Mac. The window has three columns: the outline of your headings on the left, idea cards in
+      the middle, and your text on the right. Keep your main character's profile or the must-have points of a
+      report on cards, and they stay in view the whole time you write.
+    </p>
+    <ul>
+      <li>Documents are plain UTF-8 <code>.txt</code> files that any other editor can open. Lines starting with <code>#</code>, <code>##</code> or <code>###</code> become headings.</li>
+      <li>Idea cards can be linked to a place in your text; click a card to jump back there.</li>
+      <li>Export to Word (.docx), RTF that opens in Word 2004, and Japanese genkō-paper PDF. Opens in everything from Office 2004 to current Office.</li>
+      <li>Read Vertically shows your manuscript as paperback-style vertical pages (writing itself stays horizontal).</li>
+      <li>Menus are in English or Japanese, following your Mac's language.</li>
+    </ul>
+
+    <div class="download-box">
+      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug) }}">Download LightWriter.zip</a>
+      <div class="meta">Downloads so far: {{ download_count }}</div>
+      {% if updated_at %}<div class="meta">Last updated: {{ updated_at }}{% if app.version %} (v{{ app.version }}){% endif %}</div>{% endif %}
+      <div class="meta"><a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">Source code on GitHub</a></div>
+      <div class="meta">Note: Tiger's stock Safari/curl can't verify today's HTTPS certificates, so downloading here directly can fail. We recommend <a href="{{ url_for('app_detail', lang=lang, slug='aquafox-ja') }}">Aquafox</a> &mdash; the PowerPC-era browser we make a Japanese language pack for &mdash; which handles modern HTTPS fine. Failing that, fetch the file on a modern machine and copy it over.</div>
+    </div>
+
+    {% if app.changelog %}
+    <h2>Changelog</h2>
+    <ul>
+      {% for entry in app.changelog %}
+      <li><strong>{{ entry.date }}</strong> &mdash; {{ entry.note_en }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <h2>Requirements</h2>
+    <ul>
+      <li>Mac OS X 10.4 Tiger to macOS 10.14 Mojave, on PowerPC (G4/G5) or Intel. One Universal app covers both.</li>
+      <li>High Sierra and Mojave may show a "32-bit app" notice once; it still works. It does not run on macOS 10.15 Catalina or later.</li>
+    </ul>
+
+    <h2>Getting Started</h2>
+    <ol>
+      <li>Unzip <code>LightWriter.zip</code> and drag <code>LightWriter.app</code> into your Applications folder.</li>
+      <li>If the Mac refuses to open it the first time, Control-click the app and choose "Open".</li>
+      <li>Start writing. Put <code>#</code> at the start of a line to make a heading (or use the Format menu); it appears in the outline, and clicking it jumps there.</li>
+    </ol>
+
+    <h2>Main Features</h2>
+    <ul>
+      <li><strong>Idea cards</strong> &mdash; select some text and click "Add +" to link a card to that place. Cards are saved next to the document as <code>name.txt.cards</code>.</li>
+      <li><strong>Read Vertically</strong> (View menu, &#8984;&#8963;T) &mdash; your manuscript as vertical paperback pages. &larr; or a click on the left half turns to the next page; Esc goes back.</li>
+      <li><strong>Focus Mode</strong> (View menu, &#8984;&#8963;F) &mdash; only your text, full screen, with a clock and battery level.</li>
+      <li><strong>Export</strong> (File menu) &mdash; Word (.docx), RTF (for Word 2004 and the like), and genkō-paper PDF, with vertical writing and ruby (furigana).</li>
+      <li><strong>Diary</strong> (File &rarr; Open Diary) &mdash; one file per day, in a folder you choose.</li>
+      <li><strong>Automatic backups</strong> every 3 minutes, keeping 5 dated copies.</li>
+    </ul>
+
+    <h2>Known Limitations</h2>
+    <ul>
+      <li>You write horizontally; vertical writing is for reading (Read Vertically) and for export.</li>
+      <li>Read Vertically, genkō paper and ruby are designed for Japanese text.</li>
+      <li>Does not run on macOS 10.15 Catalina or later (it's a 32-bit app).</li>
+      <li>Keep a copy of important writing somewhere else too.</li>
+    </ul>
+
+    <p class="credit">
+      Freeware, provided as-is with no support. Full source is on GitHub.
+    </p>
+    </div>
+
+    <div id="panel-tech" class="tab-panel">
+    <p>
+      LightWriter is about 9,500 lines of Objective-C, built on Tiger itself with Xcode 2.5 (Apple's gcc-4.0 and
+      the 10.4u SDK). There's no Xcode project and no nib file: the whole interface is built in code, using only
+      APIs that exist on Tiger. It's compiled as a Universal Binary, so the same app runs natively on PowerPC and
+      on Intel Macs.
+    </p>
+
+    <h3>Fast on an iBook G4</h3>
+    <p>
+      Speed was a goal from the first line. On an iBook G4 (1.2GHz, 1.25GB RAM, Mac OS X 10.4.11), a test
+      manuscript of about 110,000 characters with 100 headings opens in 0.43&ndash;0.76 seconds, and finding all
+      its headings takes about 0.007 seconds. Typing keeps up, Kotoeri conversion included. While you're only
+      typing text, the outline isn't rebuilt from scratch; only the positions are updated.
+    </p>
+
+    <h3>Plain files, nothing locked in</h3>
+    <p>
+      The manuscript is a plain UTF-8 text file. Cards live in a separate <code>.cards</code> file next to it, so
+      your text never depends on LightWriter to be read.
+    </p>
+
+    <h3>Bugs and lessons along the way</h3>
+    <div class="tech-note">
+      <strong>Text overlapping during fast scrolling.</strong> After typing near the top of a long document and
+      then dragging the scroll bar quickly, lines were drawn on top of each other in bands. Tiger was still
+      re-laying out lines in the background while the text view copied pixels to scroll
+      (<code>copiesOnScroll</code>). Turning that off fixed it, with no noticeable slowdown on real hardware.
+    </div>
+    <div class="tech-note">
+      <strong>Writing .docx without any library.</strong> A .docx is a zip of XML files. LightWriter writes those
+      parts itself, then packs them with the <code>/usr/bin/zip</code> that ships with Mac OS X, including the
+      settings for vertical writing and paperback or A4 page sizes.
+    </div>
+    <div class="tech-note">
+      <strong>Vertical pages drawn one at a time.</strong> Read Vertically lays out the whole manuscript only when
+      it opens or the window size changes, and then draws just the current page, so turning pages stays quick on
+      a G4. Punctuation, rotated long-vowel marks and brackets, and line-start and line-end rules follow the same
+      approach as the genkō-paper export.
+    </div>
+
+    <p class="credit">
+      Full source code is on <a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>.
+    </p>
+    </div>
+  </div>
+  {% else %}
+  <div class="tabs">
+    <input type="radio" name="tabset" id="tab-overview" class="tab-input" checked>
+    <label for="tab-overview" class="tab-label">概要</label>
+    <input type="radio" name="tabset" id="tab-tech" class="tab-input">
+    <label for="tab-tech" class="tab-label">技術情報</label>
+
+    <div id="panel-overview" class="tab-panel">
+    <p>
+      報告書・レポート・小説・日記などを、古いPowerPCのMacでも快適に書けるようにした、軽い長文エディタです。
+      画面は3列で、左に見出しの一覧、真ん中にアイディアカード、右に本文が並びます。小説の主人公の設定や、
+      報告書の必須項目などをカードにして何枚も並べておけば、書いている間ずっと目に入ります。
+    </p>
+    <ul>
+      <li>本文はふつうのテキストファイル(UTF-8の<code>.txt</code>)なので、ほかのエディタでも開けます。行の頭に<code>#</code>、<code>##</code>、<code>###</code>をつけた行が見出しになります。</li>
+      <li>アイディアカードは本文の場所に結びつけておけて、カードをクリックするとその場所へ飛べます。</li>
+      <li>Word(.docx)、RTF(Word 2004向け)、原稿用紙のPDFに書き出せます。Office 2004から最新のOfficeまで開けます。</li>
+      <li>「縦書きで読む」で、原稿を文庫本のような縦書きのページで読めます(書くのは横書きです)。</li>
+      <li>メニューは、Macの言語設定に合わせて日本語/英語で表示されます。</li>
+    </ul>
+
+    <div class="download-box">
+      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug) }}">LightWriter.zip をダウンロード</a>
+      <div class="meta">これまでのダウンロード数: {{ download_count }}</div>
+      {% if updated_at %}<div class="meta">最終更新日: {{ updated_at }}{% if app.version %}（v{{ app.version }}）{% endif %}</div>{% endif %}
+      <div class="meta"><a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">GitHubでソースコードを見る</a></div>
+      <div class="meta">※ Tiger標準のSafari/curlは現代のHTTPS証明書を検証できないため、ここから直接ダウンロードできない場合があります。当サイトでは <a href="{{ url_for('app_detail', lang=lang, slug='aquafox-ja') }}">Aquafox</a>（当サイトが日本語化パックを配布しているPowerPC向けブラウザ）をおすすめします。現代のHTTPSも普通に扱えます。難しい場合は、現代のMacで取得してからコピーしてください。</div>
+    </div>
+
+    {% if app.changelog %}
+    <h2>更新履歴</h2>
+    <ul>
+      {% for entry in app.changelog %}
+      <li><strong>{{ entry.date }}</strong> &mdash; {{ entry.note }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <h2>動作環境</h2>
+    <ul>
+      <li>Mac OS X 10.4 Tiger 〜 macOS 10.14 Mojave。<br>PowerPC(G4/G5)とIntelのどちらでも、同じアプリがそのまま動きます。</li>
+      <li>High Sierra / Mojaveでは、初めて開いたときに「32ビットのアプリケーション」という注意が出ることがありますが、そのまま使えます。macOS 10.15 Catalina以降では動きません。</li>
+    </ul>
+
+    <h2>使い方</h2>
+    <ol>
+      <li><code>LightWriter.zip</code>を展開して、<code>LightWriter.app</code>を「アプリケーション」フォルダにドラッグします。</li>
+      <li>初めて開くときに開けないと言われたら、アプリをcontrol＋クリックして「開く」を選んでください。</li>
+      <li>あとは書くだけです。行の頭に<code>#</code>をつけると見出しになり(「書式」メニューでもつけられます)、左の一覧に出て、クリックでその場所へ飛べます。</li>
+    </ol>
+
+    <h2>主な機能</h2>
+    <ul>
+      <li><strong>アイディアカード</strong> &mdash; 本文で文章を選んで「追加＋」を押すと、その場所に結びついたカードができます。カードは「原稿名.txt.cards」という別のファイルに保存されます。</li>
+      <li><strong>縦書きで読む</strong>(「表示」メニュー、⌘⌃T) &mdash; 原稿を文庫本のような縦書きのページで読めます。←か画面の左半分のクリックで次のページ、Escで横書きに戻ります。</li>
+      <li><strong>集中モード</strong>(「表示」メニュー、⌘⌃F) &mdash; 本文だけを画面いっぱいに出します。時計と電池の残りも表示します。</li>
+      <li><strong>書き出し</strong>(「ファイル」メニュー) &mdash; Word(.docx)・RTF(Word 2004など向け)・原稿用紙(PDF)。縦書き・ルビにも対応しています。</li>
+      <li><strong>日記</strong>(「ファイル」→「日記を開く」) &mdash; 1日1ファイルで、選んだフォルダに保存します。</li>
+      <li><strong>自動バックアップ</strong> &mdash; 3分ごとに、日付つきのコピーを5つまで残します。</li>
+    </ul>
+
+    <h2>ご注意</h2>
+    <ul>
+      <li>書くのは横書きです。縦書きは「縦書きで読む」と書き出しで使えます。</li>
+      <li>macOS 10.15 Catalina以降では動きません(32ビットのアプリのため)。</li>
+      <li>大切な文章は、ときどき別の場所にも保存してください。</li>
+    </ul>
+
+    <p class="credit">
+      フリーウェアです。現状のまま提供し、サポートはいたしません。ソースコードはGitHubで公開しています。
+    </p>
+    </div>
+
+    <div id="panel-tech" class="tab-panel">
+    <p>
+      LightWriterは約9,500行のObjective-Cで、Tiger上のXcode 2.5(Appleのgcc-4.0と10.4u SDK)でビルドしています。
+      Xcodeのプロジェクトもnibファイルも使わず、画面はすべてコードで組み立てていて、Tigerにある機能だけを使っています。
+      PowerPCとIntelの両方を1つにまとめたUniversal Binaryなので、同じアプリがどちらのMacでもそのまま動きます。
+    </p>
+
+    <h3>iBook G4で軽く動くこと</h3>
+    <p>
+      最初から速さを目標にしていました。iBook G4(1.2GHz、メモリ1.25GB、Mac OS X 10.4.11)で、約11万字・見出し100個の
+      テスト原稿を開くのに0.43〜0.76秒、見出しをすべて見つけるのに約0.007秒です。ことえりの変換を含めて、文字入力も遅れません。
+      本文だけを打っている間は見出し一覧を作り直さず、位置だけを書き換えるようにしています。
+    </p>
+
+    <h3>ふつうのファイルで保存</h3>
+    <p>
+      本文はふつうのUTF-8のテキストファイルで、カードはその隣の<code>.cards</code>という別のファイルに入ります。
+      なので、LightWriterが無くても本文はいつでも読めます。
+    </p>
+
+    <h3>ハマった点</h3>
+    <div class="tech-note">
+      <strong>速くスクロールすると、文字が重なって表示された。</strong> 長い原稿の先頭近くに文字を足した直後に、
+      スクロールバーで一気にスクロールすると、文字が帯状に重なって見えました。Tigerが裏で行を並べ直している最中に、
+      スクロール用の画面のコピー(<code>copiesOnScroll</code>)がずれていたためです。これを止めて解消しました。
+      実機で試しても、スクロールが重くなることはありませんでした。
+    </div>
+    <div class="tech-note">
+      <strong>.docxを、ライブラリを使わずに作る。</strong> .docxの中身は、XMLのファイルをzipでまとめたものです。
+      LightWriterはその部品を自分で書き、Mac OS Xに最初から入っている<code>/usr/bin/zip</code>でまとめています。
+      縦書きや、文庫本・A4のページの大きさの設定も、その中に書き込んでいます。
+    </div>
+    <div class="tech-note">
+      <strong>縦書きのページは、1ページずつ描く。</strong> 「縦書きで読む」は、開いたときと画面の大きさが変わったときだけ
+      原稿全体を並べ直し、あとは今のページだけを描いています。だからG4でもページめくりが軽く動きます。句読点の位置、
+      長音やかっこの回転、行頭・行末の決まりは、原稿用紙の書き出しと同じ考え方で並べています。
+    </div>
+
+    <p class="credit">
+      ソースコードは<a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>にあります。
+    </p>
+    </div>
+  </div>
+  {% endif %}
+
+  {% include "partials/feedback_form.html" %}
+
+{% endblock %}
