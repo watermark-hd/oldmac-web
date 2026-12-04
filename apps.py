@@ -567,6 +567,28 @@ APPS = [
         ],
     },
     {
+        "slug": "lightwriter",
+        "name": "LightWriter",
+        "name_en": "LightWriter",
+        "tagline": "古いMacで報告書・レポート・小説を快適に書くための、軽い長文エディタ。見出し一覧とアイディアカード、文庫本風の「縦書きで読む」、Word/RTF書き出しに対応",
+        "tagline_en": "A lightweight long-form editor for writing reports and novels on old Macs, with an outline, idea cards, a paperback-style vertical reading view, and Word/RTF export.",
+        "platform": "PowerPC / Intel Mac (Tiger〜Mojave) 向け",
+        "platform_en": "For PowerPC & Intel Macs (Tiger–Mojave)",
+        "filename": "LightWriter.zip",
+        "version": "0.2",
+        "github_url": "https://github.com/watermark-hd/lightwriter-tiger-ppc",
+        "category": "app",
+        "comment": "動画やネットは、今や当時のマシンにやらせるには重いと感じる方も多いと思います。この軽量なエディタで報告書やレポート、小説などを書いて、古いMacに余生を送らせてもらえればと思って開発しました。",
+        "comment_en": "Video and the web feel too heavy for machines of that era now, I think many people would agree. So I made this light editor, hoping old Macs can spend their retirement helping you write reports, papers and novels.",
+        "changelog": [
+            {
+                "date": "2026-12-04",
+                "note": "初版公開(0.2)。左に見出し一覧、真ん中にアイディアカード、右に本文を並べて書ける長文エディタです。原稿を文庫本のような縦書きのページで読む「縦書きで読む」、Word(.docx)・RTF(Word 2004向け)・原稿用紙PDFへの書き出し、3分ごとの自動バックアップに対応。メニューはMacの言語設定に合わせて日本語/英語で表示されます",
+                "note_en": "First public release (0.2). A long-form editor with the outline on the left, idea cards in the middle and your text on the right. Includes Read Vertically (your manuscript as paperback-style vertical pages), export to Word (.docx), RTF (for Word 2004) and Japanese genkō-paper PDF, and automatic backups every 3 minutes. Menus are in English or Japanese, following your Mac's language.",
+            },
+        ],
+    },
+    {
         "slug": "mac-snow-leopard-linux",
         "name": "Mac OSX Snow Leopard風 Linux",
         "name_en": "Mac OS X Snow Leopard-inspired Linux",
