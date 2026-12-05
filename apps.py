@@ -575,7 +575,7 @@ APPS = [
         "platform": "PowerPC / Intel Mac (Tiger〜Mojave) 向け",
         "platform_en": "For PowerPC & Intel Macs (Tiger–Mojave)",
         "filename": "LightWriter.zip",
-        "version": "0.3",
+        "version": "0.4",
         "github_url": "https://github.com/watermark-hd/lightwriter-tiger-ppc",
         "category": "app",
         "comment": "動画やネットは、今や当時のマシンにやらせるには重いと感じる方も多いと思います。この軽量なエディタで報告書やレポート、小説などを書いて、古いMacに余生を送らせてもらえればと思って開発しました。",
@@ -583,8 +583,13 @@ APPS = [
         "changelog": [
             {
                 "date": "2026-12-05",
-                "note": "英語で使うとき(Macの言語が日本語以外のとき)は、字数のかわりに単語数を数えるようにしました(下の欄・目標・集中モード。250語で1ページ)。「編集」メニューに「スペル」を追加し、入力中にスペルチェックをするようにしました(英語では最初からオン)。英語の表示では、最初のフォントがPalatinoになります",
-                "note_en": "When used in English (any Mac language other than Japanese), LightWriter now counts words instead of characters: the counter at the bottom, your target and Focus Mode (250 words to a page). Added Edit > Spelling, with spelling checked as you type (on by default in English). The default font in English is now Palatino.",
+                "note": "0.4: 夜の配色(紺の地に生成りの文字)を、本文だけでなく見出し一覧とカード欄にも使うようにしました。夜の配色で字が太って見えていたのも直しました。英語の表示で使うときは、原稿用紙のマス目は日本語のフォントでしか合わないことをReadMeに書きました",
+                "note_en": "0.4: The Night colors (cream text on navy) now cover the outline and the card pane too, not just your text. Fixed text looking too bold in Night colors. The ReadMe now notes that the genkō grid lines up only with a Japanese font.",
+            },
+            {
+                "date": "2026-12-05",
+                "note": "0.3: 英語で使うとき(Macの言語が日本語以外のとき)は、字数のかわりに単語数を数えるようにしました(下の欄・目標・集中モード。250語で1ページ)。「編集」メニューに「スペル」を追加し、入力中にスペルチェックをするようにしました(英語では最初からオン)。英語の表示では、最初のフォントがPalatinoになります",
+                "note_en": "0.3: When used in English (any Mac language other than Japanese), LightWriter now counts words instead of characters: the counter at the bottom, your target and Focus Mode (250 words to a page). Added Edit > Spelling, with spelling checked as you type (on by default in English). The default font in English is now Palatino.",
             },
             {
                 "date": "2026-12-04",
