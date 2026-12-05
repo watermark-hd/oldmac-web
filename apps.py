@@ -575,12 +575,17 @@ APPS = [
         "platform": "PowerPC / Intel Mac (Tiger〜Mojave) 向け",
         "platform_en": "For PowerPC & Intel Macs (Tiger–Mojave)",
         "filename": "LightWriter.zip",
-        "version": "0.2",
+        "version": "0.3",
         "github_url": "https://github.com/watermark-hd/lightwriter-tiger-ppc",
         "category": "app",
         "comment": "動画やネットは、今や当時のマシンにやらせるには重いと感じる方も多いと思います。この軽量なエディタで報告書やレポート、小説などを書いて、古いMacに余生を送らせてもらえればと思って開発しました。",
         "comment_en": "Video and the web feel too heavy for machines of that era now, I think many people would agree. So I made this light editor, hoping old Macs can spend their retirement helping you write reports, papers and novels.",
         "changelog": [
+            {
+                "date": "2026-12-05",
+                "note": "英語で使うとき(Macの言語が日本語以外のとき)は、字数のかわりに単語数を数えるようにしました(下の欄・目標・集中モード。250語で1ページ)。「編集」メニューに「スペル」を追加し、入力中にスペルチェックをするようにしました(英語では最初からオン)。英語の表示では、最初のフォントがPalatinoになります",
+                "note_en": "When used in English (any Mac language other than Japanese), LightWriter now counts words instead of characters: the counter at the bottom, your target and Focus Mode (250 words to a page). Added Edit > Spelling, with spelling checked as you type (on by default in English). The default font in English is now Palatino.",
+            },
             {
                 "date": "2026-12-04",
                 "note": "初版公開(0.2)。左に見出し一覧、真ん中にアイディアカード、右に本文を並べて書ける長文エディタです。原稿を文庫本のような縦書きのページで読む「縦書きで読む」、Word(.docx)・RTF(Word 2004向け)・原稿用紙PDFへの書き出し、3分ごとの自動バックアップに対応。メニューはMacの言語設定に合わせて日本語/英語で表示されます",
