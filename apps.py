@@ -103,12 +103,17 @@ APPS = [
         "platform": "PowerPC Mac (Tiger) 向け",
         "platform_en": "For PowerPC Macs (Tiger)",
         "filename": "AquaLink.zip",
-        "version": "0.5.25",
+        "version": "0.5.26",
         "github_url": "https://github.com/watermark-hd/ppc-mac-modernization/tree/main/smb3/AquaLink",
         "category": "app",
         "comment": "PowerMac G4、iBook G4、iMac G5（未検証） そんなマシンたちにまだ活躍してもらうために作りました。昔のデータが入りっぱなし、元データを作った時の環境が知りたい。そんな事情で作りました。",
         "comment_en": "Made so PowerMac G4s, iBook G4s, and (untested) iMac G5s can keep earning their keep. Old data still sitting on them, and I wanted to see it in the environment it was actually made in — that's the real reason.",
         "changelog": [
+            {
+                "date": "2026-12-09",
+                "note": "AquaLinkからFinderへ大きなファイルをドラッグすると、レインボーカーソルが出たまま止まり、進み具合も分からない問題を直しました(72.5MBのファイルで約1分固まっていました)。今は裏でコピーするので固まらず、下の欄に何%・何MBまで進んだかと、進捗バーが出ます。NASへのアップロードも同じ仕組みにしました。また、iBookがスリープから戻ったあとなどに、AquaLinkが何も言わずに終了してしまうことがあったのも直しました。あわせてウインドウの見た目を整理しています(暗号化の設定は「オプション...」ボタンの中に移りました)。",
+                "note_en": "Dragging a big file from AquaLink to Finder froze the app with the spinning cursor and no progress shown (a 72.5MB file took about a minute). Copying now happens in the background, so nothing freezes, and the status line shows the percentage and size with a progress bar. Uploads to the NAS work the same way now. Also fixed AquaLink sometimes quitting silently, for example after the iBook woke from sleep. The windows got a cleaner layout too (the encryption setting moved into the \"Options...\" button).",
+            },
             {
                 "date": "2026-11-15",
                 "note": "共有フォルダをマウントしたままAquaLinkを終了すると、デスクトップに取り出せないアイコンが残ってしまう問題を直しました。今は終了するときに自動で取り外します。Finderの取り出しボタンでも普通に外せるようになり、外すたびにFinderが再起動することもなくなりました。AquaLinkが強制終了やクラッシュで落ちた場合も、残ったアイコンを自動で片付けます(以前はそのアイコンをクリックするとFinderが固まることがありました)。中で使っている通信ライブラリ(libsmb2)も、セキュリティ修正の入った新しい版に更新しています。",
