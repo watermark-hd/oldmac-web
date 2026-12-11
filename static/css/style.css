@@ -902,7 +902,7 @@ footer {
   border: 1px solid currentColor;
   background: var(--card-bg);
 }
-.platform-tag--powerpc       { color: #1f9a5a; }
+.platform-tag--powerpc       { color: #d9536a; background: #fdecef; }
 .platform-tag--intel         { color: #2a63b4; }
 .platform-tag--apple-silicon { color: #555; }
 .platform-tag--windows       { color: #0f7a8a; }
