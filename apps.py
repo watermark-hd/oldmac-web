@@ -620,9 +620,9 @@ APPS = [
         "slug": "keystep",
         "tags": ["PowerPC", "Intel", "Apple Silicon", "Windows"],
         "name": "KeyStep - 実践型タイピング練習",
-        "name_en": "KeyStep - Japanese Typing Practice",
+        "name_en": "KeyStep - Typing Practice",
         "tagline": "ゲームで終わらない、実践型タイピング練習アプリ。国語・短文からターミナル・Python・SQLまで1,930問。記録と苦手分析で、自分の上達が見える",
-        "tagline_en": "A Japanese typing practice app for real work, not a game. 1,930 drills from everyday Japanese to Terminal commands, Python and SQL, with history graphs and weak-key analysis.",
+        "tagline_en": "A typing practice app for real work, not a game. In English and Japanese, with drills from everyday words to Terminal commands, Python and SQL, plus history graphs and weak-key analysis.",
         "platform": "Mac (Tiger〜最新) / Windows 7以降 向け",
         "platform_en": "For Macs (Tiger to latest) & Windows 7 or later",
         "filename": "KeyStep-mac.dmg",
@@ -636,12 +636,17 @@ APPS = [
         "extras": [
             {"key": "problems-1", "filename": "KeyStep-problems-1.zip", "label": "追加問題集 1(国語2・Python2・ターミナル2 各300問)", "label_en": "Extra drill pack 1 (Japanese 2, Python 2, Terminal 2, 300 drills each)"},
         ],
-        "version": "1.1.0",
+        "version": "1.2.0",
         "github_url": "https://github.com/watermark-hd/KeyStep",
         "category": "app",
         "comment": "ゲーム性ではなく、成長性。アプリの中のキャラクターではなく、使う人自身がレベルアップする。そんなタイピング練習アプリを目指しました。仕事やプログラミングで本当に打つ言葉を、記録を見ながら着実に練習できます。",
         "comment_en": "Growth, not a game. Not a character inside the app leveling up, but you. That was the idea. You practice the words you really type at work or when programming, and watch your own records get better.",
         "changelog": [
+            {
+                "date": "2026-12-11",
+                "note": "1.2.0: 英語の表示に対応しました。OSの言語に合わせて日本語/英語が切り替わり、「練習」メニューの「表示言語」でも変えられます(次に起動したときから反映)。英語の表示では、英語の問題(単語・文・短い文章・ターミナル・Python・JavaScript・C・SQLiteの1,120問)を出題し、キーボードの案内はUS配列から始まります",
+                "note_en": "1.2.0: KeyStep now works in English. It follows your system language, and you can switch it from Practice > Language (takes effect the next time you start it). In English you get 1,120 English drills (words, sentences, short passages, Terminal, Python, JavaScript, C and SQLite), and the keyboard guide starts with the US layout.",
+            },
             {
                 "date": "2026-12-11",
                 "note": "初版公開(1.1.0)。Mac(PowerPCのTigerから最新のmacOSまで)とWindows 7以降に対応。自由練習・1分間測定・苦手克服の3つの練習方式、次に押すキーと指の案内、履歴と成長のグラフ、苦手なキーの色分け表示、自分の問題の追加(TXTファイルからまとめて登録もできます)",
