@@ -24,17 +24,17 @@
 
     <div id="panel-overview" class="tab-panel">
     <p>
-      A typing practice app for the words you really type at work: everyday Japanese, business phrases,
-      Terminal commands, Python, JavaScript, C and SQLite. It isn't a game. Nobody in the app levels up but you,
+      A typing practice app for the words you really type at work: everyday words and sentences, Terminal
+      commands, Python, JavaScript, C and SQLite. It isn't a game. Nobody in the app levels up but you,
       and the history graphs show how your speed and accuracy actually change over time.
     </p>
     <p>
-      <strong>Please note: the app is in Japanese only.</strong> The menus, the drills and the explanations are
-      all in Japanese, and it's mainly for practicing Japanese input with an IME. The programming drills
-      (commands and code) are plain ASCII, but their explanations are in Japanese too.
+      KeyStep works in English and Japanese. It follows your system language, and you can switch it from
+      Practice &rarr; Language. In English, you get English drills and the keyboard guide starts with the US
+      layout.
     </p>
     <ul>
-      <li>1,930 drills: Japanese words, social studies, food, short phrases, long passages, plus Terminal, Python, JavaScript, C and SQLite. Every programming drill comes with a note on what it does.</li>
+      <li>1,120 English drills: common words, everyday sentences, short passages, plus Terminal, Python, JavaScript, C and SQLite. Every programming drill comes with a note on what it does. (In Japanese, there are 1,930 Japanese drills.)</li>
       <li>Three ways to practice: free practice, a 1-minute test, and weak-spot practice that brings up the letters and drills you often miss.</li>
       <li>An on-screen keyboard shows the next key and which finger to use (JIS or US layout).</li>
       <li>History and growth graphs (speed, accuracy, moving average, your target), exportable to CSV or JSON.</li>
@@ -56,8 +56,9 @@
 
     <h2>Extra Drill Packs</h2>
     <p>
-      More drills you can add to KeyStep, none of them repeating the built-in ones. (Like the app, they're in
-      Japanese.)
+      More drills you can add to KeyStep, none of them repeating the built-in ones. <strong>For now, the packs
+      are in Japanese only</strong> (the code and commands themselves are plain ASCII, but the notes are in
+      Japanese).
     </p>
     <ul>
       <li><strong>Japanese 2</strong> &mdash; 300 everyday words and phrases: daily life, work, nature, feelings, verbs, adjectives, four-character idioms and proverbs.</li>
@@ -72,10 +73,10 @@
       {% endfor %}
     </div>
     <p>
-      <strong>How to add them (KeyStep 1.1.0 or later):</strong> unzip the file, then in KeyStep open the 練習 (Practice)
-      menu &rarr; 問題を追加&hellip; (Add Problems), choose 新しいジャンルを作る (Create a new genre) and leave the name
-      empty, click TXTファイルを読み込む&hellip; (Load TXT File) and pick a file. The genre is named after the file. Loading the same file twice won't add the
-      drills twice.
+      <strong>How to add them (KeyStep 1.2.0 or later):</strong> unzip the file, then in KeyStep choose Practice
+      &rarr; Add Exercises&hellip;, pick "Create a new category" and leave the name empty, click "Import TXT
+      File&hellip;" and choose a file. The category is named after the file. Importing the same file twice won't
+      add the drills twice.
     </p>
 
     {% if app.changelog %}
@@ -166,6 +167,7 @@
       <li>履歴と成長のグラフ(入力速度・正確性・移動平均・目標)。CSVやJSONにも書き出せます。</li>
       <li>苦手分析。キーごとの間違えやすさを色分けで表示し、苦手な文字や問題も一覧で見られます。</li>
       <li>自分の問題も追加できます。1問ずつでも、TXTファイルからまとめてでも登録できます(UTF-8/Shift_JIS)。</li>
+      <li>表示は日本語と英語に対応しています。OSの言語に合わせて切り替わり、「練習」メニューの「表示言語」でも変えられます。英語の表示では、英語の問題(1,120問)を出題し、キーボードの案内はUS配列から始まります。</li>
       <li>インターネット接続・利用者登録は不要で、広告もありません。</li>
     </ul>
 
