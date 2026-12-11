@@ -265,6 +265,7 @@ def app_detail(lang, slug):
         lang=lang,
         app=APPS_BY_SLUG[slug],
         download_count=get_download_counts()[slug],
+        download_counts=get_download_counts(),
         updated_at=get_updated_at(APPS_BY_SLUG[slug]["filename"]),
     )
 
@@ -299,12 +300,20 @@ def download(lang, slug, variant):
         abort(404)
     # Mac用・Windows用など配布物が複数あるアプリは "files" から選ぶ。
     # ダウンロード数はどの配布物でもアプリ単位でまとめて数える。
+    # 追加の問題集など "extras" の配布物は、アプリ本体と混ざらないよう
+    # "<slug>/<key>" という名前で別に数える。
     filename = APPS_BY_SLUG[slug]["filename"]
+    count_slug = slug
     if variant is not None:
         match = [f for f in APPS_BY_SLUG[slug].get("files", []) if f["key"] == variant]
-        if not match:
+        extra = [f for f in APPS_BY_SLUG[slug].get("extras", []) if f["key"] == variant]
+        if match:
+            filename = match[0]["filename"]
+        elif extra:
+            filename = extra[0]["filename"]
+            count_slug = f"{slug}/{variant}"
+        else:
             abort(404)
-        filename = match[0]["filename"]
     # HEADはリンク確認ツールが送るもので、ダウンロードではないので記録しない。
     if request.method == "GET":
         ua = request.headers.get("User-Agent", "")
@@ -314,7 +323,7 @@ def download(lang, slug, variant):
             "INSERT INTO downloads (app_slug, downloaded_at, user_agent, ip_hash, is_bot) "
             "VALUES (?, ?, ?, ?, ?)",
             (
-                slug,
+                count_slug,
                 datetime.utcnow().isoformat(),
                 ua[:300],
                 _hash_ip(ip) if ip else None,
