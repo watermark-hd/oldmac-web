@@ -632,6 +632,10 @@ APPS = [
             {"key": "win64", "filename": "KeyStep-win64.zip", "label": "Windows 7以降 64ビット版(Windows 10/11はほとんどこちら)", "label_en": "Windows 7 or later, 64-bit (most Windows 10/11 PCs)"},
             {"key": "win32", "filename": "KeyStep-win32.zip", "label": "Windows 7以降 32ビット版", "label_en": "Windows 7 or later, 32-bit"},
         ],
+        # アプリ本体とは別に配る追加の問題集。ダウンロード数も別に数える
+        "extras": [
+            {"key": "problems-1", "filename": "KeyStep-problems-1.zip", "label": "追加問題集 1(国語2・Python2・ターミナル2 各300問)", "label_en": "Extra drill pack 1 (Japanese 2, Python 2, Terminal 2, 300 drills each)"},
+        ],
         "version": "1.1.0",
         "github_url": "https://github.com/watermark-hd/KeyStep",
         "category": "app",
