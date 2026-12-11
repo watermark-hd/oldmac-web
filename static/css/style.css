@@ -856,3 +856,62 @@ footer {
 .changelog-older[open] summary {
   margin-bottom: 8px;
 }
+
+/* アプリ一覧を2列に（スマホでは1列）。
+   開発者コメントを開いたカードだけが伸びるように、行の高さはそろえない */
+@media (min-width: 700px) {
+  .app-list--grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .app-list--grid .app-card {
+    padding: 16px 18px;
+  }
+  .app-list--grid .app-card-title {
+    font-size: 17px;
+  }
+}
+
+/* タイトルの下に、対応環境のマークと動作環境を並べる */
+.app-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.app-card-badges .app-card-platform,
+.app-card-badges .app-card-status {
+  margin-left: 0;
+}
+
+/* 対応環境のマーク */
+.platform-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  vertical-align: middle;
+}
+.platform-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+  background: var(--card-bg);
+}
+.platform-tag--powerpc       { color: #b4542a; }
+.platform-tag--intel         { color: #2a63b4; }
+.platform-tag--apple-silicon { color: #555; }
+.platform-tag--windows       { color: #0f7a8a; }
+.platform-tag--linux         { color: #7a6a12; }
+.projects-section .platform-tags {
+  margin-left: 8px;
+}
+
+/* 配布物が複数あるアプリ（KeyStep など）のダウンロードボタンの間隔 */
+.download-box .meta + .download-button {
+  margin-top: 16px;
+}
