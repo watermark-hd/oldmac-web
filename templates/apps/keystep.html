@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block title %}{% if lang == 'en' %}{{ app.name_en }} – {{ app.platform_en }}{% else %}{{ app.name }} – {{ app.platform }}{% endif %}{% endblock %}
+
+{% block content %}
+
+  <a class="back-link" href="{{ url_for('top', lang=lang) }}">
+    &laquo; {% if lang == 'en' %}Back to Applications{% else %}アプリ一覧に戻る{% endif %}
+  </a>
+
+  <h1>KeyStep</h1>
+  <div class="app-card-badges">
+    {% include "partials/platform_tags.html" %}
+    <span class="platform-badge">{% if lang == 'en' %}{{ app.platform_en }}{% else %}{{ app.platform }}{% endif %}</span>
+    <span class="app-card-status source-status">{% if lang == 'en' %}Source Available{% else %}ソース公開中{% endif %}</span>
+  </div>
+
+  {% if lang == 'en' %}
+  <div class="tabs">
+    <input type="radio" name="tabset" id="tab-overview" class="tab-input" checked>
+    <label for="tab-overview" class="tab-label">Overview</label>
+    <input type="radio" name="tabset" id="tab-tech" class="tab-input">
+    <label for="tab-tech" class="tab-label">Technical Info</label>
+
+    <div id="panel-overview" class="tab-panel">
+    <p>
+      A typing practice app for the words you really type at work: everyday Japanese, business phrases,
+      Terminal commands, Python, JavaScript, C and SQLite. It isn't a game. Nobody in the app levels up but you,
+      and the history graphs show how your speed and accuracy actually change over time.
+    </p>
+    <p>
+      <strong>Please note: the app is in Japanese only.</strong> The menus, the drills and the explanations are
+      all in Japanese, and it's mainly for practicing Japanese input with an IME. The programming drills
+      (commands and code) are plain ASCII, but their explanations are in Japanese too.
+    </p>
+    <ul>
+      <li>1,930 drills: Japanese words, social studies, food, short phrases, long passages, plus Terminal, Python, JavaScript, C and SQLite. Every programming drill comes with a note on what it does.</li>
+      <li>Three ways to practice: free practice, a 1-minute test, and weak-spot practice that brings up the letters and drills you often miss.</li>
+      <li>An on-screen keyboard shows the next key and which finger to use (JIS or US layout).</li>
+      <li>History and growth graphs (speed, accuracy, moving average, your target), exportable to CSV or JSON.</li>
+      <li>Weak-spot analysis: a color map of your error rate per key, and the letters and drills you miss most.</li>
+      <li>Add your own drills one by one, or import a whole TXT file (UTF-8 or Shift_JIS).</li>
+      <li>No internet connection, no sign-up, no ads.</li>
+    </ul>
+
+    <div class="download-box">
+      {% for f in app.files %}
+      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug, variant=f.key) }}">Download {{ f.filename }}</a>
+      <div class="meta">{{ f.label_en }}</div>
+      {% endfor %}
+      <div class="meta">Downloads so far: {{ download_count }}</div>
+      {% if updated_at %}<div class="meta">Last updated: {{ updated_at }}{% if app.version %} (v{{ app.version }}){% endif %}</div>{% endif %}
+      <div class="meta"><a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">Source code on GitHub</a></div>
+      <div class="meta">Note: Tiger's stock Safari/curl can't verify today's HTTPS certificates, so downloading here directly can fail. We recommend <a href="{{ url_for('app_detail', lang=lang, slug='aquafox-ja') }}">Aquafox</a> &mdash; the PowerPC-era browser we make a Japanese language pack for &mdash; which handles modern HTTPS fine. Failing that, fetch the file on a modern machine and copy it over.</div>
+    </div>
+
+    {% if app.changelog %}
+    <h2>Changelog</h2>
+    <ul>
+      {% for entry in app.changelog %}
+      <li><strong>{{ entry.date }}</strong> &mdash; {{ entry.note_en }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <h2>Requirements</h2>
+    <ul>
+      <li><strong>Mac:</strong> macOS 10.13 or later (Intel / Apple Silicon) with <code>KeyStep-mac.dmg</code>. For Mac OS X 10.4 Tiger to macOS 10.14 (PowerPC / Intel), use <code>KeyStep-mac-legacy.dmg</code>.</li>
+      <li><strong>Windows:</strong> Windows 7 or later. Most Windows 10/11 PCs need the 64-bit version; if it won't open, try the 32-bit one.</li>
+    </ul>
+
+    <h2>Getting Started</h2>
+    <ul>
+      <li><strong>Mac:</strong> open the disk image and drag KeyStep into Applications. The app isn't signed, so the first launch needs one extra step: on macOS 15 or later, go to System Settings &rarr; Privacy &amp; Security and click "Open Anyway"; on macOS 14 or earlier, Control-click the app and choose "Open".</li>
+      <li><strong>Windows:</strong> right-click the zip and choose "Extract All", then open <code>KeyStep.exe</code> inside the extracted folder (opening it straight from inside the zip won't load the drills). If "Windows protected your PC" appears, click "More info", then "Run anyway". Keep the <code>problems</code> folder next to <code>KeyStep.exe</code>.</li>
+    </ul>
+
+    <p class="credit">
+      Freeware under the MIT License, provided as-is with no support. Full source is on GitHub.
+    </p>
+    </div>
+
+    <div id="panel-tech" class="tab-panel">
+    <p>
+      KeyStep is about 12,000 lines of C and Objective-C. The judging, timing, history and weak-spot analysis all
+      live in one shared core written in plain C99, and each platform only adds a thin interface on top: Cocoa on
+      the Mac, the Win32 API on Windows. That way the Mac and Windows versions measure your typing in exactly the
+      same way.
+    </p>
+
+    <h3>One app, from Tiger to today</h3>
+    <p>
+      The version for older Macs is built on a real iBook G4 running Tiger, with Xcode 2.5 (Apple's gcc-4.0 and
+      the 10.4u SDK), as a Universal Binary for PowerPC and Intel. The version for modern macOS is built for Intel
+      and Apple Silicon. There are no nib files; every window is built in code. The Windows version is
+      cross-compiled on a Mac with MinGW-w64, and uses only the C runtime that Windows 7 already has.
+    </p>
+
+    <h3>History in SQLite</h3>
+    <p>
+      Every keystroke of every session is saved to a local SQLite database, bundled from source. Errors from the
+      past can't be reconstructed later, so they're recorded from the very first version. That's what makes the
+      weak-key map and weak-spot practice possible. The data is written in a byte-order-independent way, since
+      PowerPC is big-endian.
+    </p>
+
+    <h3>Bugs and lessons along the way</h3>
+    <div class="tech-note">
+      <strong>Only the confirmed text counts.</strong> Japanese is typed through an IME, so text that's still being
+      converted isn't judged. Only the characters you've confirmed are checked. Commands and code are judged
+      strictly instead: half-width and full-width, upper and lower case, brackets, symbols and spaces all count.
+    </div>
+    <div class="tech-note">
+      <strong>Japanese file names inside a zip.</strong> Windows 7's "Extract All" ignores the zip flag that says
+      file names are UTF-8, so the Japanese drill file names came out garbled. The Windows zip is now written with
+      file names in Shift_JIS (CP932), which Japanese Windows reads correctly.
+    </div>
+
+    <p class="credit">
+      Full source code is on <a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>.
+    </p>
+    </div>
+  </div>
+  {% else %}
+  <div class="tabs">
+    <input type="radio" name="tabset" id="tab-overview" class="tab-input" checked>
+    <label for="tab-overview" class="tab-label">概要</label>
+    <input type="radio" name="tabset" id="tab-tech" class="tab-input">
+    <label for="tab-tech" class="tab-label">技術情報</label>
+
+    <div id="panel-overview" class="tab-panel">
+    <p>
+      仕事で使う文字入力を、記録を見ながら着実に速く正確にするためのタイピング練習アプリです。
+      ゲームのキャラクターではなく、使う人自身がレベルアップする。そんな練習を目指しました。
+      国語や短文だけでなく、ターミナルのコマンドやPython・JavaScript・C言語・SQLiteも練習できます。
+      履歴のグラフで、自分の速さと正確さがどう変わってきたかが見えます。
+    </p>
+    <ul>
+      <li>国語・社会・食卓と料理・短文・長文に、ターミナル・Python・JavaScript・C言語・SQLiteを加えた合計1,930問。プログラミング系の問題には、全問に「何をするものか」の説明がついています。</li>
+      <li>練習方式は3つ。時間制限のない自由練習、1分間測定、これまでに間違えやすかった文字や問題を多めに出す苦手克服です。</li>
+      <li>次に押すキーと使う指を、画面のキーボードで案内します(JIS配列・US配列)。</li>
+      <li>履歴と成長のグラフ(入力速度・正確性・移動平均・目標)。CSVやJSONにも書き出せます。</li>
+      <li>苦手分析。キーごとの間違えやすさを色分けで表示し、苦手な文字や問題も一覧で見られます。</li>
+      <li>自分の問題も追加できます。1問ずつでも、TXTファイルからまとめてでも登録できます(UTF-8/Shift_JIS)。</li>
+      <li>インターネット接続・利用者登録は不要で、広告もありません。</li>
+    </ul>
+
+    <div class="download-box">
+      {% for f in app.files %}
+      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug, variant=f.key) }}">{{ f.filename }} をダウンロード</a>
+      <div class="meta">{{ f.label }}</div>
+      {% endfor %}
+      <div class="meta">これまでのダウンロード数: {{ download_count }}</div>
+      {% if updated_at %}<div class="meta">最終更新: {{ updated_at }}{% if app.version %} (v{{ app.version }}){% endif %}</div>{% endif %}
+      <div class="meta"><a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">ソースコード(GitHub)</a></div>
+      <div class="meta">※ Tiger標準のSafari/curlは現代のHTTPS証明書を検証できないため、ここから直接ダウンロードできない場合があります。当サイトでは <a href="{{ url_for('app_detail', lang=lang, slug='aquafox-ja') }}">Aquafox</a>（当サイトが日本語化パックを配布しているPowerPC向けブラウザ）をおすすめします。難しい場合は、現代のパソコンで取得してからコピーしてください。</div>
+    </div>
+
+    {% if app.changelog %}
+    <h2>更新履歴</h2>
+    <ul>
+      {% for entry in app.changelog %}
+      <li><strong>{{ entry.date }}</strong> &mdash; {{ entry.note }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <h2>動作環境</h2>
+    <ul>
+      <li><strong>Mac:</strong> macOS 10.13以降(Intel/Appleシリコン)は<code>KeyStep-mac.dmg</code>。Mac OS X 10.4 Tiger〜macOS 10.14(PowerPC/Intel)は<code>KeyStep-mac-legacy.dmg</code>を使ってください。</li>
+      <li><strong>Windows:</strong> Windows 7以降。Windows 10/11はほとんどが64ビット版です。どちらか分からないときは64ビット版を試して、開けなければ32ビット版を使ってください。</li>
+    </ul>
+
+    <h2>はじめかた</h2>
+    <ul>
+      <li><strong>Mac:</strong> ディスクイメージを開いて、KeyStepを「アプリケーション」フォルダにドラッグします。電子署名をしていないため、初めて開くときだけひと手間かかります。macOS 15以降は、一度ダブルクリックしてから、システム設定の「プライバシーとセキュリティ」で「このまま開く」を押してください。macOS 14以前は、control＋クリックで「開く」を選びます。</li>
+      <li><strong>Windows:</strong> zipを右クリックして「すべて展開」を選び、展開してできたフォルダの中の<code>KeyStep.exe</code>を開きます(zipを開いた中から直接起動すると、問題が読み込まれません)。「WindowsによってPCが保護されました」と出たら、「詳細情報」→「実行」を押してください。<code>KeyStep.exe</code>と同じ場所の<code>problems</code>フォルダは動かさないでください。</li>
+    </ul>
+
+    <p class="credit">
+      MITライセンスのフリーウェアです。現状のまま提供し、サポートはいたしません。ソースコードはGitHubで公開しています。
+    </p>
+    </div>
+
+    <div id="panel-tech" class="tab-panel">
+    <p>
+      KeyStepは、CとObjective-Cで約1万2千行のアプリです。入力の判定・時間の計測・履歴・苦手分析は、すべてC99で書いた1つの「共通コア」にまとめ、
+      各OSの部分は画面だけの薄い層にしています(MacはCocoa、WindowsはWin32 API)。そのため、MacでもWindowsでも、まったく同じ基準で入力を測ります。
+    </p>
+
+    <h3>Tigerから最新のmacOSまで</h3>
+    <p>
+      古いMac向けの版は、Tigerが入ったiBook G4の実機で、Xcode 2.5(Appleのgcc-4.0と10.4u SDK)を使ってビルドしています。PowerPCとIntelの両方で動くUniversal Binaryです。
+      最新のmacOS向けの版は、IntelとAppleシリコン用にビルドしています。nibファイルは使わず、画面はすべてコードで作っています。
+      Windows版はMac上でMinGW-w64を使って作り、Windows 7にも入っているCランタイムだけを使っています。
+    </p>
+
+    <h3>記録はSQLiteに</h3>
+    <p>
+      練習中の打鍵は1つ残らず、アプリに組み込んだSQLiteのデータベースに保存しています。過去の間違いは後から作り直せないので、最初の版から記録しています。
+      苦手なキーの色分けや苦手克服の出題は、この記録があるからできることです。PowerPCはバイトの並び順が違う(ビッグエンディアン)ので、保存するデータは並び順に左右されない形にしています。
+    </p>
+
+    <h3>作っていて気づいたこと</h3>
+    <div class="tech-note">
+      <strong>判定するのは確定した文字だけ。</strong> 日本語は日本語入力(IME)を通して打つので、変換中の文字は判定せず、確定した文字だけを判定します。
+      逆にコマンドやコードは、半角と全角、大文字と小文字、かっこ・記号・空白まで厳密に区別します。
+    </div>
+    <div class="tech-note">
+      <strong>zipの中の日本語のファイル名。</strong> Windows 7の「すべて展開」は、ファイル名がUTF-8だという印を読まないため、日本語の問題ファイルの名前が化けていました。
+      Windows用のzipは、ファイル名をShift_JIS(CP932)で記録するようにして、日本語のWindowsで正しく展開できるようにしています。
+    </div>
+
+    <p class="credit">
+      ソースコードは <a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a> で公開しています。
+    </p>
+    </div>
+  </div>
+  {% endif %}
+
+  {% include "partials/feedback_form.html" %}
+
+{% endblock %}

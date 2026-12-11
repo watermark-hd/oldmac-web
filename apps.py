@@ -9,6 +9,7 @@
 APPS = [
     {
         "slug": "aquafox-ja",
+        "tags": ["PowerPC"],
         "name": "Aquafox 日本語化パック",
         "name_en": "Aquafox Japanese Localization Pack",
         "tagline": "PowerPC Mac 向けブラウザ「Aquafox」を日本語表示にする言語パック",
@@ -29,6 +30,7 @@ APPS = [
     },
     {
         "slug": "aquafinder",
+        "tags": ["Intel", "Apple Silicon"],
         "name": "AquaFinder",
         "name_en": "AquaFinder",
         "tagline": "Mac OS X Tiger〜Snow Leopard時代のFinderを現行Macで再現したファイラー",
@@ -96,6 +98,7 @@ APPS = [
     },
     {
         "slug": "aqualink",
+        "tags": ["PowerPC"],
         "name": "AquaLink",
         "name_en": "AquaLink",
         "tagline": "PowerPC Mac G4をNAS化する、SMB3対応ファイルブラウザ",
@@ -249,6 +252,7 @@ APPS = [
     },
     {
         "slug": "ppc-claude-agent",
+        "tags": ["PowerPC"],
         "name": "PPC Claude Agent",
         "name_en": "PPC Claude Agent",
         "tagline": "PowerPC Mac (Tiger)のターミナルからAIと会話できる、Perl製の自己完結型エージェント（Claude / Gemini / ローカルLLM対応）",
@@ -352,6 +356,7 @@ APPS = [
     },
     {
         "slug": "exfat-tiger-ppc",
+        "tags": ["PowerPC"],
         "name": "exFAT for Tiger (PowerPC)",
         "name_en": "exFAT for Tiger (PowerPC)",
         "tagline": "PowerPC Mac OS X 10.4 (Tiger)でexFATドライブの読み書き・マウントができるようにするメニューバーアプリ",
@@ -394,6 +399,7 @@ APPS = [
     },
     {
         "slug": "kodama",
+        "tags": ["PowerPC"],
         "name": "コダマ (Kodama)",
         "name_en": "Kodama",
         "tagline": "PowerPC Mac (Tiger) 向け、WebKit不使用の超軽量3ペイン型Webリーダー",
@@ -421,6 +427,7 @@ APPS = [
     },
     {
         "slug": "apython312",
+        "tags": ["PowerPC"],
         "name": "Python 3.12",
         "name_en": "Python 3.12",
         "tagline": "PowerPC Mac (Tiger) 向けにビルドしたCPython 3.12.11 + pip。再配置可能な個人ビルド",
@@ -443,6 +450,7 @@ APPS = [
     },
     {
         "slug": "tiger-quicklook",
+        "tags": ["PowerPC"],
         "name": "Tiger QuickLook",
         "name_en": "Tiger QuickLook",
         "tagline": "Mac OS X 10.4 Tiger 実機向けの軽量Quick Look代替。Finderでファイルを選んでSpaceキーでプレビュー（画像・PDF・テキスト・Officeなど）",
@@ -485,6 +493,7 @@ APPS = [
     },
     {
         "slug": "retrocert",
+        "tags": ["PowerPC"],
         "name": "RetroCert",
         "name_en": "RetroCert",
         "tagline": "古いMacの証明書ストアを、署名検証つきで安全に更新するツール。ただし効果は限定的です（詳細は概要欄で）",
@@ -507,6 +516,7 @@ APPS = [
     },
     {
         "slug": "ppc-trackpad-scroll",
+        "tags": ["PowerPC"],
         "name": "PPC Trackpad Scroll",
         "name_en": "PPC Trackpad Scroll",
         "tagline": "2本指スクロール非対応のPowerPCトラックパッドで、⌘＋トラックパッド移動をスクロールに変換する常駐アプリ",
@@ -529,6 +539,7 @@ APPS = [
     },
     {
         "slug": "advisor",
+        "tags": ["Intel"],
         "name": "Advisor - ノート型AIエージェント",
         "name_en": "Advisor - Notebook-style AI Agent",
         "tagline": "Claude/Geminiを切り替えて会話もできてコーディング相談もできる、Intel Mac(Mavericks〜High Sierra)向け軽量AIエージェント。既定の「ノート」モードは、1冊のノートに追記し合うような会話UI",
@@ -551,6 +562,7 @@ APPS = [
     },
     {
         "slug": "retrodng",
+        "tags": ["PowerPC"],
         "name": "RetroDNG",
         "name_en": "RetroDNG",
         "tagline": "PowerMac G4・iBook G4でも最新カメラのRAW現像を。新しいカメラのRAWを、Photoshop CS2/CS4のCamera Rawで開けるDNGに変換するアプリ",
@@ -573,6 +585,7 @@ APPS = [
     },
     {
         "slug": "lightwriter",
+        "tags": ["PowerPC", "Intel"],
         "name": "LightWriter",
         "name_en": "LightWriter",
         "tagline": "古いMacで報告書・レポート・小説を快適に書くための、軽い長文エディタ。見出し一覧とアイディアカード、文庫本風の「縦書きで読む」、Word/RTF書き出しに対応",
@@ -604,7 +617,37 @@ APPS = [
         ],
     },
     {
+        "slug": "keystep",
+        "tags": ["PowerPC", "Intel", "Apple Silicon", "Windows"],
+        "name": "KeyStep - 実践型タイピング練習",
+        "name_en": "KeyStep - Japanese Typing Practice",
+        "tagline": "ゲームで終わらない、実践型タイピング練習アプリ。国語・短文からターミナル・Python・SQLまで1,930問。記録と苦手分析で、自分の上達が見える",
+        "tagline_en": "A Japanese typing practice app for real work, not a game. 1,930 drills from everyday Japanese to Terminal commands, Python and SQL, with history graphs and weak-key analysis.",
+        "platform": "Mac (Tiger〜最新) / Windows 7以降 向け",
+        "platform_en": "For Macs (Tiger to latest) & Windows 7 or later",
+        "filename": "KeyStep-mac.dmg",
+        "files": [
+            {"key": "mac", "filename": "KeyStep-mac.dmg", "label": "Mac(macOS 10.13以降・Intel/Appleシリコン)", "label_en": "Mac (macOS 10.13 or later, Intel / Apple Silicon)"},
+            {"key": "mac-legacy", "filename": "KeyStep-mac-legacy.dmg", "label": "古いMac(Mac OS X 10.4 Tiger〜macOS 10.14・PowerPC/Intel)", "label_en": "Older Macs (Mac OS X 10.4 Tiger to macOS 10.14, PowerPC / Intel)"},
+            {"key": "win64", "filename": "KeyStep-win64.zip", "label": "Windows 7以降 64ビット版(Windows 10/11はほとんどこちら)", "label_en": "Windows 7 or later, 64-bit (most Windows 10/11 PCs)"},
+            {"key": "win32", "filename": "KeyStep-win32.zip", "label": "Windows 7以降 32ビット版", "label_en": "Windows 7 or later, 32-bit"},
+        ],
+        "version": "1.1.0",
+        "github_url": "https://github.com/watermark-hd/KeyStep",
+        "category": "app",
+        "comment": "ゲーム性ではなく、成長性。アプリの中のキャラクターではなく、使う人自身がレベルアップする。そんなタイピング練習アプリを目指しました。仕事やプログラミングで本当に打つ言葉を、記録を見ながら着実に練習できます。",
+        "comment_en": "Growth, not a game. Not a character inside the app leveling up, but you. That was the idea. You practice the words you really type at work or when programming, and watch your own records get better.",
+        "changelog": [
+            {
+                "date": "2026-12-11",
+                "note": "初版公開(1.1.0)。Mac(PowerPCのTigerから最新のmacOSまで)とWindows 7以降に対応。自由練習・1分間測定・苦手克服の3つの練習方式、次に押すキーと指の案内、履歴と成長のグラフ、苦手なキーの色分け表示、自分の問題の追加(TXTファイルからまとめて登録もできます)",
+                "note_en": "First public release (1.1.0), for Macs from PowerPC Tiger to the latest macOS, and Windows 7 or later. Free practice, 1-minute test and weak-spot practice, an on-screen keyboard showing the next key and finger, history graphs, a color map of your weak keys, and your own drills (including bulk import from TXT files).",
+            },
+        ],
+    },
+    {
         "slug": "mac-snow-leopard-linux",
+        "tags": ["Linux"],
         "name": "Mac OSX Snow Leopard風 Linux",
         "name_en": "Mac OS X Snow Leopard-inspired Linux",
         "tagline": "MX Linux ベース。OSX 10.4～10.6 当時のシンプルなUIを再現したディストリビューション",

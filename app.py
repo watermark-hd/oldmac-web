@@ -288,13 +288,23 @@ def _hash_ip(ip):
     return hashlib.sha256(f"{salt}|{ip}".encode()).hexdigest()[:16]
 
 
-@app.route("/download/<slug>", defaults={"lang": "ja"}, strict_slashes=False)
-@app.route("/<lang>/download/<slug>", strict_slashes=False)
-def download(lang, slug):
+@app.route("/download/<slug>", defaults={"lang": "ja", "variant": None}, strict_slashes=False)
+@app.route("/<lang>/download/<slug>", defaults={"variant": None}, strict_slashes=False)
+@app.route("/download/<slug>/<variant>", defaults={"lang": "ja"}, strict_slashes=False)
+@app.route("/<lang>/download/<slug>/<variant>", strict_slashes=False)
+def download(lang, slug, variant):
     if lang not in SUPPORTED_LANGS:
         abort(404)
     if slug not in APPS_BY_SLUG or not APPS_BY_SLUG[slug]["filename"]:
         abort(404)
+    # Mac用・Windows用など配布物が複数あるアプリは "files" から選ぶ。
+    # ダウンロード数はどの配布物でもアプリ単位でまとめて数える。
+    filename = APPS_BY_SLUG[slug]["filename"]
+    if variant is not None:
+        match = [f for f in APPS_BY_SLUG[slug].get("files", []) if f["key"] == variant]
+        if not match:
+            abort(404)
+        filename = match[0]["filename"]
     # HEADはリンク確認ツールが送るもので、ダウンロードではないので記録しない。
     if request.method == "GET":
         ua = request.headers.get("User-Agent", "")
@@ -312,7 +322,7 @@ def download(lang, slug):
             ),
         )
         db.commit()
-    return send_from_directory(XPI_DIR, APPS_BY_SLUG[slug]["filename"], as_attachment=True)
+    return send_from_directory(XPI_DIR, filename, as_attachment=True)
 
 
 @app.route("/retrocert/<path:filename>")
@@ -591,6 +601,7 @@ def sitemap():
         "/ja/apps/retrocert/", "/en/apps/retrocert/",
         "/ja/apps/retrodng/", "/en/apps/retrodng/",
         "/ja/apps/lightwriter/", "/en/apps/lightwriter/",
+        "/ja/apps/keystep/", "/en/apps/keystep/",
         "/ja/apps/ppc-trackpad-scroll/", "/en/apps/ppc-trackpad-scroll/",
         "/ja/apps/advisor/", "/en/apps/advisor/",
         "/ja/articles/why-old-macs/", "/en/articles/why-old-macs/",

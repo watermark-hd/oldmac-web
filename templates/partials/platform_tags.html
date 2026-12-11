@@ -1,0 +1,6 @@
+{# 対応環境のマーク（PowerPC / Intel / Apple Silicon / Windows / Linux）。apps.py の "tags" から出す #}
+{% if app.tags %}
+<span class="platform-tags">
+  {% for t in app.tags %}<span class="platform-tag platform-tag--{{ t | lower | replace(' ', '-') }}">{{ t }}</span>{% endfor %}
+</span>
+{% endif %}
