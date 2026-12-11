@@ -26,7 +26,7 @@ body {
 }
 
 .wrap {
-  max-width: 760px;
+  max-width: 960px;
   margin: 0 auto;
   padding: 32px 20px 64px 20px;
 }
@@ -902,7 +902,7 @@ footer {
   border: 1px solid currentColor;
   background: var(--card-bg);
 }
-.platform-tag--powerpc       { color: #b4542a; }
+.platform-tag--powerpc       { color: #1f9a5a; }
 .platform-tag--intel         { color: #2a63b4; }
 .platform-tag--apple-silicon { color: #555; }
 .platform-tag--windows       { color: #0f7a8a; }
