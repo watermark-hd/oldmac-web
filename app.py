@@ -1,4 +1,5 @@
 import hashlib
+import os
 import re
 import smtplib
 import sqlite3
@@ -239,6 +240,14 @@ def get_recent_updates(min_shown=3, within_days=30):
 SUPPORTED_LANGS = {"ja", "en"}
 
 
+def get_app_icons():
+    """アイコン画像(tools/make_icons.py で作成)があるアプリの slug の集合を返す。"""
+    icon_dir = os.path.join(app.static_folder, "img", "icons")
+    if not os.path.isdir(icon_dir):
+        return set()
+    return {f[:-4] for f in os.listdir(icon_dir) if f.endswith(".png")}
+
+
 @app.route("/<lang>/", strict_slashes=False)
 @app.route("/<lang>", strict_slashes=False)
 @app.route("/", defaults={"lang": "ja"}, strict_slashes=False)
@@ -251,6 +260,7 @@ def top(lang="ja"):
         apps=APPS,
         download_counts=get_download_counts(),
         updated_ats={a["slug"]: get_updated_at(a["filename"]) for a in APPS},
+        app_icons=get_app_icons(),
         recent_updates=get_recent_updates(),
     )
 

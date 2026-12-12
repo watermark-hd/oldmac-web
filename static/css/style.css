@@ -915,3 +915,27 @@ footer {
 .download-box .meta + .download-button {
   margin-top: 16px;
 }
+
+/* アプリ名の左に置くアイコン。画像がないアプリは頭文字を出す */
+.app-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.app-card-icon {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+}
+.app-card-icon--letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--aqua-light);
+  color: var(--aqua-dark);
+  font-size: 22px;
+  font-weight: 800;
+}

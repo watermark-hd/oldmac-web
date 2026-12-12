@@ -26,7 +26,14 @@
       {% for app in apps %}
         {% if app.category == 'app' %}
         <li class="app-card">
-          <a class="app-card-title" href="{{ url_for('app_detail', lang=lang, slug=app.slug) }}">{% if lang == 'en' %}{{ app.name_en }}{% else %}{{ app.name }}{% endif %}</a>
+          <div class="app-card-head">
+            {% if app.slug in app_icons %}
+            <img class="app-card-icon" src="{{ url_for('static', filename='img/icons/' ~ app.slug ~ '.png') }}" width="44" height="44" alt="">
+            {% else %}
+            <span class="app-card-icon app-card-icon--letter" aria-hidden="true">{{ app.name_en[0] }}</span>
+            {% endif %}
+            <a class="app-card-title" href="{{ url_for('app_detail', lang=lang, slug=app.slug) }}">{% if lang == 'en' %}{{ app.name_en }}{% else %}{{ app.name }}{% endif %}</a>
+          </div>
           <div class="app-card-badges">
           {% include "partials/platform_tags.html" %}
           <span class="app-card-platform">{% if lang == 'en' %}{{ app.platform_en or app.platform }}{% else %}{{ app.platform }}{% endif %}</span>
