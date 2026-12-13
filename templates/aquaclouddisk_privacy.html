@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{% if lang == 'en' %}AquaCloudDisk Privacy Policy{% else %}AquaCloudDisk プライバシーポリシー{% endif %}{% endblock %}
+{% block meta_description %}{% if lang == 'en' %}Privacy policy for AquaCloudDisk, an unofficial Dropbox client for PowerPC Macs.{% else %}PowerPC Mac向けの非公式Dropboxクライアント、AquaCloudDiskのプライバシーポリシーです。{% endif %}{% endblock %}
+
+{% block content %}
+
+  <a class="back-link" href="{{ url_for('app_detail', lang=lang, slug='aquaclouddisk') }}">
+    &laquo; {% if lang == 'en' %}Back to AquaCloudDisk{% else %}AquaCloudDiskのページに戻る{% endif %}
+  </a>
+
+  <h1>{% if lang == 'en' %}AquaCloudDisk Privacy Policy{% else %}AquaCloudDisk プライバシーポリシー{% endif %}</h1>
+
+  {% if lang == 'en' %}
+  <p>AquaCloudDisk is an unofficial Dropbox client. It is not made, endorsed or supported by Dropbox, Inc.</p>
+  <h2>What AquaCloudDisk collects</h2>
+  <p>Nothing. The developer of AquaCloudDisk receives no data about you, your files or your use of the app. There are no analytics, no advertising and no intermediary server.</p>
+  <h2>Where your data goes</h2>
+  <p>AquaCloudDisk talks directly to Dropbox (api.dropboxapi.com and content.dropboxapi.com) over HTTPS. When you allow access, AquaCloudDisk can reach all the files in your Dropbox, so that you can use your own folders. It only acts on the folders you open and the files you choose, and it has no command to delete files on Dropbox. It sends and receives only what is needed to connect, list folders, create folders, and upload or download the files you choose. Dropbox handles that data under its own privacy policy:<br>
+  <a href="https://www.dropbox.com/privacy" target="_blank" rel="noopener noreferrer">https://www.dropbox.com/privacy</a></p>
+  <h2>What is stored on your Mac</h2>
+  <ul>
+    <li>In your keychain: the key that keeps you connected to Dropbox. AquaCloudDisk never sees your Dropbox password, because you log in on the Dropbox website.</li>
+    <li>In the app's preferences: the window layout and the last folder you saved to.</li>
+    <li>The files you download, in the folder you choose.</li>
+  </ul>
+  <h2>Sending the code from your phone</h2>
+  <p>If you choose "From your phone" when connecting, AquaCloudDisk temporarily opens a small page on your local network to receive the code. This page uses plain HTTP, so other people on the same network could see the code. The code alone is not enough to connect: it also needs a secret that never leaves your Mac except to go to Dropbox over HTTPS. If you prefer not to use this page, choose "Type it here".</p>
+  <h2>Removing your data</h2>
+  <p>Choose File &gt; Disconnect. This deletes the key from your keychain and asks Dropbox to revoke access. You can also remove the app at any time in your account settings on the Dropbox website. Your files are not deleted.</p>
+  <h2>Scope and contact</h2>
+  <p>This policy is about the AquaCloudDisk app. This website itself uses Google Analytics and counts downloads.</p>
+  <p>Questions? Please use the <a href="{{ url_for('feedback', lang=lang) }}">feedback form</a>.</p>
+  <p class="credit">Last updated: 2026-12-13</p>
+  {% else %}
+  <p>AquaCloudDisk は非公式の Dropbox クライアントです。Dropbox, Inc. が開発・推奨・サポートするものではありません。</p>
+  <h2>収集する情報</h2>
+  <p>ありません。利用者、ファイル、利用状況に関する情報が AquaCloudDisk の開発者に送られることはありません。利用状況の解析、広告、中継サーバーはいずれも使っていません。</p>
+  <h2>データの送り先</h2>
+  <p>AquaCloudDisk は Dropbox（api.dropboxapi.com と content.dropboxapi.com）と HTTPS で直接通信します。接続を許可すると、普段のフォルダを使えるように、AquaCloudDisk から Dropbox のすべてのファイルに手が届くようになります。ただし、操作するのは開いたフォルダと選んだファイルだけで、Dropbox のファイルを削除する機能はありません。送受信するのは、接続、フォルダの一覧と作成、および選んだファイルの送信と保存に必要な情報だけです。Dropbox に渡ったデータは、Dropbox のプライバシーポリシーに従って扱われます。<br>
+  <a href="https://www.dropbox.com/privacy" target="_blank" rel="noopener noreferrer">https://www.dropbox.com/privacy</a></p>
+  <h2>お使いの Mac に保存するもの</h2>
+  <ul>
+    <li>キーチェーン：Dropbox との接続を保つための鍵。ログインは Dropbox の Web サイトで行うため、AquaCloudDisk が Dropbox のパスワードを知ることはありません。</li>
+    <li>アプリの設定：ウインドウの配置と、最後に保存先に選んだフォルダ。</li>
+    <li>保存したファイル：選んだフォルダに置かれます。</li>
+  </ul>
+  <h2>iPhone などからコードを送る機能</h2>
+  <p>接続時に「iPhone などから送る」を選ぶと、コードを受け取るための小さなページを LAN 内に一時的に開きます。このページは暗号化されない HTTP を使うため、同じ LAN にいる人にコードを見られる可能性があります。ただし、コードだけでは接続できません。接続には、お使いの Mac から Dropbox へ HTTPS で送る以外には外に出ない、別の秘密の値も必要です。このページを使いたくない場合は「手で入力」を選んでください。</p>
+  <h2>情報の削除</h2>
+  <p>「ファイル」メニューの「接続解除」を選ぶと、キーチェーンの鍵を削除し、Dropbox に許可の取り消しを依頼します。Dropbox の Web サイトのアカウント設定からも、いつでも接続を解除できます。ファイルは削除されません。</p>
+  <h2>このポリシーの対象とお問い合わせ</h2>
+  <p>このポリシーは、AquaCloudDisk というアプリについてのものです。このWebサイト自体は、アクセス解析に Google Analytics を使い、ダウンロード数を数えています。</p>
+  <p>ご質問は<a href="{{ url_for('feedback', lang=lang) }}">フィードバック</a>からお送りください。</p>
+  <p class="credit">最終更新日: 2026-12-13</p>
+  {% endif %}
+
+{% endblock %}

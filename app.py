@@ -280,6 +280,15 @@ def app_detail(lang, slug):
     )
 
 
+@app.route("/apps/aquaclouddisk/privacy", defaults={"lang": "ja"}, strict_slashes=False)
+@app.route("/<lang>/apps/aquaclouddisk/privacy", strict_slashes=False)
+def aquaclouddisk_privacy(lang):
+    """AquaCloudDisk 専用のプライバシーポリシー(Dropbox の審査で URL が必要)。"""
+    if lang not in SUPPORTED_LANGS:
+        abort(404)
+    return render_template("aquaclouddisk_privacy.html", lang=lang)
+
+
 # curl/wget は意図的に含めない: Tiger機の利用者は新しいcurlで取得するよう
 # 案内しているので、それは本物のダウンロードとして数える。
 _BOT_UA_MARKERS = (
@@ -621,6 +630,8 @@ def sitemap():
         "/ja/apps/retrodng/", "/en/apps/retrodng/",
         "/ja/apps/lightwriter/", "/en/apps/lightwriter/",
         "/ja/apps/keystep/", "/en/apps/keystep/",
+        "/ja/apps/aquaclouddisk/", "/en/apps/aquaclouddisk/",
+        "/ja/apps/aquaclouddisk/privacy/", "/en/apps/aquaclouddisk/privacy/",
         "/ja/apps/ppc-trackpad-scroll/", "/en/apps/ppc-trackpad-scroll/",
         "/ja/apps/advisor/", "/en/apps/advisor/",
         "/ja/articles/why-old-macs/", "/en/articles/why-old-macs/",
