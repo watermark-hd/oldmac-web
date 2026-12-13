@@ -672,8 +672,8 @@ APPS = [
         "changelog": [
             {
                 "date": "2026-12-13",
-                "note": "公開テスト版(0.1)を公開。フォルダの閲覧、ファイルの送信と保存(ドラッグ&ドロップ対応)、新規フォルダの作成、iPhoneなどでQRコードを読み取るログインに対応しました。動作確認はiBook G4だけなので、ほかの機種での動作報告をお待ちしています",
-                "note_en": "First public beta (0.1). Browse your folders, upload and download files (with drag and drop), create folders, and log in by scanning a QR code with your phone. Only tested on an iBook G4 so far, so reports from other Macs are very welcome.",
+                "note": "公開テスト版(0.1)を公開。フォルダの閲覧、ファイルの送信と保存(ドラッグ&ドロップ対応)、新規フォルダの作成、iPhoneなどでQRコードを読み取るログインに対応しました。iBook G4とPowerBook G4で動作を確認しています。ほかの機種での動作報告をお待ちしています",
+                "note_en": "First public beta (0.1). Browse your folders, upload and download files (with drag and drop), create folders, and log in by scanning a QR code with your phone. Tested on an iBook G4 and a PowerBook G4. Reports from other Macs are very welcome.",
             },
         ],
     },
