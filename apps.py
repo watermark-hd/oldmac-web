@@ -659,7 +659,7 @@ APPS = [
         "tags": ["PowerPC"],
         "name": "AquaCloudDisk",
         "name_en": "AquaCloudDisk",
-        "tagline": "異なる世代、同じクラウド。PowerPC Macのための軽量なDropboxクライアント(非公式・公開テスト版)。普段のDropboxをTigerから直接開いて、ドラッグ&ドロップで送る・保存する",
+        "tagline": "世代は違っても、同じクラウド。PowerPC Macのための軽量なDropboxクライアント(非公式・公開テスト版)。普段のDropboxをTigerから直接開いて、ドラッグ&ドロップで送る・保存する",
         "tagline_en": "Different generations. Same cloud. A lightweight, unofficial Dropbox client for PowerPC Macs (public beta). Open your own Dropbox right from Tiger, and upload or download with drag and drop.",
         "platform": "PowerPC Mac (Tiger) 向け",
         "platform_en": "For PowerPC Macs (Tiger)",
