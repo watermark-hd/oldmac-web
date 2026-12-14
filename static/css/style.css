@@ -939,3 +939,11 @@ footer {
   font-size: 22px;
   font-weight: 800;
 }
+
+/* アプリ名の下に置くキャッチコピー */
+.app-slogan {
+  margin: 0 0 12px 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--aqua-dark);
+}
