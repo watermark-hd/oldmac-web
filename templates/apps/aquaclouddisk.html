@@ -69,7 +69,7 @@
       <li>A PowerPC Mac with Mac OS X 10.4 Tiger</li>
       <li>An internet connection and a Dropbox account</li>
       <li>A phone, tablet or newer computer to log in with (browsers on old Macs often cannot open the Dropbox login page)</li>
-      <li><strong>Tested on:</strong> iBook G4 and PowerBook G4 (800MHz), both on 10.4.11. On each, files over 80MB transferred fine.</li>
+      <li><strong>Tested on:</strong> iBook G4 and PowerBook G4 (800MHz), both on 10.4.11. On each, files over 80MB transferred fine. With 0.2, a 730MB file did too.</li>
       <li><strong>Not tested yet:</strong> G3, G5, Mac OS X 10.5 Leopard. Whether it works or not, <a href="{{ url_for('feedback', lang=lang) }}">reports</a> are welcome.</li>
     </ul>
 
@@ -99,7 +99,7 @@
     <ul>
       <li>Please back up important files first.</li>
       <li>There is no automatic sync, and your Dropbox does not appear as a disk in the Finder.</li>
-      <li>Each file can be up to 100 MiB.</li>
+      <li>Each file can be up to 2 GB. If the connection drops during a transfer, it continues from where it stopped.</li>
       <li>Folders and packages (such as apps) cannot be uploaded. Put them in an archive first.</li>
       <li>You cannot delete, move or rename items on Dropbox.</li>
     </ul>
@@ -142,6 +142,13 @@
     <h3>Keeping files intact</h3>
     <p>
       Downloads are written to a temporary file first, checked against Dropbox's content_hash (SHA-256 over 4 MiB blocks), and only then given their real name.
+    </p>
+
+    <h3>Picking up after a lost connection</h3>
+    <p>
+      Uploads over 16 MiB are sent in 16 MiB pieces, so only the piece that was cut off is sent again. Smaller uploads simply start over.
+      Downloads ask Dropbox for just the remaining part, and the whole file is still checked at the end.
+      On an iBook G4 with a stand-in server, a 2 GB file came through intact using about 5 MB of memory.
     </p>
 
     <h3>A lesson along the way</h3>
@@ -206,7 +213,7 @@
       <li>PowerPC Mac、Mac OS X 10.4 Tiger</li>
       <li>インターネット接続と、Dropboxのアカウント</li>
       <li>ログイン用のiPhoneなどのスマートフォン、または新しいパソコン(古いMacのブラウザでは、Dropboxのログイン画面を開けないことが多いため)</li>
-      <li><strong>確認済み:</strong> iBook G4、PowerBook G4(800MHz)。どちらも10.4.11で、80MBを超えるファイルも転送できました。</li>
+      <li><strong>確認済み:</strong> iBook G4、PowerBook G4(800MHz)。どちらも10.4.11で、80MBを超えるファイルを転送できました。0.2では730MBのファイルも転送できています。</li>
       <li><strong>未確認:</strong> G3、G5、Mac OS X 10.5 Leopard。動いた・動かなかったの<a href="{{ url_for('feedback', lang=lang) }}">動作報告</a>をお待ちしています。</li>
     </ul>
 
@@ -236,7 +243,7 @@
     <ul>
       <li>大切なファイルは、先にバックアップをお取りください。</li>
       <li>自動同期はしません。Finderにディスクとして表示されることもありません。</li>
-      <li>1ファイルの上限は100 MiBです。</li>
+      <li>1ファイルの上限は2 GBです。転送中に通信が切れても、続きから再開します。</li>
       <li>フォルダや、アプリなどのパッケージは送れません。先に圧縮してください。</li>
       <li>Dropbox上の項目の削除・移動・名前の変更はできません。</li>
     </ul>
@@ -279,6 +286,13 @@
     <h3>ファイルが壊れないように</h3>
     <p>
       保存するときは、いったん一時ファイルに書き、Dropboxのcontent_hash(4 MiBごとのSHA-256)と照合してから正式な名前に変えます。
+    </p>
+
+    <h3>通信が切れても続きから</h3>
+    <p>
+      16 MiBを超えるファイルは16 MiBずつに分けて送るので、切れたときは、その部分だけを送り直します。小さいファイルは最初から送り直します。
+      保存のときは残りの部分だけをDropboxに頼み、最後にファイル全体を照合します。
+      iBook G4と試験用の模擬サーバーでは、2 GBのファイルを約5 MBのメモリで正しく転送できました。
     </p>
 
     <h3>つまずいたところ</h3>

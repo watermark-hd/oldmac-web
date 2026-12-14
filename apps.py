@@ -664,12 +664,17 @@ APPS = [
         "platform": "PowerPC Mac (Tiger) 向け",
         "platform_en": "For PowerPC Macs (Tiger)",
         "filename": "AquaCloudDisk.dmg",
-        "version": "0.1",
+        "version": "0.2",
         "github_url": "https://github.com/watermark-hd/AquaCloudDisk",
         "category": "app",
         "comment": "古いPowerBook G4を押し入れから引っ張り出してみたら、公式アプリのサポートが終了していて、接続できなくなってたんです。自分で解析しながら作ったらバグだらけ。AIのおかげで形になりました。",
         "comment_en": "I pulled my old PowerBook G4 out of the attic, and found that the official app was no longer supported and couldn't connect anymore. I tried to figure it out and build one myself, and it was full of bugs. Thanks to AI, it finally took shape.",
         "changelog": [
+            {
+                "date": "2026-12-14",
+                "note": "0.2: 1ファイルの上限を100 MiBから2 GBに広げました。転送中に通信が切れても、つなぎ直せば続きから再開します(16 MiB以下の送信は最初から送り直します)。大きなファイルを送る前にDropboxの空き容量を確かめ、転送中は自動でスリープしないようにしました",
+                "note_en": "0.2: Each file can now be up to 2 GB (was 100 MiB). If the connection drops during a transfer, it continues from where it stopped once you are back online (uploads of 16 MiB or less start over). It also checks the free space in your Dropbox before a large upload, and keeps the Mac from going to sleep by itself during a transfer.",
+            },
             {
                 "date": "2026-12-13",
                 "note": "公開テスト版(0.1)を公開。フォルダの閲覧、ファイルの送信と保存(ドラッグ&ドロップ対応)、新規フォルダの作成、iPhoneなどでQRコードを読み取るログインに対応しました。iBook G4とPowerBook G4で動作を確認しています。ほかの機種での動作報告をお待ちしています",
