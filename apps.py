@@ -106,12 +106,17 @@ APPS = [
         "platform": "PowerPC Mac (Tiger) 向け",
         "platform_en": "For PowerPC Macs (Tiger)",
         "filename": "AquaLink.zip",
-        "version": "0.5.26",
+        "version": "0.5.27",
         "github_url": "https://github.com/watermark-hd/ppc-mac-modernization/tree/main/smb3/AquaLink",
         "category": "app",
         "comment": "PowerMac G4、iBook G4、iMac G5（未検証） そんなマシンたちにまだ活躍してもらうために作りました。昔のデータが入りっぱなし、元データを作った時の環境が知りたい。そんな事情で作りました。",
         "comment_en": "Made so PowerMac G4s, iBook G4s, and (untested) iMac G5s can keep earning their keep. Old data still sitting on them, and I wanted to see it in the environment it was actually made in — that's the real reason.",
         "changelog": [
+            {
+                "date": "2026-12-15",
+                "note": "新しいMacのFinderから、古いMacの共有フォルダへのコピーが失敗する問題を直しました。大きなファイルはエラー-36になり、小さなファイルはコピーできたように見えて中身が空(0バイト)になっていました。新しいmacOSはファイルを小分けにして送るのに、共有サーバーがそれを受け取れなかったのが原因です。以前の版で新しいMacから古いMacへコピーしたファイルは、空になっていないか確かめてください。コピーが始まるまで0KBのまま30秒ほど待たされることもなくなりました。大きなファイルも少しずつ受け渡すので古いMacのメモリを圧迫せず、2GBを超えるファイルも扱えます。また、AquaLinkのウインドウからのアップロードが失敗したときは、理由が下の欄に残るようにしました(書き込みの許可がない共有フォルダなら、そう表示します)。iBook G4(Tiger 10.4.11)と、MacBook Air(macOS 27)・Windows PCで確認しました。",
+                "note_en": "Fixed copying files from a modern Mac's Finder to a folder shared from the old Mac. Larger files failed with error -36, and small files seemed to copy but arrived empty (0 bytes). Modern macOS sends uploads in small chunks, and the share server didn't understand that. If you copied files to the old Mac from a modern Mac with an earlier version, please check they aren't empty. Copies also no longer sit at 0 KB for about 30 seconds before starting. Files are now passed along in small pieces, so big files don't strain the old Mac's memory, and files over 2GB work. And when an upload from the AquaLink window fails, the reason now stays in the status line (if you don't have permission to write to the shared folder, it says so). Tested on an iBook G4 (Tiger 10.4.11) with a MacBook Air (macOS 27) and a Windows PC.",
+            },
             {
                 "date": "2026-12-09",
                 "note": "AquaLinkからFinderへ大きなファイルをドラッグすると、レインボーカーソルが出たまま止まり、進み具合も分からない問題を直しました(72.5MBのファイルで約1分固まっていました)。今は裏でコピーするので固まらず、下の欄に何%・何MBまで進んだかと、進捗バーが出ます。NASへのアップロードも同じ仕組みにしました。また、iBookがスリープから戻ったあとなどに、AquaLinkが何も言わずに終了してしまうことがあったのも直しました。あわせてウインドウの見た目を整理しています(暗号化の設定は「オプション...」ボタンの中に移りました)。",
