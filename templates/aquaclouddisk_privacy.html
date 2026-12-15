@@ -16,7 +16,7 @@
   <h2>What AquaCloudDisk collects</h2>
   <p>Nothing. The developer of AquaCloudDisk receives no data about you, your files or your use of the app. There are no analytics, no advertising and no intermediary server.</p>
   <h2>Where your data goes</h2>
-  <p>AquaCloudDisk talks directly to Dropbox (api.dropboxapi.com and content.dropboxapi.com) over HTTPS. When you allow access, AquaCloudDisk can reach all the files in your Dropbox, so that you can use your own folders. It only acts on the folders you open and the files you choose, and it has no command to delete files on Dropbox. It sends and receives only what is needed to connect, list folders, create folders, and upload or download the files you choose. Dropbox handles that data under its own privacy policy:<br>
+  <p>AquaCloudDisk talks directly to Dropbox (api.dropboxapi.com and content.dropboxapi.com) over HTTPS. When you allow access, AquaCloudDisk can reach all the files in your Dropbox, so that you can use your own folders. It only acts on the folders you open and the files you choose. It deletes a file on Dropbox only when you choose Delete and confirm it. It sends and receives only what is needed to connect, list folders, create folders, and upload, download or delete the files you choose. Dropbox handles that data under its own privacy policy:<br>
   <a href="https://www.dropbox.com/privacy" target="_blank" rel="noopener noreferrer">https://www.dropbox.com/privacy</a></p>
   <h2>What is stored on your Mac</h2>
   <ul>
@@ -31,13 +31,13 @@
   <h2>Scope and contact</h2>
   <p>This policy is about the AquaCloudDisk app. This website itself uses Google Analytics and counts downloads.</p>
   <p>Questions? Please use the <a href="{{ url_for('feedback', lang=lang) }}">feedback form</a>.</p>
-  <p class="credit">Last updated: 2026-12-13</p>
+  <p class="credit">Last updated: 2026-12-15</p>
   {% else %}
   <p>AquaCloudDisk は非公式の Dropbox クライアントです。Dropbox, Inc. が開発・推奨・サポートするものではありません。</p>
   <h2>収集する情報</h2>
   <p>ありません。利用者、ファイル、利用状況に関する情報が AquaCloudDisk の開発者に送られることはありません。利用状況の解析、広告、中継サーバーはいずれも使っていません。</p>
   <h2>データの送り先</h2>
-  <p>AquaCloudDisk は Dropbox（api.dropboxapi.com と content.dropboxapi.com）と HTTPS で直接通信します。接続を許可すると、普段のフォルダを使えるように、AquaCloudDisk から Dropbox のすべてのファイルに手が届くようになります。ただし、操作するのは開いたフォルダと選んだファイルだけで、Dropbox のファイルを削除する機能はありません。送受信するのは、接続、フォルダの一覧と作成、および選んだファイルの送信と保存に必要な情報だけです。Dropbox に渡ったデータは、Dropbox のプライバシーポリシーに従って扱われます。<br>
+  <p>AquaCloudDisk は Dropbox（api.dropboxapi.com と content.dropboxapi.com）と HTTPS で直接通信します。接続を許可すると、普段のフォルダを使えるように、AquaCloudDisk から Dropbox のすべてのファイルに手が届くようになります。ただし、操作するのは開いたフォルダと選んだファイルだけです。Dropbox のファイルを削除するのは、あなたが「削除」を選び、確認画面で承認したときだけです。送受信するのは、接続、フォルダの一覧と作成、および選んだファイルの送信・保存・削除に必要な情報だけです。Dropbox に渡ったデータは、Dropbox のプライバシーポリシーに従って扱われます。<br>
   <a href="https://www.dropbox.com/privacy" target="_blank" rel="noopener noreferrer">https://www.dropbox.com/privacy</a></p>
   <h2>お使いの Mac に保存するもの</h2>
   <ul>
@@ -52,7 +52,7 @@
   <h2>このポリシーの対象とお問い合わせ</h2>
   <p>このポリシーは、AquaCloudDisk というアプリについてのものです。このWebサイト自体は、アクセス解析に Google Analytics を使い、ダウンロード数を数えています。</p>
   <p>ご質問は<a href="{{ url_for('feedback', lang=lang) }}">フィードバック</a>からお送りください。</p>
-  <p class="credit">最終更新日: 2026-12-13</p>
+  <p class="credit">最終更新日: 2026-12-15</p>
   {% endif %}
 
 {% endblock %}

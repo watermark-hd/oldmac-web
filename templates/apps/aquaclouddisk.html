@@ -70,7 +70,8 @@
       <li>An internet connection and a Dropbox account</li>
       <li>A phone, tablet or newer computer to log in with (browsers on old Macs often cannot open the Dropbox login page)</li>
       <li><strong>Tested on:</strong> iBook G4 and PowerBook G4 (800MHz), both on 10.4.11. On each, files over 80MB transferred fine. With 0.2, a 730MB file did too.</li>
-      <li><strong>Not tested yet:</strong> G3, G5, Mac OS X 10.5 Leopard. Whether it works or not, <a href="{{ url_for('feedback', lang=lang) }}">reports</a> are welcome.</li>
+      <li><strong>Reported by a user:</strong> it works on a Power Mac G5 Quad with Sorbet Leopard. With 0.2, it asked to connect again at every launch. 0.3 tries to fix this, but it is not confirmed yet.</li>
+      <li><strong>Not tested yet:</strong> G3, and the standard Mac OS X 10.5 Leopard. Whether it works or not, <a href="{{ url_for('feedback', lang=lang) }}">reports</a> are welcome.</li>
     </ul>
 
     <h2>Install and connect</h2>
@@ -101,7 +102,8 @@
       <li>There is no automatic sync, and your Dropbox does not appear as a disk in the Finder.</li>
       <li>Each file can be up to 2 GB. If the connection drops during a transfer, it continues from where it stopped.</li>
       <li>Folders and packages (such as apps) cannot be uploaded. Put them in an archive first.</li>
-      <li>You cannot delete, move or rename items on Dropbox.</li>
+      <li>To delete files from Dropbox, select them and choose File &gt; Delete (Command-Delete). They are also removed from your other devices and from anyone you share them with. For a limited time, you can restore them on the Dropbox website.</li>
+      <li>You cannot delete folders, or move or rename items on Dropbox.</li>
     </ul>
 
     <h2>If something goes wrong</h2>
@@ -214,7 +216,8 @@
       <li>インターネット接続と、Dropboxのアカウント</li>
       <li>ログイン用のiPhoneなどのスマートフォン、または新しいパソコン(古いMacのブラウザでは、Dropboxのログイン画面を開けないことが多いため)</li>
       <li><strong>確認済み:</strong> iBook G4、PowerBook G4(800MHz)。どちらも10.4.11で、80MBを超えるファイルを転送できました。0.2では730MBのファイルも転送できています。</li>
-      <li><strong>未確認:</strong> G3、G5、Mac OS X 10.5 Leopard。動いた・動かなかったの<a href="{{ url_for('feedback', lang=lang) }}">動作報告</a>をお待ちしています。</li>
+      <li><strong>利用者からの報告:</strong> Power Mac G5 Quad(Sorbet Leopard)で動いたそうです。0.2では起動のたびに接続し直しになっていました。0.3で対策を入れましたが、直ったかはまだ確認できていません。</li>
+      <li><strong>未確認:</strong> G3、通常のMac OS X 10.5 Leopard。動いた・動かなかったの<a href="{{ url_for('feedback', lang=lang) }}">動作報告</a>をお待ちしています。</li>
     </ul>
 
     <h2>インストールと接続</h2>
@@ -245,7 +248,8 @@
       <li>自動同期はしません。Finderにディスクとして表示されることもありません。</li>
       <li>1ファイルの上限は2 GBです。転送中に通信が切れても、続きから再開します。</li>
       <li>フォルダや、アプリなどのパッケージは送れません。先に圧縮してください。</li>
-      <li>Dropbox上の項目の削除・移動・名前の変更はできません。</li>
+      <li>Dropboxのファイルを削除するには、選んで「ファイル」メニューの「削除」(Command＋Delete)を選びます。同期しているほかの機器や、共有している相手の所からも消えます。しばらくの間は、DropboxのWebサイトから元に戻せます。</li>
+      <li>フォルダの削除と、項目の移動・名前の変更はできません。</li>
     </ul>
 
     <h2>うまくいかないとき</h2>

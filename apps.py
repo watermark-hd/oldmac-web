@@ -664,12 +664,17 @@ APPS = [
         "platform": "PowerPC Mac (Tiger) 向け",
         "platform_en": "For PowerPC Macs (Tiger)",
         "filename": "AquaCloudDisk.dmg",
-        "version": "0.2",
+        "version": "0.3",
         "github_url": "https://github.com/watermark-hd/AquaCloudDisk",
         "category": "app",
         "comment": "古いPowerBook G4を押し入れから引っ張り出してみたら、公式アプリのサポートが終了していて、接続できなくなってたんです。自分で解析しながら作ったらバグだらけ。AIのおかげで形になりました。",
         "comment_en": "I pulled my old PowerBook G4 out of the attic, and found that the official app was no longer supported and couldn't connect anymore. I tried to figure it out and build one myself, and it was full of bugs. Thanks to AI, it finally took shape.",
         "changelog": [
+            {
+                "date": "2026-12-15",
+                "note": "0.3: Dropboxのファイルを削除できるようになりました(「ファイル」メニューの「削除」、Command+Delete。フォルダは削除できません)。確認画面の既定のボタンは「キャンセル」です。iPhoneなどでコードを貼り付けるページの入力欄を見つけやすくしました。起動時に接続情報を読めなかったときは、理由を接続画面に表示します",
+                "note_en": "0.3: You can now delete files on Dropbox (File > Delete, or Command-Delete; folders cannot be deleted). The confirmation's default button is Cancel. The box for pasting the code on your phone is easier to find. If the app cannot read your saved connection at launch, the connect screen now tells you why.",
+            },
             {
                 "date": "2026-12-14",
                 "note": "0.2: 1ファイルの上限を100 MiBから2 GBに広げました。転送中に通信が切れても、つなぎ直せば続きから再開します(16 MiB以下の送信は最初から送り直します)。大きなファイルを送る前にDropboxの空き容量を確かめ、転送中は自動でスリープしないようにしました",
