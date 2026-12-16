@@ -598,12 +598,22 @@ APPS = [
         "platform": "PowerPC / Intel Mac (Tiger〜Mojave) 向け",
         "platform_en": "For PowerPC & Intel Macs (Tiger–Mojave)",
         "filename": "LightWriter.zip",
-        "version": "0.4",
+        "version": "0.5.1",
         "github_url": "https://github.com/watermark-hd/lightwriter-tiger-ppc",
         "category": "app",
         "comment": "動画やネットは、今や当時のマシンにやらせるには重いと感じる方も多いと思います。この軽量なエディタで報告書やレポート、小説などを書いて、古いMacに余生を送らせてもらえればと思って開発しました。",
         "comment_en": "Video and the web feel too heavy for machines of that era now, I think many people would agree. So I made this light editor, hoping old Macs can spend their retirement helping you write reports, papers and novels.",
         "changelog": [
+            {
+                "date": "2026-12-16",
+                "note": "0.5.1: 「LightWriter について」に、作者(watermark_hd)とこのサイトへのリンクを入れました。ご意見・ご要望はサイトからお寄せください",
+                "note_en": "0.5.1: \"About LightWriter\" now shows the author (watermark_hd) and a link to this website. Comments and requests are welcome there.",
+            },
+            {
+                "date": "2026-12-16",
+                "note": "0.5: 何本かの原稿を並行して書くための機能と、書くことに集中するための機能を足しました。左の欄を「原稿」に切り替えると、同じフォルダの原稿が並び、クリックで切り替えられます(「新規＋」で新しい原稿も作れます)。名前の一部を打って開く「原稿をすばやく開く」(⌘⇧O)、Markdown(.md)ファイルの読み書き、今の文・段落だけを濃く出す「フォーカス」、打っている行がいつも真ん中に来る「タイプライター風スクロール」にも対応しました",
+                "note_en": "0.5: Tools for working on several documents at once, and for focusing on the sentence you are writing. Switch the sidebar to \"Files\" to see the other documents in the same folder, and click one to switch (\"New +\" creates a new one). Also added Open Quickly (Cmd-Shift-O: type part of a name), Markdown (.md) files, Focus (only the current sentence or paragraph stays dark) and Typewriter Scrolling (the line you are typing stays in the middle).",
+            },
             {
                 "date": "2026-12-05",
                 "note": "0.4: 夜の配色(紺の地に生成りの文字)を、本文だけでなく見出し一覧とカード欄にも使うようにしました。夜の配色で字が太って見えていたのも直しました。英語の表示で使うときは、原稿用紙のマス目は日本語のフォントでしか合わないことをReadMeに書きました",
