@@ -46,8 +46,8 @@ APPS = [
         "github_url": "https://github.com/watermark-hd/AquaFinder",
         "legacy_github_url": "https://github.com/watermark-hd/AquaFinder-Legacy",
         "category": "app",
-        "comment": "現場を退いたおじさんが今のM2 Macを使って物足りなさの原因を探ってたどり着いた成果物。",
-        "comment_en": "What an old-timer who left the field for good ended up building, after digging into why a brand-new M2 Mac still felt like something was missing.",
+        "comment": "現場を退いたおじさんが今のM2 Macを使って物足りなさの原因を探ってたどり着いた成果物。最初は、新しいMacでもあの頃のFinderを使いたくて作りました。それが面白くて、当時の記憶と重なって止まらなくなりました。それに、新しいことにも気づきました。OS X Tigerでも、Snow Leopardの気分で使えるんです。これは私には新鮮でした。古いMacでも軽快に動くように、AIに助けてもらいながら、手作業のテストを重ねました。",
+        "comment_en": "What an old-timer who left the field for good ended up building, after digging into why a brand-new M2 Mac still felt like something was missing. At first, I just wanted to use the Finder of those days on a new Mac. But it was so much fun, and it brought back so many memories, that I couldn't stop. And I noticed something new: even on OS X Tiger, you can feel like you're using Snow Leopard. That was fresh to me. To keep it light and quick on old Macs, I tested it by hand again and again, with help from AI.",
         "changelog": [
             {
                 "date": "2026-12-18",

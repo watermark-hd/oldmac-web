@@ -222,11 +222,16 @@
       syntax, no <code>for ... in</code>, no blocks, no GCD. Memory is managed by hand with retain and release,
       and background work runs on <code>NSThread</code>.
     </p>
+    <p>
+      The hard part was keeping it quick on a G4 within those limits. All disk access runs on background threads,
+      and icons are drawn in the background too, with Icon Services.
+    </p>
 
     <h3>Searching without Spotlight</h3>
     <p>
       On a NAS or a disk with no Spotlight index, several threads read folders at the same time and send matches to
-      the list as they find them. Management folders that a NAS creates for itself, and the insides of packages such
+      the list as they find them. They read folder listings with <code>readdir()</code> and don't call
+      <code>stat()</code> on every file, which is what makes it fast. Management folders that a NAS creates for itself, and the insides of packages such
       as apps, are skipped. If Spotlight finds nothing on a local disk, for example because indexing is turned
       off, it falls back to the same method.
     </p>
@@ -453,10 +458,15 @@
       <code>for ... in</code>も、ブロックもGCDも使えません。メモリはretainとreleaseで自分で管理し、裏の作業には
       <code>NSThread</code>を使っています。
     </p>
+    <p>
+      難しかったのは、その範囲で書きながら、G4でも速く動かすことでした。ディスクへのアクセスはすべて裏のスレッドで行い、
+      アイコンも、Icon Servicesを使って裏で描いています。
+    </p>
 
     <h3>Spotlightを使わない検索</h3>
     <p>
       NASや、Spotlightの索引が無いディスクでは、いくつものスレッドが同時にフォルダを読み、見つけたものから順に一覧へ出します。
+      ファイルごとに<code>stat()</code>を呼ばず、<code>readdir()</code>でフォルダの一覧だけを読むので速くなります。
       NASが自分で作る管理用のフォルダや、アプリなどのパッケージの中は飛ばします。Macのディスクでも、索引を切っているなどで
       Spotlightが何も見つけられないときは、同じ方法に切り替わります。
     </p>
