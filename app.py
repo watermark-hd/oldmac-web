@@ -225,7 +225,8 @@ def get_recent_updates(min_shown=3, within_days=30):
             "app_slug": a["slug"],
             "app_name": a["name"],
             "app_name_en": a["name_en"],
-            "version": a.get("version"),
+            # 版の番号が配布物ごとに違うアプリは、履歴の項目側の version を優先する
+            "version": newest.get("version") or a.get("version"),
             "date": newest["date"],
             "note": newest["note"],
             "note_en": newest["note_en"],

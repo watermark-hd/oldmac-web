@@ -21,18 +21,24 @@
     <div id="panel-overview" class="tab-panel">
     <p>
       A personal project that recreates the feel of the Finder from Mac OS X 10.4–10.6 (Tiger–Snow Leopard),
-      designed to bring back the classic file-manager experience on modern macOS systems.
+      designed to bring back the classic file-manager experience. There are two versions: one for modern macOS,
+      and one rewritten in Objective-C for old Macs, including PowerPC.
       This is an unofficial, non-commercial project unrelated to Apple or the original Finder.
     </p>
 
     <div class="download-box">
-      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug) }}">Download AquaFinder.dmg</a>
+      {% for f in app.files %}
+      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug, variant=f.key) }}">Download {{ f.filename }}</a>
+      <div class="meta">{{ f.label_en }} &mdash; v{{ f.version }}</div>
+      {% endfor %}
+      <a class="source-button" href="{{ app.legacy_github_url }}" target="_blank" rel="noopener noreferrer">For developers: Objective-C source code (GitHub)</a>
+      <div class="meta">The source of the version for old Macs. Build it yourself with <code>make</code>.</div>
       <div class="meta">Downloads so far: {{ download_count }}</div>
-      {% if updated_at %}<div class="meta">Last updated: {{ updated_at }}{% if app.version %} (v{{ app.version }}){% endif %}</div>{% endif %}
+      <div class="meta">Note: Tiger's stock Safari/curl can't verify today's HTTPS certificates, so downloading here directly can fail. We recommend <a href="{{ url_for('app_detail', lang=lang, slug='aquafox-ja') }}">Aquafox</a>. Failing that, fetch the file on a modern machine and copy it over.</div>
     </div>
 
     <div class="gatekeeper-notice">
-      <strong class="notice-title">⚠️ If you see "'AquaFinder' is not opened" when launching it</strong>
+      <strong class="notice-title">⚠️ If you see "'AquaFinder' is not opened" when launching it (modern Macs)</strong>
       This app isn't signed with an Apple Developer Program certificate / notarized, so this warning
       appears the first time you open a freshly downloaded copy. <strong>Restarting your Mac will not fix it.</strong>
       Use one of the following:
@@ -62,6 +68,20 @@
     {% endif %}
 
     <h2>Main Features</h2>
+    <h3>Version for old Macs (10.4 Tiger to 10.7 Lion)</h3>
+    <ul>
+      <li><strong>Fast search on a NAS</strong> (&#8984;F) &mdash; Spotlight isn't much help on a NAS, so it goes through the folders itself, several at a time. It's much faster than the Finder's own search there. You can narrow results by kind and by last modified date. Local disks use Spotlight.</li>
+      <li><strong>A slow NAS doesn't freeze the window</strong> &mdash; disk access always happens in the background.</li>
+      <li>Icon, List and Column views (&#8984;1&ndash;&#8984;3), with sorting and Arrange By</li>
+      <li>Sidebar with Devices, Shared and Places, with eject buttons. Drag folders in to add them.</li>
+      <li>Copy, move, duplicate, rename, new folder and Move to Trash, with undo and a copy progress window</li>
+      <li>Drag and drop, and spring-loaded folders</li>
+      <li>Get Info, Inspector, labels and View Options (text and icon sizes)</li>
+      <li>Quick Look with the Space key (on Tiger too, with a built-in viewer)</li>
+      <li>English and Japanese</li>
+    </ul>
+
+    <h3>Version for modern Macs (10.15 Catalina or later)</h3>
     <ul>
       <li>Icon view, list view, and column view</li>
       <li>Multiple windows and file copy &amp; paste (⌘C / ⌘V)</li>
@@ -74,12 +94,24 @@
 
     <h2>Supported Versions</h2>
     <table>
-      <tr><th>Version</th><td>0.1</td></tr>
-      <tr><th>Supported OS</th><td>macOS 10.15 (Catalina) and later</td></tr>
-      <tr><th>Supported architecture</th><td>Apple Silicon (M1 and later) and Intel Mac (Universal Binary)</td></tr>
+      <tr><th></th><th>For old Macs</th><th>For modern Macs</th></tr>
+      <tr><th>Version</th><td>0.1.0</td><td>0.3.2</td></tr>
+      <tr><th>Supported OS</th><td>Mac OS X 10.4 Tiger to 10.7 Lion</td><td>macOS 10.15 Catalina and later</td></tr>
+      <tr><th>Architecture</th><td>PowerPC and Intel (Universal Binary)</td><td>Apple Silicon and Intel (Universal Binary)</td></tr>
     </table>
+    <p>
+      The version for old Macs is tested on an iBook G4 with Mac OS X 10.4.11 Tiger. It's <strong>not tested yet on
+      10.5 Leopard, 10.6 Snow Leopard or 10.7 Lion</strong>. Whether it works or not,
+      <a href="{{ url_for('feedback', lang=lang) }}">reports</a> are welcome.
+    </p>
 
-    <h2>Installation</h2>
+    <h2>Installation (old Macs)</h2>
+    <ol>
+      <li>Download <code>AquaFinder-MacOSX10.4-10.7.zip</code> from the button above and unzip it.</li>
+      <li>Drag <code>AquaFinder.app</code> into your Applications folder and open it.</li>
+    </ol>
+
+    <h2>Installation (modern Macs)</h2>
     <ol>
       <li>Download <code>AquaFinder.dmg</code> from the button above.</li>
       <li>Open the DMG and drag <code>AquaFinder.app</code> into the <code>Applications</code> folder.</li>
@@ -93,6 +125,17 @@
         Once approved, it can be launched normally afterward.
       </li>
     </ol>
+
+    <h2>Building the Objective-C Version (for developers)</h2>
+    <ol>
+      <li>Install Apple's developer tools. On old Macs that's Xcode with gcc 4.0 and the 10.4u SDK. On a current Mac, the Command Line Tools are enough.</li>
+      <li>Get the source from <a href="{{ app.legacy_github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>, go to its folder in Terminal and type <code>make</code>. The right compiler is picked for your Mac.</li>
+      <li>The finished app is <code>build/AquaFinder.app</code>.</li>
+    </ol>
+    <p>
+      The same source also builds on current Macs (macOS 11 or later). That app has the same name as the regular
+      one, so rename one of them first if you keep both in your Applications folder.
+    </p>
 
     <h2>License</h2>
     <p class="credit">Published under the MIT License.</p>
@@ -166,8 +209,36 @@
       easier to track down than one that gets caught and thrown away.
     </div>
 
+    <h2>The version for old Macs</h2>
+    <p>
+      Everything above is about the Swift version for modern Macs. Swift doesn't exist for PowerPC, so the one for old
+      Macs was written again from scratch, in about 10,000 lines of Objective-C. There's no Xcode project: one
+      Makefile builds a ppc + i386 app with gcc 4.0 on old Macs, and an arm64 + x86_64 app with clang on current ones.
+    </p>
+
+    <h3>Writing for a 2005 compiler</h3>
+    <p>
+      To compile with gcc 4.0 on Tiger, the code sticks to Objective-C 1.0: no <code>@property</code>, no dot
+      syntax, no <code>for ... in</code>, no blocks, no GCD. Memory is managed by hand with retain and release,
+      and background work runs on <code>NSThread</code>.
+    </p>
+
+    <h3>Searching without Spotlight</h3>
+    <p>
+      On a NAS or a disk with no Spotlight index, several threads read folders at the same time and send matches to
+      the list as they find them. Management folders that a NAS creates for itself, and the insides of packages such
+      as apps, are skipped. If Spotlight finds nothing on a local disk, for example because indexing is turned
+      off, it falls back to the same method.
+    </p>
+
+    <div class="tech-note">
+      <strong>An empty gray icon in the Dock.</strong> The large images in the app icon were stored only as JPEG 2000,
+      which macOS 27 no longer decodes, so the Dock showed a blank icon. Adding PNG versions and keeping the old
+      entries for Tiger to Snow Leopard fixed it on both sides.
+    </div>
+
     <p class="credit">
-      Full source code is on <a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>.
+      Full source code is on GitHub: <a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">modern Macs (Swift)</a> and <a href="{{ app.legacy_github_url }}" target="_blank" rel="noopener noreferrer">old Macs (Objective-C)</a>.
     </p>
     </div>
   </div>
@@ -181,17 +252,22 @@
     <div id="panel-overview" class="tab-panel">
     <p>
       Mac OS X 10.4〜10.6（Tiger〜Snow Leopard）時代のFinderの雰囲気を再現した、個人開発の
-      ファイラーアプリです。Apple社および実際のFinderとは無関係の非公式・非商用プロジェクトです。
+      ファイラーアプリです。今のMac用と、PowerPCを含む古いMac用(Objective-Cで書き直したもの)の2つがあります。Apple社および実際のFinderとは無関係の非公式・非商用プロジェクトです。
     </p>
 
     <div class="download-box">
-      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug) }}">AquaFinder.dmg をダウンロード</a>
+      {% for f in app.files %}
+      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug, variant=f.key) }}">{{ f.filename }} をダウンロード</a>
+      <div class="meta">{{ f.label }} &mdash; v{{ f.version }}</div>
+      {% endfor %}
+      <a class="source-button" href="{{ app.legacy_github_url }}" target="_blank" rel="noopener noreferrer">開発用: Objective-C版のソースコード(GitHub)</a>
+      <div class="meta">古いMac用の版のソースです。<code>make</code>でビルドできます。</div>
       <div class="meta">これまでのダウンロード数: {{ download_count }}</div>
-      {% if updated_at %}<div class="meta">最終更新日: {{ updated_at }}{% if app.version %}（v{{ app.version }}）{% endif %}</div>{% endif %}
+      <div class="meta">※ Tiger標準のSafari/curlは現代のHTTPS証明書を検証できないため、ここから直接ダウンロードできない場合があります。<a href="{{ url_for('app_detail', lang=lang, slug='aquafox-ja') }}">Aquafox</a>をおすすめします。難しい場合は、現代のMacで取得してからコピーしてください。</div>
     </div>
 
     <div class="gatekeeper-notice">
-      <strong class="notice-title">⚠️ 起動しようとすると「"AquaFinder"は開いていません」と出る場合</strong>
+      <strong class="notice-title">⚠️ 起動しようとすると「"AquaFinder"は開いていません」と出る場合(今のMac用)</strong>
       Apple Developer Programでの正式な署名（Notarization）をしていないアプリのため、
       ダウンロードしたばかりの状態ではこの警告が出ます。<strong>再起動しても直りません。</strong>
       次のいずれかの方法で開けます。
@@ -222,6 +298,20 @@
     {% endif %}
 
     <h2>主な機能</h2>
+    <h3>古いMac用(10.4 Tiger〜10.7 Lion)</h3>
+    <ul>
+      <li><strong>NASの中の検索が速い</strong>(⌘F) &mdash; NASではSpotlightがあまり頼りにならないので、いくつものフォルダを同時に、自分でたどって探します。NASではFinderの検索よりずっと速く見つかります。種類と変更日での絞り込みもできます。Mac本体のディスクではSpotlightを使います。</li>
+      <li><strong>NASが遅くても、ウインドウが固まらない</strong> &mdash; ディスクの読み書きは、いつも裏で行います。</li>
+      <li>アイコン・リスト・カラム表示(⌘1〜⌘3)、並べ替え</li>
+      <li>デバイス・共有・場所のサイドバー。取り出しボタンつきで、フォルダをドラッグして追加できます</li>
+      <li>コピー・移動・複製・名前の変更・新規フォルダ・ゴミ箱。取り消しと、コピーの進み具合の表示にも対応</li>
+      <li>ドラッグ＆ドロップ。ファイルを重ねて待つとフォルダが開く動きも再現しています</li>
+      <li>情報を見る、インスペクタ、ラベル、表示オプション(字とアイコンの大きさ)</li>
+      <li>スペースキーでクイックルック(Tigerでも、内蔵のビューアで見られます)</li>
+      <li>日本語と英語に対応</li>
+    </ul>
+
+    <h3>今のMac用(10.15 Catalina以降)</h3>
     <ul>
       <li>アイコン表示・リスト表示・カラム表示</li>
       <li>複数ウィンドウ対応、ファイルのコピー＆ペースト（⌘C / ⌘V）</li>
@@ -234,12 +324,23 @@
 
     <h2>対応バージョン</h2>
     <table>
-      <tr><th>バージョン</th><td>0.1</td></tr>
-      <tr><th>動作環境</th><td>macOS 10.15 (Catalina) 以降</td></tr>
-      <tr><th>対応アーキテクチャ</th><td>Apple Silicon（M1以降）・Intel Mac 両対応（Universal Binary）</td></tr>
+      <tr><th></th><th>古いMac用</th><th>今のMac用</th></tr>
+      <tr><th>バージョン</th><td>0.1.0</td><td>0.3.2</td></tr>
+      <tr><th>動作環境</th><td>Mac OS X 10.4 Tiger〜10.7 Lion</td><td>macOS 10.15 Catalina以降</td></tr>
+      <tr><th>対応アーキテクチャ</th><td>PowerPC・Intel（Universal Binary）</td><td>Apple Silicon・Intel（Universal Binary）</td></tr>
     </table>
+    <p>
+      古いMac用は、iBook G4(Mac OS X 10.4.11 Tiger)で動作を確認しています。<strong>10.5 Leopard、10.6 Snow Leopard、
+      10.7 Lionは未確認です。</strong>動いた・動かなかったの<a href="{{ url_for('feedback', lang=lang) }}">動作報告</a>をお待ちしています。
+    </p>
 
-    <h2>インストール手順</h2>
+    <h2>インストール手順(古いMac用)</h2>
+    <ol>
+      <li>上のボタンから <code>AquaFinder-MacOSX10.4-10.7.zip</code> をダウンロードして、展開します。</li>
+      <li><code>AquaFinder.app</code> を「アプリケーション」フォルダにドラッグして、開きます。</li>
+    </ol>
+
+    <h2>インストール手順(今のMac用)</h2>
     <ol>
       <li>上のボタンから <code>AquaFinder.dmg</code> をダウンロードします。</li>
       <li>DMGを開き、<code>AquaFinder.app</code> を <code>Applications</code> フォルダにドラッグします。</li>
@@ -253,6 +354,17 @@
         一度許可すれば、以降は通常どおり起動できます。
       </li>
     </ol>
+
+    <h2>Objective-C版のビルドのしかた(開発者向け)</h2>
+    <ol>
+      <li>Appleの開発ツールを入れます。古いMacでは、gcc 4.0と10.4u SDKの入ったXcodeが必要です。今のMacでは、Command Line Toolsだけで足ります。</li>
+      <li><a href="{{ app.legacy_github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>からソースを取得し、ターミナルでそのフォルダに移動して<code>make</code>と打ちます。Macに合うコンパイラが自動で選ばれます。</li>
+      <li><code>build/AquaFinder.app</code>ができあがります。</li>
+    </ol>
+    <p>
+      同じソースを、今のMac(macOS 11以降)でもビルドできます。できあがるアプリの名前は今のMac用と同じなので、
+      両方を「アプリケーション」フォルダに入れるときは、先にどちらかの名前を変えてください。
+    </p>
 
     <h2>ライセンス</h2>
     <p class="credit">MIT License で公開しています。</p>
@@ -328,8 +440,35 @@
       ちゃんとクラッシュしてくれた方が、まだ見つけやすかったです。
     </div>
 
+    <h2>古いMac用の版について</h2>
+    <p>
+      ここまでは、Swiftで書いた今のMac用の話です。SwiftはPowerPCでは使えないので、古いMac用はObjective-Cで一から書き直しました。
+      約1万行です。Xcodeのプロジェクトは無く、1つのMakefileで、古いMacではgcc 4.0を使ってppc＋i386のアプリを、
+      今のMacではclangを使ってarm64＋x86_64のアプリを作ります。
+    </p>
+
+    <h3>2005年のコンパイラに合わせて書く</h3>
+    <p>
+      Tigerのgcc 4.0で通るように、Objective-C 1.0の範囲だけで書いています。<code>@property</code>もドット記法も
+      <code>for ... in</code>も、ブロックもGCDも使えません。メモリはretainとreleaseで自分で管理し、裏の作業には
+      <code>NSThread</code>を使っています。
+    </p>
+
+    <h3>Spotlightを使わない検索</h3>
+    <p>
+      NASや、Spotlightの索引が無いディスクでは、いくつものスレッドが同時にフォルダを読み、見つけたものから順に一覧へ出します。
+      NASが自分で作る管理用のフォルダや、アプリなどのパッケージの中は飛ばします。Macのディスクでも、索引を切っているなどで
+      Spotlightが何も見つけられないときは、同じ方法に切り替わります。
+    </p>
+
+    <div class="tech-note">
+      <strong>Dockのアイコンが、灰色の空っぽになった。</strong> アイコンの大きい画像がJPEG 2000の形式だけで入っていて、
+      macOS 27ではもう読めなくなっていたためです。PNGの画像を足し、Tiger〜Snow Leopard用の古い画像も残して、
+      どちらでも正しく出るようにしました。
+    </div>
+
     <p class="credit">
-      ソースコードは<a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>にあります。
+      ソースコードは、<a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">今のMac用(Swift)</a>も<a href="{{ app.legacy_github_url }}" target="_blank" rel="noopener noreferrer">古いMac用(Objective-C)</a>も、GitHubにあります。
     </p>
     </div>
   </div>
