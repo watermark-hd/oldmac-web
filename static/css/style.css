@@ -788,6 +788,11 @@ footer {
   margin: 20px 0;
 }
 
+/* 文字の多い画面を大きめに並べる(2列、狭い画面では1列) */
+.screenshot-gallery--wide {
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+}
+
 .screenshot-item {
   background: var(--card-bg);
   border: 1px solid var(--line);

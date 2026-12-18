@@ -36,6 +36,22 @@
       <li>Menus are in English or Japanese, following your Mac's language. In English it counts words, not characters, and checks your spelling as you type.</li>
     </ul>
 
+    <div class="screenshot-gallery screenshot-gallery--wide">
+      <div class="screenshot-item">
+        <a href="{{ url_for('static', filename='img/lightwriter/white.jpg') }}"><img src="{{ url_for('static', filename='img/lightwriter/white.jpg') }}" alt="LightWriter. White paper: outline, cards and text, from left to right" loading="lazy"></a>
+        <p class="screenshot-caption">White paper: outline, cards and text, from left to right.</p>
+      </div>
+      <div class="screenshot-item">
+        <a href="{{ url_for('static', filename='img/lightwriter/cream.jpg') }}"><img src="{{ url_for('static', filename='img/lightwriter/cream.jpg') }}" alt="LightWriter. Cream paper" loading="lazy"></a>
+        <p class="screenshot-caption">Cream paper.</p>
+      </div>
+      <div class="screenshot-item">
+        <a href="{{ url_for('static', filename='img/lightwriter/night-vertical.jpg') }}"><img src="{{ url_for('static', filename='img/lightwriter/night-vertical.jpg') }}" alt="LightWriter. Write Vertically in night colors, cream text on navy (Mac OS X 10.7 or later)" loading="lazy"></a>
+        <p class="screenshot-caption">Write Vertically in night colors, cream text on navy (Mac OS X 10.7 or later).</p>
+      </div>
+    </div>
+    <p class="credit">Screenshots are from the version for newer Macs, with sample text. Click one to enlarge.</p>
+
     <div class="download-box">
       {% for f in app.files %}
       <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug, variant=f.key) }}">Download {{ f.filename }}</a>
@@ -172,6 +188,22 @@
       <li>「縦書きで読む」で、原稿を文庫本のような縦書きのページで読めます。Mac OS X 10.7以降では、縦書きのまま書くこともできます。</li>
       <li>メニューは、Macの言語設定に合わせて日本語/英語で表示されます。英語の表示では、字数のかわりに単語数を数え、入力中にスペルチェックをします。</li>
     </ul>
+
+    <div class="screenshot-gallery screenshot-gallery--wide">
+      <div class="screenshot-item">
+        <a href="{{ url_for('static', filename='img/lightwriter/white.jpg') }}"><img src="{{ url_for('static', filename='img/lightwriter/white.jpg') }}" alt="LightWriterの画面。紙の色「白」。左から、見出し一覧・カード・本文です" loading="lazy"></a>
+        <p class="screenshot-caption">紙の色「白」。左から、見出し一覧・カード・本文です。</p>
+      </div>
+      <div class="screenshot-item">
+        <a href="{{ url_for('static', filename='img/lightwriter/cream.jpg') }}"><img src="{{ url_for('static', filename='img/lightwriter/cream.jpg') }}" alt="LightWriterの画面。生成りの紙の色" loading="lazy"></a>
+        <p class="screenshot-caption">生成りの紙の色。</p>
+      </div>
+      <div class="screenshot-item">
+        <a href="{{ url_for('static', filename='img/lightwriter/night-vertical.jpg') }}"><img src="{{ url_for('static', filename='img/lightwriter/night-vertical.jpg') }}" alt="LightWriterの画面。夜の配色(紺の地に生成りの文字)で「縦書きで書く」(Mac OS X 10.7以降)" loading="lazy"></a>
+        <p class="screenshot-caption">夜の配色(紺の地に生成りの文字)で「縦書きで書く」(Mac OS X 10.7以降)。</p>
+      </div>
+    </div>
+    <p class="credit">画面は新しいMac向けの版で、文章は見本です。クリックすると大きく表示します。</p>
 
     <div class="download-box">
       {% for f in app.files %}
