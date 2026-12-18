@@ -53,11 +53,8 @@
           </div>
           {% endif %}
           {% if app.comment %}
-          <input type="checkbox" id="card-toggle-{{ app.slug }}" class="card-toggle-input">
-          <label for="card-toggle-{{ app.slug }}" class="card-toggle-label">
-            <span class="card-toggle-arrow">&#9656;</span> {% if lang == 'en' %}Developer's note{% else %}開発者コメント{% endif %}
-          </label>
-          <p class="app-card-comment card-toggle-content{% if app.comment_featured %} app-card-comment--featured{% endif %}">{% if lang == 'en' %}{{ app.comment_en }}{% else %}{{ app.comment }}{% endif %}</p>
+          <p class="app-card-comment-title">{% if lang == 'en' %}Developer's note{% else %}開発者コメント{% endif %}</p>
+          <p class="app-card-comment{% if app.comment_featured %} app-card-comment--featured{% endif %}">{% if lang == 'en' %}{{ app.comment_en }}{% else %}{{ app.comment }}{% endif %}</p>
           {% endif %}
         </li>
         {% endif %}

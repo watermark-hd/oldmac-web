@@ -426,8 +426,8 @@ footer {
   border-left: 3px solid var(--line);
   border-radius: 4px;
   background: var(--bg);
-  color: var(--ink-soft);
-  font-size: 13.5px;
+  color: var(--ink);
+  font-size: 14px;
 }
 
 .app-card-comment--featured {
@@ -439,56 +439,15 @@ footer {
   padding: 12px 16px;
 }
 
-.card-toggle-input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* 指でも押しやすいように、字だけでなく余白と枠のあるボタンの形にする */
-.card-toggle-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  margin-top: 10px;
-  padding: 8px 16px;
-  box-sizing: border-box;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--aqua-light);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--aqua-dark);
-  cursor: pointer;
-  user-select: none;
-}
-
-.card-toggle-label:hover {
-  border-color: var(--aqua);
-}
-
-.card-toggle-arrow {
-  display: inline-block;
+.app-card-comment-title {
+  margin: 12px 0 0;
   font-size: 13px;
-  transition: transform 0.15s ease;
+  font-weight: 700;
+  color: var(--aqua-dark);
 }
 
-.card-toggle-content {
-  display: none;
-}
-
-.card-toggle-input:checked ~ .card-toggle-content {
-  display: block;
-}
-
-.card-toggle-input:checked ~ .card-toggle-label .card-toggle-arrow {
-  transform: rotate(90deg);
-}
-
-.card-toggle-input:focus-visible ~ .card-toggle-label {
-  outline: 2px solid var(--aqua);
-  outline-offset: 2px;
+.app-card-comment-title + .app-card-comment {
+  margin-top: 4px;
 }
 
 .source-button {
