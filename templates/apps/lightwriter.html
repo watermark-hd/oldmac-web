@@ -24,7 +24,7 @@
     <div id="panel-overview" class="tab-panel">
     <p>
       A lightweight long-form text editor for reports, papers, novels and diaries, made to feel quick even on
-      an old PowerPC Mac. The window has three columns: the outline of your headings on the left, idea cards in
+      an old PowerPC Mac. It runs on new Macs too, including Apple Silicon. The window has three columns: the outline of your headings on the left, idea cards in
       the middle, and your text on the right. Keep your main character's profile or the must-have points of a
       report on cards, and they stay in view the whole time you write.
     </p>
@@ -32,12 +32,15 @@
       <li>Documents are plain UTF-8 <code>.txt</code> files that any other editor can open. Lines starting with <code>#</code>, <code>##</code> or <code>###</code> become headings.</li>
       <li>Idea cards can be linked to a place in your text; click a card to jump back there.</li>
       <li>Export to Word (.docx), RTF that opens in Word 2004, and Japanese genkō-paper PDF. Opens in everything from Office 2004 to current Office.</li>
-      <li>Read Vertically shows your manuscript as paperback-style vertical pages (writing itself stays horizontal).</li>
+      <li>Read Vertically shows your manuscript as paperback-style vertical pages. On Mac OS X 10.7 or later you can also write vertically.</li>
       <li>Menus are in English or Japanese, following your Mac's language. In English it counts words, not characters, and checks your spelling as you type.</li>
     </ul>
 
     <div class="download-box">
-      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug) }}">Download LightWriter.zip</a>
+      {% for f in app.files %}
+      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug, variant=f.key) }}">Download {{ f.filename }}</a>
+      <div class="meta">{{ f.label_en }}</div>
+      {% endfor %}
       <div class="meta">Downloads so far: {{ download_count }}</div>
       {% if updated_at %}<div class="meta">Last updated: {{ updated_at }}{% if app.version %} (v{{ app.version }}){% endif %}</div>{% endif %}
       <div class="meta"><a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">Source code on GitHub</a></div>
@@ -55,14 +58,15 @@
 
     <h2>Requirements</h2>
     <ul>
-      <li>Mac OS X 10.4 Tiger to macOS 10.14 Mojave, on PowerPC (G4/G5) or Intel. One Universal app covers both.</li>
-      <li>High Sierra and Mojave may show a "32-bit app" notice once; it still works. It does not run on macOS 10.15 Catalina or later.</li>
+      <li><strong>LightWriter.zip</strong>: Mac OS X 10.4 Tiger to macOS 10.12 Sierra, on PowerPC (G4/G5) or Intel. This is also the one for Core 2 Duo Macs on Snow Leopard or Lion.</li>
+      <li><strong>LightWriter-macOS10.13.zip</strong>: macOS 10.13 High Sierra or later, on Intel or Apple Silicon, including the latest macOS.</li>
+      <li>The features and the version number are the same in both. The one for older Macs also runs on High Sierra and Mojave, but shows a "32-bit app" notice, so the newer one is recommended there.</li>
     </ul>
 
     <h2>Getting Started</h2>
     <ol>
-      <li>Unzip <code>LightWriter.zip</code> and drag <code>LightWriter.app</code> into your Applications folder.</li>
-      <li>If the Mac refuses to open it the first time, Control-click the app and choose "Open".</li>
+      <li>Unzip the download for your Mac and drag <code>LightWriter.app</code> into your Applications folder.</li>
+      <li>If the Mac refuses to open it the first time, Control-click the app and choose "Open". On macOS 15 Sequoia or later, try to open it once, then click "Open Anyway" in System Settings &rarr; Privacy &amp; Security (only needed the first time).</li>
       <li>Start writing. Put <code>#</code> at the start of a line to make a heading (or use the Format menu); it appears in the outline, and clicking it jumps there.</li>
     </ol>
 
@@ -71,20 +75,22 @@
       <li><strong>File list</strong> (switch the sidebar to "Files") &mdash; the other documents (.txt and .md) in the same folder. Click one to save and switch; "New +" creates a new one. <strong>Open Quickly</strong> (&#8984;&#8679;O) opens a document when you type part of its name.</li>
       <li><strong>Idea cards</strong> &mdash; select some text and click "Add +" to link a card to that place. Cards are saved next to the document as <code>name.txt.cards</code>.</li>
       <li><strong>Read Vertically</strong> (View menu, &#8984;&#8963;T) &mdash; your manuscript as vertical paperback pages. &larr; or a click on the left half turns to the next page; Esc goes back.</li>
+      <li><strong>Write Vertically</strong> (View menu, Mac OS X 10.7 or later) &mdash; edit Japanese text in vertical lines, with 20, 30 or 40 characters per line.</li>
       <li><strong>Focus Mode</strong> (View menu, &#8984;&#8963;F) &mdash; only your text, full screen, with a clock and battery level.</li>
       <li><strong>Focus and Typewriter Scrolling</strong> (View menu) &mdash; Focus keeps only the current sentence or paragraph dark and fades the rest. Typewriter Scrolling keeps the line you are typing in the middle of the window.</li>
       <li><strong>Export</strong> (File menu) &mdash; Word (.docx), RTF (for Word 2004 and the like), and genkō-paper PDF, with vertical writing and ruby (furigana).</li>
       <li><strong>Diary</strong> (File &rarr; Open Diary) &mdash; one file per day, in a folder you choose.</li>
       <li><strong>Automatic backups</strong> every 3 minutes, keeping 5 dated copies.</li>
       <li><strong>Night colors</strong> (Preferences) &mdash; cream text on navy, easy on the eyes in a dark room. The outline and the cards switch too.</li>
+      <li><strong>List text size</strong> (Preferences) &mdash; 12 to 16 points for the outline, file list and cards.</li>
       <li><strong>Word count and spell checking</strong> (English) &mdash; the counter at the bottom, your target and Focus Mode count words (250 words to a page), and spelling is checked as you type (Edit &rarr; Spelling). The default font is Palatino.</li>
     </ul>
 
     <h2>Known Limitations</h2>
     <ul>
-      <li>You write horizontally; vertical writing is for reading (Read Vertically) and for export.</li>
+      <li>Write Vertically needs Mac OS X 10.7 Lion or later. On Tiger to Snow Leopard you write horizontally, and can use vertical text for reading (Read Vertically) and for export.</li>
       <li>Read Vertically, genkō paper and ruby are designed for Japanese text. The faint genkō grid behind your text lines up only with a Japanese font.</li>
-      <li>Does not run on macOS 10.15 Catalina or later (it's a 32-bit app).</li>
+      <li>The version for older Macs (LightWriter.zip) does not run on macOS 10.15 Catalina or later, because it's a 32-bit app. Please use LightWriter-macOS10.13.zip there.</li>
       <li>Keep a copy of important writing somewhere else too.</li>
     </ul>
 
@@ -95,10 +101,11 @@
 
     <div id="panel-tech" class="tab-panel">
     <p>
-      LightWriter is about 9,500 lines of Objective-C, built on Tiger itself with Xcode 2.5 (Apple's gcc-4.0 and
-      the 10.4u SDK). There's no Xcode project and no nib file: the whole interface is built in code, using only
-      APIs that exist on Tiger. It's compiled as a Universal Binary, so the same app runs natively on PowerPC and
-      on Intel Macs.
+      LightWriter is about 12,000 lines of Objective-C. There's no Xcode project and no nib file: the whole
+      interface is built in code. The version for older Macs is built on Tiger itself with Xcode 2.5 (Apple's
+      gcc-4.0 and the 10.4u SDK) as a Universal Binary for PowerPC and 32-bit Intel. The version for newer Macs is
+      built from the same source for 64-bit Intel and Apple Silicon. Features that Tiger doesn't have, such as
+      Write Vertically, are turned on only where the system supports them.
     </p>
 
     <h3>Fast on an iBook G4</h3>
@@ -133,6 +140,11 @@
       a G4. Punctuation, rotated long-vowel marks and brackets, and line-start and line-end rules follow the same
       approach as the genkō-paper export.
     </div>
+    <div class="tech-note">
+      <strong>Vertical writing that took seconds per character.</strong> On a Core 2 Duo Mac with High Sierra, the
+      first version of Write Vertically laid out the whole text again on each keystroke, and typing 40 characters took
+      74.9 seconds. After stopping that and drawing only the visible part, it takes 0.8 seconds.
+    </div>
 
     <p class="credit">
       Full source code is on <a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>.
@@ -149,6 +161,7 @@
     <div id="panel-overview" class="tab-panel">
     <p>
       報告書・レポート・小説・日記などを、古いPowerPCのMacでも快適に書けるようにした、軽い長文エディタです。
+      Appleシリコンを含む、新しいMacでも動きます。
       画面は3列で、左に見出しの一覧、真ん中にアイディアカード、右に本文が並びます。小説の主人公の設定や、
       報告書の必須項目などをカードにして何枚も並べておけば、書いている間ずっと目に入ります。
     </p>
@@ -156,12 +169,15 @@
       <li>本文はふつうのテキストファイル(UTF-8の<code>.txt</code>)なので、ほかのエディタでも開けます。行の頭に<code>#</code>、<code>##</code>、<code>###</code>をつけた行が見出しになります。</li>
       <li>アイディアカードは本文の場所に結びつけておけて、カードをクリックするとその場所へ飛べます。</li>
       <li>Word(.docx)、RTF(Word 2004向け)、原稿用紙のPDFに書き出せます。Office 2004から最新のOfficeまで開けます。</li>
-      <li>「縦書きで読む」で、原稿を文庫本のような縦書きのページで読めます(書くのは横書きです)。</li>
+      <li>「縦書きで読む」で、原稿を文庫本のような縦書きのページで読めます。Mac OS X 10.7以降では、縦書きのまま書くこともできます。</li>
       <li>メニューは、Macの言語設定に合わせて日本語/英語で表示されます。英語の表示では、字数のかわりに単語数を数え、入力中にスペルチェックをします。</li>
     </ul>
 
     <div class="download-box">
-      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug) }}">LightWriter.zip をダウンロード</a>
+      {% for f in app.files %}
+      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug, variant=f.key) }}">{{ f.filename }} をダウンロード</a>
+      <div class="meta">{{ f.label }}</div>
+      {% endfor %}
       <div class="meta">これまでのダウンロード数: {{ download_count }}</div>
       {% if updated_at %}<div class="meta">最終更新日: {{ updated_at }}{% if app.version %}（v{{ app.version }}）{% endif %}</div>{% endif %}
       <div class="meta"><a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">GitHubでソースコードを見る</a></div>
@@ -179,14 +195,15 @@
 
     <h2>動作環境</h2>
     <ul>
-      <li>Mac OS X 10.4 Tiger 〜 macOS 10.14 Mojave。<br>PowerPC(G4/G5)とIntelのどちらでも、同じアプリがそのまま動きます。</li>
-      <li>High Sierra / Mojaveでは、初めて開いたときに「32ビットのアプリケーション」という注意が出ることがありますが、そのまま使えます。macOS 10.15 Catalina以降では動きません。</li>
+      <li><strong>LightWriter.zip:</strong> Mac OS X 10.4 Tiger 〜 macOS 10.12 Sierra(PowerPC G4/G5、Intel)。Core 2 DuoのMacで10.6 Snow Leopardや10.7 Lionを使っている方もこちらです。</li>
+      <li><strong>LightWriter-macOS10.13.zip:</strong> macOS 10.13 High Sierra以降(Intel、Appleシリコン)。最新のmacOSでも動きます。</li>
+      <li>機能と版の番号は、どちらも同じです。古いMac向けの版もHigh SierraとMojaveで動きますが、「32ビットのアプリケーション」という注意が出るので、新しいMac向けの版をおすすめします。</li>
     </ul>
 
     <h2>使い方</h2>
     <ol>
-      <li><code>LightWriter.zip</code>を展開して、<code>LightWriter.app</code>を「アプリケーション」フォルダにドラッグします。</li>
-      <li>初めて開くときに開けないと言われたら、アプリをcontrol＋クリックして「開く」を選んでください。</li>
+      <li>お使いのMacに合うほうのzipを展開して、<code>LightWriter.app</code>を「アプリケーション」フォルダにドラッグします。</li>
+      <li>初めて開くときに開けないと言われたら、アプリをcontrol＋クリックして「開く」を選んでください。macOS 15 Sequoia以降では、一度開こうとしてから、「システム設定」→「プライバシーとセキュリティ」の「このまま開く」を押してください(最初の1回だけです)。</li>
       <li>あとは書くだけです。行の頭に<code>#</code>をつけると見出しになり(「書式」メニューでもつけられます)、左の一覧に出て、クリックでその場所へ飛べます。</li>
     </ol>
 
@@ -195,20 +212,22 @@
       <li><strong>原稿一覧</strong>(左の欄を「原稿」に切り替え) &mdash; 同じフォルダの原稿(.txt・.md)が並びます。クリックで今の原稿を保存して切り替わり、「新規＋」で新しい原稿も作れます。名前の一部を打って開く<strong>「原稿をすばやく開く」</strong>(⌘⇧O)もあります。</li>
       <li><strong>アイディアカード</strong> &mdash; 本文で文章を選んで「追加＋」を押すと、その場所に結びついたカードができます。カードは「原稿名.txt.cards」という別のファイルに保存されます。</li>
       <li><strong>縦書きで読む</strong>(「表示」メニュー、⌘⌃T) &mdash; 原稿を文庫本のような縦書きのページで読めます。←か画面の左半分のクリックで次のページ、Escで横書きに戻ります。</li>
+      <li><strong>縦書きで書く</strong>(「表示」メニュー、Mac OS X 10.7以降) &mdash; 本文をそのまま縦書きで書けます。1行を20字(原稿用紙)・30字・40字(文庫本くらい)にそろえられます。</li>
       <li><strong>集中モード</strong>(「表示」メニュー、⌘⌃F) &mdash; 本文だけを画面いっぱいに出します。時計と電池の残りも表示します。</li>
       <li><strong>フォーカスとタイプライター風スクロール</strong>(「表示」メニュー) &mdash; フォーカスは、今の文・段落だけを濃く、ほかを薄く出します。タイプライター風スクロールは、打っている行がいつも画面の真ん中に来ます。</li>
       <li><strong>書き出し</strong>(「ファイル」メニュー) &mdash; Word(.docx)・RTF(Word 2004など向け)・原稿用紙(PDF)。縦書き・ルビにも対応しています。</li>
       <li><strong>日記</strong>(「ファイル」→「日記を開く」) &mdash; 1日1ファイルで、選んだフォルダに保存します。</li>
       <li><strong>自動バックアップ</strong> &mdash; 3分ごとに、日付つきのコピーを5つまで残します。</li>
       <li><strong>夜の配色</strong>(環境設定) &mdash; 紺の地に生成りの文字で、暗い部屋でも目が疲れにくい配色です。見出し一覧とカード欄も同じ色になります。</li>
+      <li><strong>一覧の字の大きさ</strong>(環境設定) &mdash; 見出し一覧・原稿一覧・カードの字を、12〜16ポイントから選べます。</li>
       <li><strong>単語数とスペルチェック</strong>(英語の表示) &mdash; 下の欄・目標・集中モードが単語数になり(250語で1ページ)、入力中にスペルチェックをします(「編集」→「スペル」)。最初のフォントはPalatinoです。</li>
     </ul>
 
     <h2>ご注意</h2>
     <ul>
-      <li>書くのは横書きです。縦書きは「縦書きで読む」と書き出しで使えます。</li>
+      <li>「縦書きで書く」が使えるのは、Mac OS X 10.7 Lion以降です。Tiger〜Snow Leopardでは横書きで書き、縦書きは「縦書きで読む」と書き出しで使えます。</li>
       <li>原稿用紙のマス目は日本語のフォント用です。英語の表示で最初のフォント(Palatino)のまま日本語を書くと、マス目と字がずれます。環境設定でヒラギノ明朝などを選んでください。</li>
-      <li>macOS 10.15 Catalina以降では動きません(32ビットのアプリのため)。</li>
+      <li>古いMac向けの版(LightWriter.zip)は、32ビットのアプリのため、macOS 10.15 Catalina以降では動きません。LightWriter-macOS10.13.zipをお使いください。</li>
       <li>大切な文章は、ときどき別の場所にも保存してください。</li>
     </ul>
 
@@ -219,9 +238,10 @@
 
     <div id="panel-tech" class="tab-panel">
     <p>
-      LightWriterは約9,500行のObjective-Cで、Tiger上のXcode 2.5(Appleのgcc-4.0と10.4u SDK)でビルドしています。
-      Xcodeのプロジェクトもnibファイルも使わず、画面はすべてコードで組み立てていて、Tigerにある機能だけを使っています。
-      PowerPCとIntelの両方を1つにまとめたUniversal Binaryなので、同じアプリがどちらのMacでもそのまま動きます。
+      LightWriterは約12,000行のObjective-Cです。Xcodeのプロジェクトもnibファイルも使わず、画面はすべてコードで
+      組み立てています。古いMac向けの版は、Tiger上のXcode 2.5(Appleのgcc-4.0と10.4u SDK)でビルドした、PowerPCと
+      32ビットIntelのUniversal Binaryです。新しいMac向けの版は、同じソースから64ビットIntelとAppleシリコン用に
+      ビルドしています。「縦書きで書く」のようにTigerに無い機能は、使えるOSのときだけ有効になります。
     </p>
 
     <h3>iBook G4で軽く動くこと</h3>
@@ -253,6 +273,11 @@
       <strong>縦書きのページは、1ページずつ描く。</strong> 「縦書きで読む」は、開いたときと画面の大きさが変わったときだけ
       原稿全体を並べ直し、あとは今のページだけを描いています。だからG4でもページめくりが軽く動きます。句読点の位置、
       長音やかっこの回転、行頭・行末の決まりは、原稿用紙の書き出しと同じ考え方で並べています。
+    </div>
+    <div class="tech-note">
+      <strong>縦書きで書くと、1字に数秒かかった。</strong> High SierraのCore 2 DuoのMacでは、1字打つたびに原稿全体を
+      並べ直していて、40字の入力に74.9秒かかっていました。並べ直しを避け、見えている部分だけを描くようにして、
+      0.8秒になりました。
     </div>
 
     <p class="credit">
