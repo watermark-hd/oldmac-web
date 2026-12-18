@@ -445,20 +445,32 @@ footer {
   pointer-events: none;
 }
 
+/* 指でも押しやすいように、字だけでなく余白と枠のあるボタンの形にする */
 .card-toggle-label {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  margin-top: 8px;
-  font-size: 12.5px;
+  gap: 8px;
+  min-height: 40px;
+  margin-top: 10px;
+  padding: 8px 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--aqua-light);
+  font-size: 14px;
+  font-weight: 600;
   color: var(--aqua-dark);
   cursor: pointer;
   user-select: none;
 }
 
+.card-toggle-label:hover {
+  border-color: var(--aqua);
+}
+
 .card-toggle-arrow {
   display: inline-block;
-  font-size: 10px;
+  font-size: 13px;
   transition: transform 0.15s ease;
 }
 
@@ -951,4 +963,25 @@ footer {
   font-size: 19px;
   font-weight: 700;
   color: var(--aqua-dark);
+}
+
+/* アプリの個別ページに出す開発者コメント */
+.developer-note {
+  margin: 20px 0 0;
+  padding: 14px 18px;
+  border-left: 4px solid var(--aqua);
+  border-radius: 6px;
+  background: var(--aqua-light);
+}
+
+.developer-note .developer-note-title {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+  color: var(--aqua-dark);
+}
+
+.developer-note p {
+  margin: 0;
 }

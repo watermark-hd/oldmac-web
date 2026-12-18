@@ -1,0 +1,7 @@
+{# 開発者コメント。アプリの個別ページの上のほうに、開いた状態で出す。文は apps.py の "comment" / "comment_en" から #}
+{% if app.comment %}
+<section class="developer-note">
+  <h2 class="developer-note-title">{% if lang == 'en' %}Developer's note{% else %}開発者コメント{% endif %}</h2>
+  <p>{% if lang == 'en' %}{{ app.comment_en or app.comment }}{% else %}{{ app.comment }}{% endif %}</p>
+</section>
+{% endif %}

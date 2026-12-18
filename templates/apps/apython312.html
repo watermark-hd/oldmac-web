@@ -14,6 +14,8 @@
     <span class="app-card-status source-status">{% if lang == 'en' %}Source Available{% else %}ソース公開中{% endif %}</span>
   </div>
 
+  {% include "partials/developer_note.html" %}
+
   {% if lang == 'en' %}
   <div class="tabs">
     <input type="radio" name="tabset" id="tab-overview" class="tab-input" checked>
