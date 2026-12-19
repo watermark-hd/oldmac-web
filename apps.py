@@ -423,12 +423,17 @@ APPS = [
         "platform": "PowerPC Mac (Tiger) 向け",
         "platform_en": "For PowerPC Macs (Tiger)",
         "filename": "Kodama.dmg",
-        "version": "0.2.2",
+        "version": "0.2.4",
         "github_url": "https://github.com/watermark-hd/kodama",
         "category": "app",
         "comment": "Macって思ったより壊れないんですよ。確かに仕事で使ってましたからメンテナンスはよくしてました。でも倉庫の片隅で眠っているMacたち。減損処理？いやもったいない。無理やり使い道を作った渾身の一作。",
         "comment_en": "Macs don't break as easily as you'd think. Sure, I used to maintain them properly back when they were work machines. But there are still Macs sleeping in the corner of a storage room. Write them off? No way, too good to waste. This is the one I forced a use back into.",
         "changelog": [
+            {
+                "date": "2026-12-19",
+                "note": "v0.2.4: 本文の書体（ゴシック体・明朝体・丸ゴシック体）と文字サイズを変えられる「フォント」メニューを追加。設定は次回起動時も保持され、青空文庫などの長い文章も読みやすくなりました。画像ペインを右端までドラッグして閉じると、その後画像をクリックしても表示されなくなる不具合も修正",
+                "note_en": "v0.2.4: Added a Font menu for the body text: Gothic, Mincho (serif), or Round Gothic, plus text size. Settings are remembered, which makes long reads such as Aozora Bunko more comfortable. Also fixed images not appearing when clicked after the image pane had been closed by dragging its divider to the right edge",
+            },
             {
                 "date": "2026-09-16",
                 "note": "記事本文の抽出精度を改善。Yahoo!ニュース・ITmediaなどで、関連記事や広告枠の見出しが左ペインの目次に混ざって、クリックしても本文が動かないように見える不具合を修正（<article>等の本文コンテナを検出できるページはその中だけを読むように）。Yahoo!トップページ冒頭の企業・広告誘導ブロックを除外し、ニュース・天気にすぐたどり着けるように。Yahoo!ニュース記事本文中に挟まる「ここがポイント」の過去記事カードも除外",
