@@ -633,16 +633,16 @@ APPS = [
             {"key": "mac-legacy", "filename": "LightWriter.zip", "label": "古いMac(Mac OS X 10.4 Tiger〜macOS 10.12 Sierra・PowerPC/Intel)", "label_en": "Older Macs (Mac OS X 10.4 Tiger to macOS 10.12 Sierra, PowerPC / Intel)"},
             {"key": "mac", "filename": "LightWriter-macOS10.13.zip", "label": "新しいMac(macOS 10.13 High Sierra以降・Intel/Appleシリコン)", "label_en": "Newer Macs (macOS 10.13 High Sierra or later, Intel / Apple Silicon)"},
         ],
-        "version": "0.6",
+        "version": "0.6.1",
         "github_url": "https://github.com/watermark-hd/lightwriter-tiger-ppc",
         "category": "app",
         "comment": "動画やネットは、今や当時のマシンにやらせるには重いと感じる方も多いと思います。この軽量なエディタで報告書やレポート、小説などを書いて、古いMacに余生を送らせてもらえればと思って開発しました。",
         "comment_en": "Video and the web feel too heavy for machines of that era now, I think many people would agree. So I made this light editor, hoping old Macs can spend their retirement helping you write reports, papers and novels.",
         "changelog": [
             {
-                "date": "2026-12-18",
-                "note": "0.6: 新しいMac向けの版ができました(macOS 10.13以降、Intel/Appleシリコン)。ダウンロードは、古いMac向けと新しいMac向けの2つに分かれています(機能と版の番号は同じです)。「表示」メニューに「縦書きで書く」を追加しました(Mac OS X 10.7以降。1行を20字・30字・40字にそろえられます)。見出し一覧・原稿一覧・カードの字の大きさを選べるようになり、カードはどこをクリックしても本文の結びつき先へ飛べます。カードの×を押しやすくし、夜の配色を新しいmacOS向けに調整しました",
-                "note_en": "0.6: LightWriter now runs natively on new Macs too (macOS 10.13 or later, Intel / Apple Silicon). There are two downloads, one for older Macs and one for newer Macs (same features, same version). Added Write Vertically to the View menu for Japanese text (Mac OS X 10.7 or later; 20, 30 or 40 characters per line). You can choose the text size for the outline, file list and cards, and click anywhere on a card to jump to its place in the text. The card close button is easier to hit, and the night colors are tuned for recent macOS.",
+                "date": "2026-12-19",
+                "note": "0.6.1: Mac OS X 10.4 Tigerで、紙の色を「夜」にして起動すると、新しい原稿に打った字が黒く出て読めないことがある不具合と、新しい原稿に行間の設定が付かないことがある不具合を直しました。Tigerで0.6をお使いの方は、入れ替えをおすすめします。ここから下は0.6での変更です。新しいMac向けの版ができました(macOS 10.13以降、Intel/Appleシリコン)。ダウンロードは、古いMac向けと新しいMac向けの2つに分かれています(機能と版の番号は同じです)。「表示」メニューに「縦書きで書く」を追加しました(Mac OS X 10.7以降。1行を20字・30字・40字にそろえられます)。見出し一覧・原稿一覧・カードの字の大きさを選べるようになり、カードはどこをクリックしても本文の結びつき先へ飛べます。カードの×を押しやすくし、夜の配色を新しいmacOS向けに調整しました",
+                "note_en": "0.6.1: Fixed two bugs on Mac OS X 10.4 Tiger: text typed into a new document could appear in black and be unreadable when starting with the Night paper color, and the line spacing setting could be missing in new documents. If you use 0.6 on Tiger, please update. The rest is what changed in 0.6: LightWriter now runs natively on new Macs too (macOS 10.13 or later, Intel / Apple Silicon). There are two downloads, one for older Macs and one for newer Macs (same features, same version). Added Write Vertically to the View menu for Japanese text (Mac OS X 10.7 or later; 20, 30 or 40 characters per line). You can choose the text size for the outline, file list and cards, and click anywhere on a card to jump to its place in the text. The card close button is easier to hit, and the night colors are tuned for recent macOS.",
             },
             {
                 "date": "2026-12-16",
