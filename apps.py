@@ -117,12 +117,17 @@ APPS = [
         "platform": "PowerPC Mac (Tiger) 向け",
         "platform_en": "For PowerPC Macs (Tiger)",
         "filename": "AquaLink.zip",
-        "version": "0.5.27",
+        "version": "0.5.28",
         "github_url": "https://github.com/watermark-hd/ppc-mac-modernization/tree/main/smb3/AquaLink",
         "category": "app",
         "comment": "PowerMac G4、iBook G4、iMac G5（未検証） そんなマシンたちにまだ活躍してもらうために作りました。昔のデータが入りっぱなし、元データを作った時の環境が知りたい。そんな事情で作りました。",
         "comment_en": "Made so PowerMac G4s, iBook G4s, and (untested) iMac G5s can keep earning their keep. Old data still sitting on them, and I wanted to see it in the environment it was actually made in — that's the real reason.",
         "changelog": [
+            {
+                "date": "2026-12-20",
+                "note": "ウインドウの赤い×ボタンを押しても、AquaLinkが終了しないようにしました。隠れるだけなので、Finderにマウントしたボリュームも、古いMacから共有しているフォルダも、つながったままです。うっかり×を押して接続が切れることがなくなります。DockのAquaLinkをクリックすると、ウインドウが戻ります。メニューに「AquaLinkを隠す」(⌘H)も加えました。終了するときは、⌘Qかメニューの「AquaLinkを終了」を選んでください。これまでどおり、マウントを外してから終了します。隠れている間に接続の失敗などのお知らせがあるときは、ウインドウが自動で戻ります。iBook G4(Tiger 10.4.11)で確認しました。Leopardではまだ確認していません。",
+                "note_en": "Clicking the red close button no longer quits AquaLink. It only hides the window, so volumes mounted in the Finder and folders shared from the old Mac stay connected, and a stray click can't cut you off. Click the AquaLink icon in the Dock to bring the window back. There's also a new Hide AquaLink menu item (Command-H). To quit, use Command-Q or Quit AquaLink in the menu; as before, it unmounts the volume first. If something needs your attention while it's hidden, such as a failed connection, the window comes back by itself. Tested on an iBook G4 (Tiger 10.4.11), not yet on Leopard.",
+            },
             {
                 "date": "2026-12-15",
                 "note": "新しいMacのFinderから、古いMacの共有フォルダへのコピーが失敗する問題を直しました。大きなファイルはエラー-36になり、小さなファイルはコピーできたように見えて中身が空(0バイト)になっていました。新しいmacOSはファイルを小分けにして送るのに、共有サーバーがそれを受け取れなかったのが原因です。以前の版で新しいMacから古いMacへコピーしたファイルは、空になっていないか確かめてください。コピーが始まるまで0KBのまま30秒ほど待たされることもなくなりました。大きなファイルも少しずつ受け渡すので古いMacのメモリを圧迫せず、2GBを超えるファイルも扱えます。また、AquaLinkのウインドウからのアップロードが失敗したときは、理由が下の欄に残るようにしました(書き込みの許可がない共有フォルダなら、そう表示します)。iBook G4(Tiger 10.4.11)と、MacBook Air(macOS 27)・Windows PCで確認しました。",
