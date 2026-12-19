@@ -491,10 +491,15 @@ APPS = [
         "filename": "TigerQuickLook.dmg",
         "github_url": "https://github.com/watermark-hd/tiger-quicklook",
         "category": "app",
-        "version": "0.6",
+        "version": "0.7",
         "comment": "軽いからという理由でTigerを使い続けるためにも便利すぎるこの機能はぜひ欲しかった。パッチを当ててLeopardにしようかとも考えましたが、非力なマシンで、Tigerのまま実装したかったんです。まだまだアップデート予定ですが、ある程度のフォーマットには対応しています。",
         "comment_en": "I keep using Tiger because it's light, and I really wanted this far-too-convenient feature while I'm at it. I thought about patching my way up to Leopard, but I wanted to build it on Tiger, on the underpowered machine as it is. Plenty of updates still to come, but it already handles a decent set of formats.",
         "changelog": [
+            {
+                "date": "2026-12-19",
+                "note": "v0.7: Finder でファイル名を変更しているときに Space を押すと、プレビューが開いてしまう不具合を修正しました。空白の入力も漢字変換も、ふつうにできます。プレビューを開いたままほかのアプリに移ったときも、Space はそのアプリで使えます。",
+                "note_en": "v0.7: Fixed Space opening a preview while you are renaming a file in the Finder. Typing spaces and Japanese kanji conversion now work normally. Space also goes to the other app if you switch away with a preview still open.",
+            },
             {
                 "date": "2026-09-22",
                 "note": "v0.6: デスクトップ上のファイルをプレビューして閉じると、Finderの新しいウィンドウ(起動ディスクのルート)が開いてしまう不具合を修正。原因はFinderにフォーカスを戻す処理が、開いているウィンドウが0枚の状態(デスクトップはウィンドウとして数えられない)だとDockアイコンを押した時と同じ挙動になり、新規ウィンドウを開いていたため。Finderの復帰方法をCarbonのSetFrontProcessに変更し、この副作用を回避",
