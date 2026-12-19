@@ -423,12 +423,17 @@ APPS = [
         "platform": "PowerPC Mac (Tiger) 向け",
         "platform_en": "For PowerPC Macs (Tiger)",
         "filename": "Kodama.dmg",
-        "version": "0.2.5",
+        "version": "0.2.6",
         "github_url": "https://github.com/watermark-hd/kodama",
         "category": "app",
         "comment": "Macって思ったより壊れないんですよ。確かに仕事で使ってましたからメンテナンスはよくしてました。でも倉庫の片隅で眠っているMacたち。減損処理？いやもったいない。無理やり使い道を作った渾身の一作。",
         "comment_en": "Macs don't break as easily as you'd think. Sure, I used to maintain them properly back when they were work machines. But there are still Macs sleeping in the corner of a storage room. Write them off? No way, too good to waste. This is the one I forced a use back into.",
         "changelog": [
+            {
+                "date": "2026-12-19",
+                "note": "v0.2.6: WebP形式の画像を表示できるようになりました。BBC NewsやYahoo!天気のニュース写真など、WebPを使うサイトの画像が見られます。追加のソフトウェアは不要です（動くWebPは最初の1コマを表示）",
+                "note_en": "v0.2.6: WebP images now work. Photos on sites that serve WebP, such as BBC News, can be viewed on Tiger with nothing extra to install (animated WebP images show their first frame)",
+            },
             {
                 "date": "2026-12-19",
                 "note": "v0.2.5: Yahoo! JAPAN・FNN・MacRumorsなど多くのサイトで、「画像を表示」をクリックしても画像が出なかった不具合を修正。ITmediaの画像拡大ページにも対応しました。WebPなど表示できない形式の場合は理由をお知らせします。透明な余白画像は画像リンクから除外。初回の表示言語はMacの言語設定に合わせ、メニューで選んだ言語は次回以降も保持されます",
