@@ -423,12 +423,17 @@ APPS = [
         "platform": "PowerPC Mac (Tiger) 向け",
         "platform_en": "For PowerPC Macs (Tiger)",
         "filename": "Kodama.dmg",
-        "version": "0.2.4",
+        "version": "0.2.5",
         "github_url": "https://github.com/watermark-hd/kodama",
         "category": "app",
         "comment": "Macって思ったより壊れないんですよ。確かに仕事で使ってましたからメンテナンスはよくしてました。でも倉庫の片隅で眠っているMacたち。減損処理？いやもったいない。無理やり使い道を作った渾身の一作。",
         "comment_en": "Macs don't break as easily as you'd think. Sure, I used to maintain them properly back when they were work machines. But there are still Macs sleeping in the corner of a storage room. Write them off? No way, too good to waste. This is the one I forced a use back into.",
         "changelog": [
+            {
+                "date": "2026-12-19",
+                "note": "v0.2.5: Yahoo! JAPAN・FNN・MacRumorsなど多くのサイトで、「画像を表示」をクリックしても画像が出なかった不具合を修正。ITmediaの画像拡大ページにも対応しました。WebPなど表示できない形式の場合は理由をお知らせします。透明な余白画像は画像リンクから除外。初回の表示言語はMacの言語設定に合わせ、メニューで選んだ言語は次回以降も保持されます",
+                "note_en": "v0.2.5: Fixed images not appearing on many sites, including Yahoo! JAPAN, FNN, and MacRumors, when clicking \"Show image\". ITmedia's enlarged-photo pages work too. If an image is in a format that can't be displayed, such as WebP, Kodama now tells you why. Invisible spacer images no longer show up as image links. Kodama now follows your Mac's language at first launch and remembers the language you pick in the menu",
+            },
             {
                 "date": "2026-12-19",
                 "note": "v0.2.4: 本文の書体（ゴシック体・明朝体・丸ゴシック体）と文字サイズを変えられる「フォント」メニューを追加。設定は次回起動時も保持され、青空文庫などの長い文章も読みやすくなりました。画像ペインを右端までドラッグして閉じると、その後画像をクリックしても表示されなくなる不具合も修正",
