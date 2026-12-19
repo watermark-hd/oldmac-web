@@ -633,12 +633,17 @@ APPS = [
             {"key": "mac-legacy", "filename": "LightWriter.zip", "label": "古いMac(Mac OS X 10.4 Tiger〜macOS 10.12 Sierra・PowerPC/Intel)", "label_en": "Older Macs (Mac OS X 10.4 Tiger to macOS 10.12 Sierra, PowerPC / Intel)"},
             {"key": "mac", "filename": "LightWriter-macOS10.13.zip", "label": "新しいMac(macOS 10.13 High Sierra以降・Intel/Appleシリコン)", "label_en": "Newer Macs (macOS 10.13 High Sierra or later, Intel / Apple Silicon)"},
         ],
-        "version": "0.6.1",
+        "version": "0.8",
         "github_url": "https://github.com/watermark-hd/lightwriter-tiger-ppc",
         "category": "app",
         "comment": "動画やネットは、今や当時のマシンにやらせるには重いと感じる方も多いと思います。この軽量なエディタで報告書やレポート、小説などを書いて、古いMacに余生を送らせてもらえればと思って開発しました。",
         "comment_en": "Video and the web feel too heavy for machines of that era now, I think many people would agree. So I made this light editor, hoping old Macs can spend their retirement helping you write reports, papers and novels.",
         "changelog": [
+            {
+                "date": "2026-12-20",
+                "note": "0.8: 見出し一覧で見出しをダブルクリックすると、一覧に出す名前を自由に付けられるようになりました。本文の見出しは変わらず、クリックで飛ぶ場所も同じです(0.6.1までは本文の見出しも一緒に変わりました)。長くて「…」で切れている見出しやファイル名は、マウスを置くと全文が出ます。Mac OS X 10.10 Yosemite以降では見た目も変えました。ウインドウに灰色の枠が付き、右端に重なった紙が見えます。紙は原稿が長くなると厚くなります(環境設定で消せます)。0.7は公開していません",
+                "note_en": "0.8: Double-click a heading in the outline to give it your own short name. Your text stays as it is, and clicking still jumps to the same place (up to 0.6.1, renaming also changed the heading in your text). When a heading or file name is cut off with \"...\", rest the pointer on it to see all of it. There's a new look on OS X 10.10 Yosemite or later: a gray frame around the window, and stacked pages along the right edge that get thicker as your document grows (you can turn them off in Preferences). There was no 0.7 release.",
+            },
             {
                 "date": "2026-12-19",
                 "note": "0.6.1: Mac OS X 10.4 Tigerで、紙の色を「夜」にして起動すると、新しい原稿に打った字が黒く出て読めないことがある不具合と、新しい原稿に行間の設定が付かないことがある不具合を直しました。Tigerで0.6をお使いの方は、入れ替えをおすすめします。ここから下は0.6での変更です。新しいMac向けの版ができました(macOS 10.13以降、Intel/Appleシリコン)。ダウンロードは、古いMac向けと新しいMac向けの2つに分かれています(機能と版の番号は同じです)。「表示」メニューに「縦書きで書く」を追加しました(Mac OS X 10.7以降。1行を20字・30字・40字にそろえられます)。見出し一覧・原稿一覧・カードの字の大きさを選べるようになり、カードはどこをクリックしても本文の結びつき先へ飛べます。カードの×を押しやすくし、夜の配色を新しいmacOS向けに調整しました",

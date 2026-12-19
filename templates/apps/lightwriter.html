@@ -40,15 +40,15 @@
 
     <div class="screenshot-gallery screenshot-gallery--wide">
       <div class="screenshot-item">
-        <a href="{{ url_for('static', filename='img/lightwriter/white.jpg') }}"><img src="{{ url_for('static', filename='img/lightwriter/white.jpg') }}" alt="LightWriter. White paper: outline, cards and text, from left to right" loading="lazy"></a>
+        <a href="{{ url_for('static', filename='img/lightwriter/white.jpg', v='0.8') }}"><img src="{{ url_for('static', filename='img/lightwriter/white.jpg', v='0.8') }}" alt="LightWriter. White paper: outline, cards and text, from left to right" loading="lazy"></a>
         <p class="screenshot-caption">White paper: outline, cards and text, from left to right.</p>
       </div>
       <div class="screenshot-item">
-        <a href="{{ url_for('static', filename='img/lightwriter/cream.jpg') }}"><img src="{{ url_for('static', filename='img/lightwriter/cream.jpg') }}" alt="LightWriter. Cream paper" loading="lazy"></a>
+        <a href="{{ url_for('static', filename='img/lightwriter/cream.jpg', v='0.8') }}"><img src="{{ url_for('static', filename='img/lightwriter/cream.jpg', v='0.8') }}" alt="LightWriter. Cream paper" loading="lazy"></a>
         <p class="screenshot-caption">Cream paper.</p>
       </div>
       <div class="screenshot-item">
-        <a href="{{ url_for('static', filename='img/lightwriter/night-vertical.jpg') }}"><img src="{{ url_for('static', filename='img/lightwriter/night-vertical.jpg') }}" alt="LightWriter. Write Vertically in night colors, cream text on navy (Mac OS X 10.7 or later)" loading="lazy"></a>
+        <a href="{{ url_for('static', filename='img/lightwriter/night-vertical.jpg', v='0.8') }}"><img src="{{ url_for('static', filename='img/lightwriter/night-vertical.jpg', v='0.8') }}" alt="LightWriter. Write Vertically in night colors, cream text on navy (Mac OS X 10.7 or later)" loading="lazy"></a>
         <p class="screenshot-caption">Write Vertically in night colors, cream text on navy (Mac OS X 10.7 or later).</p>
       </div>
     </div>
@@ -90,6 +90,7 @@
 
     <h2>Main Features</h2>
     <ul>
+      <li><strong>Short heading names</strong> &mdash; double-click a heading in the outline to give it your own name. Your text doesn't change, and clicking still jumps to the same place. Rest the pointer on it to see the full heading; clear the name to go back.</li>
       <li><strong>File list</strong> (switch the sidebar to "Files") &mdash; the other documents (.txt and .md) in the same folder. Click one to save and switch; "New +" creates a new one. <strong>Open Quickly</strong> (&#8984;&#8679;O) opens a document when you type part of its name.</li>
       <li><strong>Idea cards</strong> &mdash; select some text and click "Add +" to link a card to that place. Cards are saved next to the document as <code>name.txt.cards</code>.</li>
       <li><strong>Read Vertically</strong> (View menu, &#8984;&#8963;T) &mdash; your manuscript as vertical paperback pages. &larr; or a click on the left half turns to the next page; Esc goes back.</li>
@@ -100,6 +101,7 @@
       <li><strong>Diary</strong> (File &rarr; Open Diary) &mdash; one file per day, in a folder you choose.</li>
       <li><strong>Automatic backups</strong> every 3 minutes, keeping 5 dated copies.</li>
       <li><strong>Night colors</strong> (Preferences) &mdash; cream text on navy, easy on the eyes in a dark room. The outline and the cards switch too.</li>
+      <li><strong>Page Edges</strong> (OS X 10.10 Yosemite or later) &mdash; stacked pages along the right edge of the window, thicker as your document grows. You can turn them off in Preferences.</li>
       <li><strong>List text size</strong> (Preferences) &mdash; 12 to 16 points for the outline, file list and cards.</li>
       <li><strong>Word count and spell checking</strong> (English) &mdash; the counter at the bottom, your target and Focus Mode count words (250 words to a page), and spelling is checked as you type (Edit &rarr; Spelling). The default font is Palatino.</li>
     </ul>
@@ -109,6 +111,7 @@
       <li>Write Vertically needs Mac OS X 10.7 Lion or later. On Tiger to Snow Leopard you write horizontally, and can use vertical text for reading (Read Vertically) and for export.</li>
       <li>Read Vertically, genkō paper and ruby are designed for Japanese text. The faint genkō grid behind your text lines up only with a Japanese font.</li>
       <li>The version for older Macs (LightWriter.zip) does not run on macOS 10.15 Catalina or later, because it's a 32-bit app. Please use LightWriter-macOS10.13.zip there.</li>
+      <li>Short heading names are saved with your cards in <code>name.txt.cards</code>, so move that file along with the document. Saving with 0.6.1 or earlier removes them.</li>
       <li>Keep a copy of important writing somewhere else too.</li>
     </ul>
 
@@ -119,7 +122,7 @@
 
     <div id="panel-tech" class="tab-panel">
     <p>
-      LightWriter is about 12,000 lines of Objective-C. There's no Xcode project and no nib file: the whole
+      LightWriter is about 13,000 lines of Objective-C. There's no Xcode project and no nib file: the whole
       interface is built in code. The version for older Macs is built on Tiger itself with Xcode 2.5 (Apple's
       gcc-4.0 and the 10.4u SDK) as a Universal Binary for PowerPC and 32-bit Intel. The version for newer Macs is
       built from the same source for 64-bit Intel and Apple Silicon. Features that Tiger doesn't have, such as
@@ -193,15 +196,15 @@
 
     <div class="screenshot-gallery screenshot-gallery--wide">
       <div class="screenshot-item">
-        <a href="{{ url_for('static', filename='img/lightwriter/white.jpg') }}"><img src="{{ url_for('static', filename='img/lightwriter/white.jpg') }}" alt="LightWriterの画面。紙の色「白」。左から、見出し一覧・カード・本文です" loading="lazy"></a>
+        <a href="{{ url_for('static', filename='img/lightwriter/white.jpg', v='0.8') }}"><img src="{{ url_for('static', filename='img/lightwriter/white.jpg', v='0.8') }}" alt="LightWriterの画面。紙の色「白」。左から、見出し一覧・カード・本文です" loading="lazy"></a>
         <p class="screenshot-caption">紙の色「白」。左から、見出し一覧・カード・本文です。</p>
       </div>
       <div class="screenshot-item">
-        <a href="{{ url_for('static', filename='img/lightwriter/cream.jpg') }}"><img src="{{ url_for('static', filename='img/lightwriter/cream.jpg') }}" alt="LightWriterの画面。生成りの紙の色" loading="lazy"></a>
+        <a href="{{ url_for('static', filename='img/lightwriter/cream.jpg', v='0.8') }}"><img src="{{ url_for('static', filename='img/lightwriter/cream.jpg', v='0.8') }}" alt="LightWriterの画面。生成りの紙の色" loading="lazy"></a>
         <p class="screenshot-caption">生成りの紙の色。</p>
       </div>
       <div class="screenshot-item">
-        <a href="{{ url_for('static', filename='img/lightwriter/night-vertical.jpg') }}"><img src="{{ url_for('static', filename='img/lightwriter/night-vertical.jpg') }}" alt="LightWriterの画面。夜の配色(紺の地に生成りの文字)で「縦書きで書く」(Mac OS X 10.7以降)" loading="lazy"></a>
+        <a href="{{ url_for('static', filename='img/lightwriter/night-vertical.jpg', v='0.8') }}"><img src="{{ url_for('static', filename='img/lightwriter/night-vertical.jpg', v='0.8') }}" alt="LightWriterの画面。夜の配色(紺の地に生成りの文字)で「縦書きで書く」(Mac OS X 10.7以降)" loading="lazy"></a>
         <p class="screenshot-caption">夜の配色(紺の地に生成りの文字)で「縦書きで書く」(Mac OS X 10.7以降)。</p>
       </div>
     </div>
@@ -243,6 +246,7 @@
 
     <h2>主な機能</h2>
     <ul>
+      <li><strong>見出しの短い名前</strong> &mdash; 見出し一覧で見出しをダブルクリックすると、一覧に出す名前を自由に付けられます。本文は変わらず、クリックで飛ぶ場所も同じです。マウスを置くと本文の見出しの全文が出て、名前を空にすると元に戻ります。</li>
       <li><strong>原稿一覧</strong>(左の欄を「原稿」に切り替え) &mdash; 同じフォルダの原稿(.txt・.md)が並びます。クリックで今の原稿を保存して切り替わり、「新規＋」で新しい原稿も作れます。名前の一部を打って開く<strong>「原稿をすばやく開く」</strong>(⌘⇧O)もあります。</li>
       <li><strong>アイディアカード</strong> &mdash; 本文で文章を選んで「追加＋」を押すと、その場所に結びついたカードができます。カードは「原稿名.txt.cards」という別のファイルに保存されます。</li>
       <li><strong>縦書きで読む</strong>(「表示」メニュー、⌘⌃T) &mdash; 原稿を文庫本のような縦書きのページで読めます。←か画面の左半分のクリックで次のページ、Escで横書きに戻ります。</li>
@@ -253,6 +257,7 @@
       <li><strong>日記</strong>(「ファイル」→「日記を開く」) &mdash; 1日1ファイルで、選んだフォルダに保存します。</li>
       <li><strong>自動バックアップ</strong> &mdash; 3分ごとに、日付つきのコピーを5つまで残します。</li>
       <li><strong>夜の配色</strong>(環境設定) &mdash; 紺の地に生成りの文字で、暗い部屋でも目が疲れにくい配色です。見出し一覧とカード欄も同じ色になります。</li>
+      <li><strong>紙の重なり</strong>(Mac OS X 10.10 Yosemite以降) &mdash; ウインドウの右端に重なった紙が見えて、原稿が長くなると厚くなります。環境設定で消せます。</li>
       <li><strong>一覧の字の大きさ</strong>(環境設定) &mdash; 見出し一覧・原稿一覧・カードの字を、12〜16ポイントから選べます。</li>
       <li><strong>単語数とスペルチェック</strong>(英語の表示) &mdash; 下の欄・目標・集中モードが単語数になり(250語で1ページ)、入力中にスペルチェックをします(「編集」→「スペル」)。最初のフォントはPalatinoです。</li>
     </ul>
@@ -262,6 +267,7 @@
       <li>「縦書きで書く」が使えるのは、Mac OS X 10.7 Lion以降です。Tiger〜Snow Leopardでは横書きで書き、縦書きは「縦書きで読む」と書き出しで使えます。</li>
       <li>原稿用紙のマス目は日本語のフォント用です。英語の表示で最初のフォント(Palatino)のまま日本語を書くと、マス目と字がずれます。環境設定でヒラギノ明朝などを選んでください。</li>
       <li>古いMac向けの版(LightWriter.zip)は、32ビットのアプリのため、macOS 10.15 Catalina以降では動きません。LightWriter-macOS10.13.zipをお使いください。</li>
+      <li>見出しの短い名前は、カードと同じ「原稿名.txt.cards」に保存されます。原稿を移すときは一緒に移してください。0.6.1までの版で保存すると、付けた名前は消えます。</li>
       <li>大切な文章は、ときどき別の場所にも保存してください。</li>
     </ul>
 
@@ -272,7 +278,7 @@
 
     <div id="panel-tech" class="tab-panel">
     <p>
-      LightWriterは約12,000行のObjective-Cです。Xcodeのプロジェクトもnibファイルも使わず、画面はすべてコードで
+      LightWriterは約13,000行のObjective-Cです。Xcodeのプロジェクトもnibファイルも使わず、画面はすべてコードで
       組み立てています。古いMac向けの版は、Tiger上のXcode 2.5(Appleのgcc-4.0と10.4u SDK)でビルドした、PowerPCと
       32ビットIntelのUniversal Binaryです。新しいMac向けの版は、同じソースから64ビットIntelとAppleシリコン用に
       ビルドしています。「縦書きで書く」のようにTigerに無い機能は、使えるOSのときだけ有効になります。
