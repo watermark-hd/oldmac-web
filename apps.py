@@ -755,8 +755,8 @@ APPS = [
     {
         "slug": "mailskin",
         "tags": ["PowerPC", "Intel"],
-        "name": "MailSkin",
-        "name_en": "MailSkin",
+        "name": "MailSkin - Thunderbirdを純正Mail風に",
+        "name_en": "MailSkin - Apple Mail Look for Thunderbird",
         "tagline": "Thunderbird・Tenfourbirdの見た目を、Mac純正の「メール」に近づけるスキン。ダブルクリックで入れられて、いつでも元に戻せます",
         "tagline_en": "A skin that makes Thunderbird and Tenfourbird look more like Apple's own Mail. Double-click to install, and you can undo it at any time.",
         "platform": "Tenfourbird 38 / Thunderbird 115 向け",
