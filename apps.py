@@ -753,6 +753,28 @@ APPS = [
         ],
     },
     {
+        "slug": "mailskin",
+        "tags": ["PowerPC", "Intel"],
+        "name": "MailSkin",
+        "name_en": "MailSkin",
+        "tagline": "Thunderbird・Tenfourbirdの見た目を、Mac純正の「メール」に近づけるスキン。ダブルクリックで入れられて、いつでも元に戻せます",
+        "tagline_en": "A skin that makes Thunderbird and Tenfourbird look more like Apple's own Mail. Double-click to install, and you can undo it at any time.",
+        "platform": "Tenfourbird 38 / Thunderbird 115 向け",
+        "platform_en": "For Tenfourbird 38 / Thunderbird 115",
+        "filename": "MailSkin.zip",
+        "version": "1.3",
+        "category": "app",
+        "comment": "TigerはもとよりHigh Sierraでも、純正の「メール」はmac.comやGmailに拒絶されて手立てがなく、Thunderbird系を使うしかありませんでした。それなら純正と似た感覚で使ってほしい、という願いを込めて作りました。私の自己満足です。",
+        "comment_en": "On Tiger, and even on High Sierra, Apple's own Mail gets turned away by mac.com and Gmail, and I had no way around it. Thunderbird and its relatives were the only choice left. So I made this, hoping they could feel a bit like the original Mail. It's really for my own satisfaction.",
+        "changelog": [
+            {
+                "date": "2026-12-20",
+                "note": "1.3: 初公開。Tenfourbird 38とThunderbird 115を、フォルダ・メール一覧・本文の3列表示と、純正の「メール」に似たツールバーに変えます。フォルダ一覧はボタンで開閉でき、そのときもメール一覧の幅は変わりません",
+                "note_en": "1.3: First public release. Gives Tenfourbird 38 and Thunderbird 115 a three-column layout (folders, messages, text) and a toolbar like Apple's Mail. A button shows or hides the folder list, and the message list keeps its width when you do.",
+            },
+        ],
+    },
+    {
         "slug": "mac-snow-leopard-linux",
         "tags": ["Linux"],
         "name": "Mac OSX Snow Leopard風 Linux",

@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block title %}{% if lang == 'en' %}{{ app.name_en }} – {{ app.platform_en }}{% else %}{{ app.name }} – {{ app.platform }}{% endif %}{% endblock %}
+
+{% block content %}
+
+  <a class="back-link" href="{{ url_for('top', lang=lang) }}">
+    &laquo; {% if lang == 'en' %}Back to Applications{% else %}アプリ一覧に戻る{% endif %}
+  </a>
+
+  <h1>MailSkin</h1>
+  <div>
+    <span class="platform-badge">{% if lang == 'en' %}{{ app.platform_en }}{% else %}{{ app.platform }}{% endif %}</span>
+  </div>
+
+  {% include "partials/developer_note.html" %}
+
+  {% if lang == 'en' %}
+  <div class="tabs">
+    <input type="radio" name="tabset" id="tab-overview" class="tab-input" checked>
+    <label for="tab-overview" class="tab-label">Overview</label>
+    <input type="radio" name="tabset" id="tab-tech" class="tab-input">
+    <label for="tab-tech" class="tab-label">Technical Info</label>
+
+    <div id="panel-overview" class="tab-panel">
+    <p>
+      On an old Mac, Thunderbird or its PowerPC version Tenfourbird is often the practical way to read today's mail.
+      MailSkin changes how they look, so they feel closer to Apple's Mail from around macOS High Sierra. It doesn't
+      touch your accounts or the way mail is sent and received.
+    </p>
+
+    <div class="screenshot-gallery screenshot-gallery--wide">
+      <div class="screenshot-item">
+        <a href="{{ url_for('static', filename='img/mailskin/tb38-after.png') }}"><img src="{{ url_for('static', filename='img/mailskin/tb38-after.png') }}" alt="Tenfourbird 38 with MailSkin" loading="lazy"></a>
+        <p class="screenshot-caption">Tenfourbird 38 with MailSkin</p>
+      </div>
+      <div class="screenshot-item">
+        <a href="{{ url_for('static', filename='img/mailskin/tb38-before.png') }}"><img src="{{ url_for('static', filename='img/mailskin/tb38-before.png') }}" alt="Tenfourbird 38 before" loading="lazy"></a>
+        <p class="screenshot-caption">Tenfourbird 38 before</p>
+      </div>
+      <div class="screenshot-item">
+        <a href="{{ url_for('static', filename='img/mailskin/tb115-after.png') }}"><img src="{{ url_for('static', filename='img/mailskin/tb115-after.png') }}" alt="Thunderbird 115 with MailSkin" loading="lazy"></a>
+        <p class="screenshot-caption">Thunderbird 115 with MailSkin</p>
+      </div>
+      <div class="screenshot-item">
+        <a href="{{ url_for('static', filename='img/mailskin/tb115-before.png') }}"><img src="{{ url_for('static', filename='img/mailskin/tb115-before.png') }}" alt="Thunderbird 115 before" loading="lazy"></a>
+        <p class="screenshot-caption">Thunderbird 115 before</p>
+      </div>
+    </div>
+    <p class="credit">The messages shown are samples. Click an image to enlarge it.</p>
+
+    <div class="download-box">
+      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug) }}">Download MailSkin.zip</a>
+      <div class="meta">Downloads so far: {{ download_count }}</div>
+      {% if updated_at %}<div class="meta">Last updated: {{ updated_at }}{% if app.version %} (v{{ app.version }}){% endif %}</div>{% endif %}
+      <div class="meta">Note: Tiger's stock Safari/curl can't verify today's HTTPS certificates, so downloading here directly can fail. We recommend <a href="{{ url_for('app_detail', lang=lang, slug='aquafox-ja') }}">Aquafox</a> &mdash; the PowerPC-era browser we make a Japanese language pack for &mdash; which handles modern HTTPS fine. Failing that, fetch the file on a modern machine and copy it over.</div>
+    </div>
+
+    {% if app.changelog %}
+    <h2>Changelog</h2>
+    <ul>
+      {% for entry in app.changelog %}
+      <li><strong>{{ entry.date }}</strong> &mdash; {{ entry.note_en }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <h2>Requirements</h2>
+    <ul>
+      <li><strong>Tenfourbird 38</strong>: PowerPC Macs (Mac OS X 10.4 / 10.5)</li>
+      <li><strong>Thunderbird 115</strong>: Intel Macs (High Sierra and others)</li>
+    </ul>
+    <p>The installer checks the version by itself. With any other version it stops without changing anything.</p>
+
+    <h2>Installation</h2>
+    <ol>
+      <li>Open Thunderbird (Tenfourbird) at least once and set up your account.</li>
+      <li>Quit Thunderbird (Tenfourbird).</li>
+      <li>Unzip <code>MailSkin.zip</code> and double-click <code>install.command</code>. If your Mac says it can't be opened because the developer is unidentified, Control-click it and choose "Open".</li>
+      <li>When Terminal shows 「完了しました」 (done), open Thunderbird (Tenfourbird) again.</li>
+    </ol>
+    <p>The installer's messages, the included README and the labels of the folder-list button are in Japanese only for now. A line starting with 「エラー」 means an error.</p>
+
+    <h2>Going Back</h2>
+    <p>
+      Quit Thunderbird (Tenfourbird) and double-click <code>uninstall.command</code>. Only the settings MailSkin
+      changed go back to their earlier values. A copy of your settings from before the install stays in your profile,
+      in a folder named <code>mailskin-backup-</code> plus the date and time.
+    </p>
+
+    <h2>What Changes</h2>
+    <ul>
+      <li>Three columns: folders, messages and the text of the message.</li>
+      <li>Each message in the list takes two lines, with the sender and date above the subject. Unread messages get a blue dot.</li>
+      <li>White, rounded toolbar buttons in a new order.</li>
+      <li>The button at the left end of the toolbar shows or hides the folder list.</li>
+      <li>The message list keeps its width when you do that or resize the window. Only the text area grows or shrinks.</li>
+    </ul>
+
+    <h2>Please Note</h2>
+    <ul>
+      <li>If you arranged the toolbar yourself, MailSkin replaces that arrangement.</li>
+      <li>In version 38 the column headings of the message list are hidden. Use the View menu to sort.</li>
+      <li>The calendar buttons and pane are hidden. In version 115 you can bring them back from View &rarr; Toolbars.</li>
+      <li>We recommend backing up important mail before you install.</li>
+    </ul>
+
+    <p class="credit">
+      A personal hobby project provided with no warranty. MIT license. MailSkin is unofficial and is not connected
+      with Apple, Mozilla or the developers of Tenfourbird.
+    </p>
+    </div>
+
+    <div id="panel-tech" class="tab-panel">
+    <p>
+      MailSkin is a style sheet (<code>userChrome.css</code>), a few preferences and one small extension, put in place
+      by a shell script. The script uses only <code>sh</code> and <code>perl</code>, in a form that the versions shipped
+      with Tiger can run.
+    </p>
+    <ul>
+      <li><strong>Your own <code>userChrome.css</code> is kept.</strong> MailSkin goes into a separate <code>mailskin.css</code>, and only one <code>@import</code> line is added to yours.</li>
+      <li><strong>It won't run while the mail app is open.</strong> The app writes its settings when it quits, which would overwrite the changes.</li>
+      <li><strong>Uninstalling doesn't put the whole old settings file back.</strong> It restores only the items MailSkin changed, so accounts you added later are not lost.</li>
+      <li><strong>The extension</strong> adds the folder-list button and keeps the message list's width. To turn it on without a confirmation screen, the installer changes <code>extensions.autoDisableScopes</code> (and <code>extensions.startupScanScopes</code> in version 115). Uninstalling puts these back too.</li>
+    </ul>
+    </div>
+  </div>
+  {% else %}
+  <div class="tabs">
+    <input type="radio" name="tabset" id="tab-overview" class="tab-input" checked>
+    <label for="tab-overview" class="tab-label">概要</label>
+    <input type="radio" name="tabset" id="tab-tech" class="tab-input">
+    <label for="tab-tech" class="tab-label">技術情報</label>
+
+    <div id="panel-overview" class="tab-panel">
+    <p>
+      古いMacで今のメールを読むには、ThunderbirdやそのPowerPC版のTenfourbirdが頼りになります。MailSkinは、その見た目を
+      macOS High Sierraの頃の純正「メール」に近づけるスキンです。メールの送受信の仕組みやアカウントの設定は変えません。
+    </p>
+
+    <div class="screenshot-gallery screenshot-gallery--wide">
+      <div class="screenshot-item">
+        <a href="{{ url_for('static', filename='img/mailskin/tb38-after.png') }}"><img src="{{ url_for('static', filename='img/mailskin/tb38-after.png') }}" alt="Tenfourbird 38に入れた画面" loading="lazy"></a>
+        <p class="screenshot-caption">Tenfourbird 38に入れた画面</p>
+      </div>
+      <div class="screenshot-item">
+        <a href="{{ url_for('static', filename='img/mailskin/tb38-before.png') }}"><img src="{{ url_for('static', filename='img/mailskin/tb38-before.png') }}" alt="入れる前のTenfourbird 38" loading="lazy"></a>
+        <p class="screenshot-caption">入れる前のTenfourbird 38</p>
+      </div>
+      <div class="screenshot-item">
+        <a href="{{ url_for('static', filename='img/mailskin/tb115-after.png') }}"><img src="{{ url_for('static', filename='img/mailskin/tb115-after.png') }}" alt="Thunderbird 115に入れた画面" loading="lazy"></a>
+        <p class="screenshot-caption">Thunderbird 115に入れた画面</p>
+      </div>
+      <div class="screenshot-item">
+        <a href="{{ url_for('static', filename='img/mailskin/tb115-before.png') }}"><img src="{{ url_for('static', filename='img/mailskin/tb115-before.png') }}" alt="入れる前のThunderbird 115" loading="lazy"></a>
+        <p class="screenshot-caption">入れる前のThunderbird 115</p>
+      </div>
+    </div>
+    <p class="credit">メールの内容は見本です。クリックすると大きく表示します。</p>
+
+    <div class="download-box">
+      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug) }}">MailSkin.zip をダウンロード</a>
+      <div class="meta">これまでのダウンロード数: {{ download_count }}</div>
+      {% if updated_at %}<div class="meta">最終更新日: {{ updated_at }}{% if app.version %}（v{{ app.version }}）{% endif %}</div>{% endif %}
+      <div class="meta">※ Tiger標準のSafari/curlは現代のHTTPS証明書を検証できないため、ここから直接ダウンロードできない場合があります。当サイトでは <a href="{{ url_for('app_detail', lang=lang, slug='aquafox-ja') }}">Aquafox</a>（当サイトが日本語化パックを配布しているPowerPC向けブラウザ）をおすすめします。現代のHTTPSも普通に扱えます。難しい場合は、現代のMacで取得してからコピーしてください。</div>
+    </div>
+
+    {% if app.changelog %}
+    <h2>更新履歴</h2>
+    <ul>
+      {% for entry in app.changelog %}
+      <li><strong>{{ entry.date }}</strong> &mdash; {{ entry.note }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <h2>対応しているソフト</h2>
+    <ul>
+      <li><strong>Tenfourbird 38:</strong> PowerPCのMac（Mac OS X 10.4 / 10.5）</li>
+      <li><strong>Thunderbird 115:</strong> IntelのMac（High Sierraなど）</li>
+    </ul>
+    <p>版は自動で見分けます。ほかの版では、何も変えずに終了します。</p>
+
+    <h2>入れ方</h2>
+    <ol>
+      <li>Thunderbird（Tenfourbird）を一度は起動して、アカウントを設定しておきます。</li>
+      <li>Thunderbird（Tenfourbird）を終了します。</li>
+      <li><code>MailSkin.zip</code>を展開して、<code>install.command</code>をダブルクリックします。「開発元を確認できないため開けません」と出たら、controlキーを押しながらクリックして「開く」を選んでください。</li>
+      <li>「完了しました」と出たら、Thunderbird（Tenfourbird）を起動します。</li>
+    </ol>
+
+    <h2>元に戻す</h2>
+    <p>
+      Thunderbird（Tenfourbird）を終了して、<code>uninstall.command</code>をダブルクリックします。MailSkinが変えた項目だけが、
+      入れる前の値に戻ります。入れる前の設定の控えは、プロファイルの中の<code>mailskin-backup-日時</code>フォルダに残ります。
+    </p>
+
+    <h2>変わるところ</h2>
+    <ul>
+      <li>フォルダ・メール一覧・本文の3列表示になります。</li>
+      <li>メール一覧は、差出人と日時、件名の2行表示です。未読には青い点が付きます。</li>
+      <li>ツールバーのボタンが丸みのある白いボタンになり、並び順も変わります。</li>
+      <li>ツールバーの左端のボタンで、フォルダ一覧を出したり隠したりできます。</li>
+      <li>フォルダ一覧を開閉したり、ウインドウの大きさを変えたりしても、メール一覧の幅は変わりません。本文だけが伸び縮みします。</li>
+    </ul>
+
+    <h2>ご注意</h2>
+    <ul>
+      <li>ツールバーを自分で並べ替えていた場合は、MailSkinの並びに変わります。</li>
+      <li>38では、メール一覧の列見出しが隠れます。並べ替えは「表示」メニューから行ってください。</li>
+      <li>予定表などのボタンや欄は隠れます。115では「表示」→「ツールバー」から戻せます。</li>
+      <li>大切なメールは、入れる前にバックアップしておくことをおすすめします。</li>
+    </ul>
+
+    <p class="credit">
+      個人の趣味プロジェクトにつき無保証です。MITライセンス。MailSkinは非公式のもので、Apple、Mozilla、Tenfourbirdの開発元とは関係ありません。
+    </p>
+    </div>
+
+    <div id="panel-tech" class="tab-panel">
+    <p>
+      MailSkinは、見た目の定義（<code>userChrome.css</code>）と、いくつかの設定と、小さな拡張機能1つを、シェルスクリプトで
+      組み込むものです。スクリプトは、Tigerに最初から入っている<code>sh</code>と<code>perl</code>で動く書き方にしています。
+    </p>
+    <ul>
+      <li><strong>自分で書いた<code>userChrome.css</code>は残ります。</strong>MailSkinは別の<code>mailskin.css</code>に入れて、元のファイルには<code>@import</code>を1行足すだけです。</li>
+      <li><strong>メールソフトの起動中は実行できません。</strong>終了するときに設定が書き込まれ、変更が上書きされてしまうためです。</li>
+      <li><strong>元に戻すとき、古い設定ファイルを丸ごと書き戻しません。</strong>MailSkinが変えた項目だけを戻すので、あとから追加したアカウントは消えません。</li>
+      <li><strong>拡張機能</strong>は、フォルダ一覧の開閉ボタンを加え、メール一覧の幅を保ちます。確認画面なしで有効にするため、<code>extensions.autoDisableScopes</code>（115では<code>extensions.startupScanScopes</code>も）の設定を変えます。元に戻すと、この設定も戻ります。</li>
+    </ul>
+    </div>
+  </div>
+  {% endif %}
+
+  {% include "partials/feedback_form.html" %}
+
+{% endblock %}
