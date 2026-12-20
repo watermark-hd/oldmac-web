@@ -109,6 +109,24 @@
       <li>We recommend backing up important mail before you install.</li>
     </ul>
 
+    <h2>If Gmail Won't Send on an Old Mac</h2>
+    <p>
+      This has nothing to do with MailSkin, but it's a common trap. Google's sign-in window (OAuth2) is a heavy web
+      page, so on an old Mac it may time out while you are still signing in, or never appear at all. An
+      <strong>app password</strong> lets you skip that window.
+    </p>
+    <ol>
+      <li>On a newer Mac or a phone, open <code>myaccount.google.com/apppasswords</code> and create an app password (16 letters). 2-Step Verification has to be turned on for your Google account.</li>
+      <li>In Tenfourbird, open Tools &rarr; Account Settings &rarr; Outgoing Server (SMTP), choose <code>smtp.gmail.com</code> and click Edit.</li>
+      <li>Set the port to <strong>465</strong>, the connection security to <strong>SSL/TLS</strong> and the authentication method to <strong>Normal password</strong> (not OAuth2).</li>
+      <li>Send a message to yourself. When you are asked for a password, type the 16 letters without spaces and let the app save it. Your everyday Google password won't work here.</li>
+    </ol>
+    <p>
+      If the first try times out while you are typing the password, send it once more. This fixed sending with
+      Tenfourbird 38 on a PowerBook G4 (Tiger). Anyone who has an app password can read your mail, so keep it to
+      yourself, and delete it on the same Google page when you stop using that Mac.
+    </p>
+
     <h2>About the PowerBook I Tested This On</h2>
     <div class="origin-story">
     <p>
@@ -235,6 +253,24 @@
       <li>予定表などのボタンや欄は隠れます。115では「表示」→「ツールバー」から戻せます。</li>
       <li>大切なメールは、入れる前にバックアップしておくことをおすすめします。</li>
     </ul>
+
+    <h2>古いMacでGmailが送信できないとき</h2>
+    <p>
+      MailSkinとは関係なく起きる、はまりやすい問題です。Googleの認証画面（OAuth2）は重いWebページなので、古いMacでは
+      認証の最中にタイムアウトしたり、そもそも画面が出なかったりします。<strong>アプリパスワード</strong>を使えば、
+      この画面を出さずに送信できます。
+    </p>
+    <ol>
+      <li>新しいMacかスマートフォンで<code>myaccount.google.com/apppasswords</code>を開き、アプリパスワード（16文字）を作ります。Googleアカウントの2段階認証がオンになっている必要があります。</li>
+      <li>Tenfourbirdの「ツール」→「アカウント設定」→「送信 (SMTP) サーバ」で、<code>smtp.gmail.com</code>を選んで「編集」を押します。</li>
+      <li>ポート番号を<strong>465</strong>、接続の保護を<strong>SSL/TLS</strong>、認証方式を<strong>「通常のパスワード認証」</strong>（OAuth2ではないほう）にします。</li>
+      <li>自分宛てに1通送ります。パスワードを聞かれたら、16文字をスペースなしで入れて保存します。ふだんのGoogleのパスワードでは送れません。</li>
+    </ol>
+    <p>
+      パスワードを入れている間にタイムアウトしたら、もう一度送ってみてください。PowerBook G4（Tiger）のTenfourbird 38は、
+      この方法で送信できるようになりました。アプリパスワードを知っている人はメールを読めてしまうので、人には教えず、
+      そのMacを使わなくなったら同じGoogleのページで削除してください。
+    </p>
 
     <h2>テストに使ったPowerBookのこと</h2>
     <div class="origin-story">
