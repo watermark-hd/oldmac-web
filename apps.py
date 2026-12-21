@@ -428,12 +428,17 @@ APPS = [
         "platform": "PowerPC Mac (Tiger) 向け",
         "platform_en": "For PowerPC Macs (Tiger)",
         "filename": "Kodama.dmg",
-        "version": "0.2.6",
+        "version": "0.2.8",
         "github_url": "https://github.com/watermark-hd/kodama",
         "category": "app",
         "comment": "Macって思ったより壊れないんですよ。確かに仕事で使ってましたからメンテナンスはよくしてました。でも倉庫の片隅で眠っているMacたち。減損処理？いやもったいない。無理やり使い道を作った渾身の一作。",
         "comment_en": "Macs don't break as easily as you'd think. Sure, I used to maintain them properly back when they were work machines. But there are still Macs sleeping in the corner of a storage room. Write them off? No way, too good to waste. This is the one I forced a use back into.",
         "changelog": [
+            {
+                "date": "2026-12-22",
+                "note": "v0.2.8: 「移動」メニューとショートカットを追加（戻る ⌘[ / ⌘←、進む ⌘] / ⌘→、再読み込み ⌘R、URL欄を選択 ⌘L）。Google Newsの記事リンクから各ニュースサイトの本文を開けるようになりました。ブックマークの×ボタンは廃止し、名前の変更と削除は右クリックのメニューに一本化",
+                "note_en": "v0.2.8: Added a Go menu with keyboard shortcuts (Back Cmd-[ / Cmd-Left, Forward Cmd-] / Cmd-Right, Reload Cmd-R, Select Address Bar Cmd-L). Google News article links now open the story on the publisher's site. Removed the hard-to-hit bookmark × button; rename and delete are in the right-click menu",
+            },
             {
                 "date": "2026-12-19",
                 "note": "v0.2.6: WebP形式の画像を表示できるようになりました。BBC NewsやYahoo!天気のニュース写真など、WebPを使うサイトの画像が見られます。追加のソフトウェアは不要です（動くWebPは最初の1コマを表示）",
