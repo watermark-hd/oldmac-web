@@ -290,7 +290,7 @@ APPS = [
         "changelog": [
             {
                 "date": "2026-12-22",
-                "note": "1.6.0・1.6.1: 設定画面のアプリ「Advisor.app」を同梱しました。AIの種類とAPIキーを1つの画面で入れて「開始」を押すと、advisorを起動した状態のターミナルが開きます(初めに一度だけInstall.commandを実行してください)。入力欄も直しました。文字を打つたびに過去ログに空行がたまり、スクロールバーが縮んでいく、最初の版からの問題を解消しました。入力ミスで矢印キーで戻ったときに、カーソルの位置がずれて、ことえりの変換が違う場所から始まる問題も直っています。ウインドウの幅を変えても表示が崩れず、回答を待つ間に押したキーが紛れ込むこともなくなりました。GeminiがClaudeだと名乗ることもなくなり、回答の頭にclaude>やgemini>と出ます。iBook G4・PowerBook G4・PowerMac G4(すべてTiger)で確認しました",
+                "note": "1.6.0・1.6.1: 設定画面のアプリ「Advisor.app」を同梱しました。AIの種類とAPIキーを1つの画面で入れて「Start」を押すと、advisorを起動した状態のターミナルが開きます(初めに一度だけInstall.commandを実行してください)。入力欄も直しました。文字を打つたびに過去ログに空行がたまり、スクロールバーが縮んでいく、最初の版からの問題を解消しました。入力ミスで矢印キーで戻ったときに、カーソルの位置がずれて、ことえりの変換が違う場所から始まる問題も直っています。ウインドウの幅を変えても表示が崩れず、回答を待つ間に押したキーが紛れ込むこともなくなりました。GeminiがClaudeだと名乗ることもなくなり、回答の頭にclaude>やgemini>と出ます。iBook G4・PowerBook G4・PowerMac G4(すべてTiger)で確認しました",
                 "note_en": "1.6.0 and 1.6.1: Advisor.app is now in the zip, a settings window where you pick the AI and enter your API keys in one place; Start opens Terminal with advisor already running (run Install.command once first). Line editor fixes: typing no longer piles blank lines into the scrollback and shrinks the scrollbar, a problem since the first version. Arrowing back to fix a typo no longer puts the cursor in the wrong place, so Kotoeri conversion starts where it should. Resizing the window no longer garbles the line, and keys pressed while waiting for a reply no longer leak in. Gemini no longer claims to be Claude, and replies are labelled claude>, gemini> or local>. Tested on an iBook G4, a PowerBook G4 and a PowerMac G4, all on Tiger.",
             },
             {

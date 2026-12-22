@@ -100,6 +100,13 @@
       <li>When it says "Setup complete!", open a new Terminal window and type <code>advisor</code> to start. If you'd rather not type commands, double-click <code>Advisor.app</code> instead.</li>
     </ol>
     <p>No compiling, no MacPorts, no Xcode required. The command is called <code>advisor</code> rather than something tied to one AI's name &mdash; if you add both keys during setup, you can type <code>/claude</code> or <code>/gemini</code> inside a conversation to switch any time, carrying the conversation over.</p>
+    <p>Not a fan of typing commands? <code>Advisor.app</code> sets things up in a regular Mac window: pick the AI, enter your keys, and press Start.</p>
+    <div class="screenshot-gallery screenshot-gallery--narrow">
+      <div class="screenshot-item">
+        <a href="{{ url_for('static', filename='img/ppc-claude-agent/advisor-app.jpg') }}"><img src="{{ url_for('static', filename='img/ppc-claude-agent/advisor-app.jpg') }}" alt="Advisor.app settings window on an iBook G4: choose the AI, enter API keys, then press Start" loading="lazy"></a>
+        <p class="screenshot-caption">Advisor.app on an iBook G4 (Tiger). Keys you enter are shown as dots.</p>
+      </div>
+    </div>
 
     <h2>About the API Key (billing)</h2>
     <p>
@@ -297,7 +304,7 @@
       <li><code>cacert.pem</code> &mdash; 最新のCA証明書バンドル</li>
       <li><code>claude-agent.pl</code> &mdash; エージェント本体。単一のPerlファイルで、外部CPANモジュール依存はゼロ</li>
       <li><code>Install.command</code> &mdash; ダブルクリックするインストーラー</li>
-      <li><code>Advisor.app</code> &mdash; AIの種類とAPIキーを1つの画面で設定できるアプリ。「開始」を押すと、<code>advisor</code>を起動した状態のターミナルが開きます（このサイトのIntel Mac向けアプリ「<a href="{{ url_for('app_detail', lang=lang, slug='advisor') }}">Advisor</a>」とは別物です）</li>
+      <li><code>Advisor.app</code> &mdash; AIの種類とAPIキーを1つの画面で設定できるアプリ。「Start」を押すと、<code>advisor</code>を起動した状態のターミナルが開きます（このサイトのIntel Mac向けアプリ「<a href="{{ url_for('app_detail', lang=lang, slug='advisor') }}">Advisor</a>」とは別物です）</li>
     </ul>
 
     <h2>主な機能</h2>
@@ -317,6 +324,13 @@
       <li>「セットアップ完了！」と表示されたら、新しいターミナルウィンドウを開いて <code>advisor</code> と入力してください。コマンドを打ちたくない方は、<code>Advisor.app</code> をダブルクリックしても始められます</li>
     </ol>
     <p>コンパイルもMacPortsもXcodeも不要です。コマンド名は特定のAIの名前ではなく<code>advisor</code>です。セットアップ時に両方のキーを追加すれば、会話中に<code>/claude</code>や<code>/gemini</code>といつでも打って切り替えられます（会話はそのまま引き継がれます）。</p>
+    <p>コマンドを打つのが苦手な方は、<code>Advisor.app</code>を使えば、ふつうのMacの画面で設定できます。AIを選んでキーを入れ、「Start」を押すだけです。</p>
+    <div class="screenshot-gallery screenshot-gallery--narrow">
+      <div class="screenshot-item">
+        <a href="{{ url_for('static', filename='img/ppc-claude-agent/advisor-app.jpg') }}"><img src="{{ url_for('static', filename='img/ppc-claude-agent/advisor-app.jpg') }}" alt="iBook G4で開いたAdvisor.appの設定画面。AIを選び、APIキーを入れて「Start」を押します" loading="lazy"></a>
+        <p class="screenshot-caption">iBook G4（Tiger）で開いたAdvisor.app。入れたキーは「●」で隠れます。</p>
+      </div>
+    </div>
 
     <h2>APIキーについて（課金）</h2>
     <p>
