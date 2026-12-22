@@ -84,9 +84,7 @@
     {% if app.changelog %}
     <h2>Changelog</h2>
     <ul>
-      {% for entry in app.changelog %}
-      <li><strong>{{ entry.date }}</strong> &mdash; {{ entry.note_en }}</li>
-      {% endfor %}
+      {% with entries=app.changelog, key='note_en' %}{% include "partials/changelog_items.html" %}{% endwith %}
     </ul>
     {% endif %}
 
@@ -209,9 +207,7 @@
     {% if app.changelog %}
     <h2>更新履歴</h2>
     <ul>
-      {% for entry in app.changelog %}
-      <li><strong>{{ entry.date }}</strong> &mdash; {{ entry.note }}</li>
-      {% endfor %}
+      {% with entries=app.changelog, key='note' %}{% include "partials/changelog_items.html" %}{% endwith %}
     </ul>
     {% endif %}
 

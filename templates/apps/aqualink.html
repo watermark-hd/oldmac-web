@@ -46,17 +46,13 @@
     {% set older = app.changelog[3:] | rejectattr('pin') | list %}
     <h2>Changelog</h2>
     <ul>
-      {% for entry in shown %}
-      <li><strong>{{ entry.date }}</strong> &mdash; {{ entry.note_en }}</li>
-      {% endfor %}
+      {% with entries=shown, key='note_en' %}{% include "partials/changelog_items.html" %}{% endwith %}
     </ul>
     {% if older %}
     <details class="changelog-older">
       <summary>Older updates ({{ older | length }})</summary>
       <ul>
-        {% for entry in older %}
-        <li><strong>{{ entry.date }}</strong> &mdash; {{ entry.note_en }}</li>
-        {% endfor %}
+        {% with entries=older, key='note_en' %}{% include "partials/changelog_items.html" %}{% endwith %}
       </ul>
     </details>
     {% endif %}
@@ -238,17 +234,13 @@
     {% set older = app.changelog[3:] | rejectattr('pin') | list %}
     <h2>更新履歴</h2>
     <ul>
-      {% for entry in shown %}
-      <li><strong>{{ entry.date }}</strong> &mdash; {{ entry.note }}</li>
-      {% endfor %}
+      {% with entries=shown, key='note' %}{% include "partials/changelog_items.html" %}{% endwith %}
     </ul>
     {% if older %}
     <details class="changelog-older">
       <summary>以前の更新履歴({{ older | length }}件)</summary>
       <ul>
-        {% for entry in older %}
-        <li><strong>{{ entry.date }}</strong> &mdash; {{ entry.note }}</li>
-        {% endfor %}
+        {% with entries=older, key='note' %}{% include "partials/changelog_items.html" %}{% endwith %}
       </ul>
     </details>
     {% endif %}

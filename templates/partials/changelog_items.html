@@ -1,0 +1,16 @@
+{#- 更新履歴の項目を並べる。同じ日の項目は、日付を1つにまとめて箇条書きにする（新しい日付が上）。
+    使い方: {% with entries=app.changelog, key='note' %}{% include "partials/changelog_items.html" %}{% endwith %}
+    （key は日本語なら 'note'、英語なら 'note_en'。外側の <ul> は呼ぶ側で書く） -#}
+{%- for day in entries|groupby('date')|reverse %}
+      {%- if day.list|length == 1 %}
+      <li><strong>{{ day.grouper }}</strong> &mdash; {{ day.list[0][key] }}</li>
+      {%- else %}
+      <li><strong>{{ day.grouper }}</strong>
+        <ul>
+          {%- for entry in day.list %}
+          <li>{{ entry[key] }}</li>
+          {%- endfor %}
+        </ul>
+      </li>
+      {%- endif %}
+{%- endfor %}

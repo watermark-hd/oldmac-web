@@ -68,20 +68,7 @@
     {% if app.changelog %}
     <h2>Changelog</h2>
     <ul>
-      {# 同じ日の項目は、日付を1つにまとめて箇条書きにする（新しい日付が上） #}
-      {% for day in app.changelog|groupby('date')|reverse %}
-      {% if day.list|length == 1 %}
-      <li><strong>{{ day.grouper }}</strong> &mdash; {{ day.list[0].note_en }}</li>
-      {% else %}
-      <li><strong>{{ day.grouper }}</strong>
-        <ul>
-          {% for entry in day.list %}
-          <li>{{ entry.note_en }}</li>
-          {% endfor %}
-        </ul>
-      </li>
-      {% endif %}
-      {% endfor %}
+      {% with entries=app.changelog, key='note_en' %}{% include "partials/changelog_items.html" %}{% endwith %}
     </ul>
     {% endif %}
 
@@ -303,20 +290,7 @@
     {% if app.changelog %}
     <h2>更新履歴</h2>
     <ul>
-      {# 同じ日の項目は、日付を1つにまとめて箇条書きにする（新しい日付が上） #}
-      {% for day in app.changelog|groupby('date')|reverse %}
-      {% if day.list|length == 1 %}
-      <li><strong>{{ day.grouper }}</strong> &mdash; {{ day.list[0].note }}</li>
-      {% else %}
-      <li><strong>{{ day.grouper }}</strong>
-        <ul>
-          {% for entry in day.list %}
-          <li>{{ entry.note }}</li>
-          {% endfor %}
-        </ul>
-      </li>
-      {% endif %}
-      {% endfor %}
+      {% with entries=app.changelog, key='note' %}{% include "partials/changelog_items.html" %}{% endwith %}
     </ul>
     {% endif %}
 
