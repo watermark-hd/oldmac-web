@@ -80,6 +80,7 @@
       <li><code>cacert.pem</code> &mdash; a current CA certificate bundle</li>
       <li><code>claude-agent.pl</code> &mdash; the agent itself, a single Perl file with zero external CPAN dependencies</li>
       <li><code>Install.command</code> &mdash; the installer you double-click</li>
+      <li><code>Advisor.app</code> &mdash; a settings window for choosing the AI and entering your API keys, with a Start button that opens Terminal with <code>advisor</code> running (not the same thing as <a href="{{ url_for('app_detail', lang=lang, slug='advisor') }}">Advisor</a>, the separate Intel Mac app on this site)</li>
     </ul>
 
     <h2>Main Features</h2>
@@ -96,7 +97,7 @@
       <li>Unzip <code>ppc-claude-agent.zip</code> and copy the whole folder onto your PowerPC Mac (USB stick, file sharing, etc.).</li>
       <li>Double-click <code>Install.command</code>. A Terminal window opens.</li>
       <li>It first asks which AI to use: Claude (Anthropic, most capable, needs a paid API key) or Gemini (Google, free tier, no credit card needed). Follow the prompts &mdash; the installer explains how to get whichever key you need.</li>
-      <li>When it says "Setup complete!", open a new Terminal window and type <code>advisor</code> to start.</li>
+      <li>When it says "Setup complete!", open a new Terminal window and type <code>advisor</code> to start. If you'd rather not type commands, double-click <code>Advisor.app</code> instead.</li>
     </ol>
     <p>No compiling, no MacPorts, no Xcode required. The command is called <code>advisor</code> rather than something tied to one AI's name &mdash; if you add both keys during setup, you can type <code>/claude</code> or <code>/gemini</code> inside a conversation to switch any time, carrying the conversation over.</p>
 
@@ -116,7 +117,7 @@
     <h2>Supported Environments</h2>
     <table>
       <tr><th>Environment</th><td>PowerPC Mac / Mac OS X 10.4 (Tiger)</td></tr>
-      <tr><th>Verified hardware</th><td>iBook G4 (PowerBook6,5)</td></tr>
+      <tr><th>Verified hardware</th><td>iBook G4 (PowerBook6,5), PowerBook G4, PowerMac G4 (all on Tiger)</td></tr>
       <tr><th>Notes</th><td>The bundled curl was built without CPU-specific optimizations, so other PowerPC Tiger machines should work too, though not every model has been tested.</td></tr>
     </table>
 
@@ -225,6 +226,13 @@
       real byte stream from an actual session. Fixed by stripping each 0x16 and treating the following
       byte as the real one.
     </div>
+    <div class="tech-note">
+      <strong>The scrollback grew on every keystroke.</strong> From the very first version, every key and every
+      arrow press pushed about 35 blank lines, plus a fragment of the input, into the scrollback, so the scrollbar
+      kept shrinking the longer you typed. The cause: Tiger's Terminal.app copies whatever "erase to end of screen"
+      (<code>ESC[0J</code>) clears into the scrollback. Fixed in 1.6.1 by erasing only the editor's own rows, one
+      line at a time.
+    </div>
 
     <h3>What's next / a note on distributing this</h3>
     <p>
@@ -289,6 +297,7 @@
       <li><code>cacert.pem</code> &mdash; 最新のCA証明書バンドル</li>
       <li><code>claude-agent.pl</code> &mdash; エージェント本体。単一のPerlファイルで、外部CPANモジュール依存はゼロ</li>
       <li><code>Install.command</code> &mdash; ダブルクリックするインストーラー</li>
+      <li><code>Advisor.app</code> &mdash; AIの種類とAPIキーを1つの画面で設定できるアプリ。「開始」を押すと、<code>advisor</code>を起動した状態のターミナルが開きます（このサイトのIntel Mac向けアプリ「<a href="{{ url_for('app_detail', lang=lang, slug='advisor') }}">Advisor</a>」とは別物です）</li>
     </ul>
 
     <h2>主な機能</h2>
@@ -305,7 +314,7 @@
       <li><code>ppc-claude-agent.zip</code> を解凍し、フォルダごと対象のPowerPC Macにコピー（USBメモリやファイル共有などで）</li>
       <li><code>Install.command</code> をダブルクリック。ターミナルが開きます</li>
       <li>最初にどちらのAIを使うか聞かれます: Claude(Anthropic、一番賢いが有料のAPIキーが必要)かGemini(Google、無料枠あり・クレジットカード不要)。案内に沿って進めてください。キーの取得方法もインストーラーが説明します</li>
-      <li>「セットアップ完了！」と表示されたら、新しいターミナルウィンドウを開いて <code>advisor</code> と入力してください</li>
+      <li>「セットアップ完了！」と表示されたら、新しいターミナルウィンドウを開いて <code>advisor</code> と入力してください。コマンドを打ちたくない方は、<code>Advisor.app</code> をダブルクリックしても始められます</li>
     </ol>
     <p>コンパイルもMacPortsもXcodeも不要です。コマンド名は特定のAIの名前ではなく<code>advisor</code>です。セットアップ時に両方のキーを追加すれば、会話中に<code>/claude</code>や<code>/gemini</code>といつでも打って切り替えられます（会話はそのまま引き継がれます）。</p>
 
@@ -317,7 +326,7 @@
     <h2>対応環境</h2>
     <table>
       <tr><th>動作環境</th><td>PowerPC Mac / Mac OS X 10.4 (Tiger)</td></tr>
-      <tr><th>動作確認機種</th><td>iBook G4 (PowerBook6,5)</td></tr>
+      <tr><th>動作確認機種</th><td>iBook G4 (PowerBook6,5)、PowerBook G4、PowerMac G4（すべてTiger）</td></tr>
       <tr><th>備考</th><td>同梱のcurlはCPU固有の最適化なしでビルドされているため、他のPowerPC Tiger機でも動く可能性が高いですが、全機種での検証は行っていません。</td></tr>
     </table>
 
@@ -373,6 +382,11 @@
     </div>
     <div class="tech-note">
       <strong>Terminal.appが日本語の各バイトの前に0x16を付けてくる。</strong> ここまでの修正を経てもなお日本語が化けていた根本原因で、実機のTerminal.appがIME確定テキストを送るとき、各バイトの前に LNEXT(0x16)を付与してくることが分かりました。デバッグログを一時的に仕込んで実際のバイト列を確認し、0x16を読み飛ばして次のバイトを本来のデータとして扱うよう修正しています。
+    </div>
+    <div class="tech-note">
+      <strong>文字を打つたびに過去ログが増えていく。</strong> 最初の版から、キーや矢印キーを押すたびに、約35行の空行と入力の断片が
+      過去ログにたまり、打てば打つほどスクロールバーが縮んでいました。原因は、TigerのTerminal.appが「画面の末尾まで消去」
+      （<code>ESC[0J</code>）で消した行を、過去ログに押し出してしまうことでした。1.6.1では、入力欄の行だけを1行ずつ消すように直しました。
     </div>
 
     <h3>今後 / 配布にあたって</h3>

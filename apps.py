@@ -281,13 +281,18 @@ APPS = [
         "platform": "PowerPC Mac (Tiger) 向け",
         "platform_en": "For PowerPC Macs (Tiger)",
         "filename": "ppc-claude-agent.zip",
-        "version": "1.5.1",
+        "version": "1.6.1",
         "github_url": "https://github.com/watermark-hd/ppc_claude_cli",
         "category": "app",
         "comment": "どんな古いマシンでもAIを使いたい。そんな思いから作りました。エピソードは概要欄で。",
         "comment_en": "Wanted AI to run on even the oldest machine I own. That's the whole reason this exists. The story's in the overview tab.",
         "comment_featured": True,
         "changelog": [
+            {
+                "date": "2026-12-22",
+                "note": "1.6.0・1.6.1: 設定画面のアプリ「Advisor.app」を同梱しました。AIの種類とAPIキーを1つの画面で入れて「開始」を押すと、advisorを起動した状態のターミナルが開きます(初めに一度だけInstall.commandを実行してください)。入力欄も直しました。文字を打つたびに過去ログに空行がたまり、スクロールバーが縮んでいく、最初の版からの問題を解消しました。入力ミスで矢印キーで戻ったときに、カーソルの位置がずれて、ことえりの変換が違う場所から始まる問題も直っています。ウインドウの幅を変えても表示が崩れず、回答を待つ間に押したキーが紛れ込むこともなくなりました。GeminiがClaudeだと名乗ることもなくなり、回答の頭にclaude>やgemini>と出ます。iBook G4・PowerBook G4・PowerMac G4(すべてTiger)で確認しました",
+                "note_en": "1.6.0 and 1.6.1: Advisor.app is now in the zip, a settings window where you pick the AI and enter your API keys in one place; Start opens Terminal with advisor already running (run Install.command once first). Line editor fixes: typing no longer piles blank lines into the scrollback and shrinks the scrollbar, a problem since the first version. Arrowing back to fix a typo no longer puts the cursor in the wrong place, so Kotoeri conversion starts where it should. Resizing the window no longer garbles the line, and keys pressed while waiting for a reply no longer leak in. Gemini no longer claims to be Claude, and replies are labelled claude>, gemini> or local>. Tested on an iBook G4, a PowerBook G4 and a PowerMac G4, all on Tiger.",
+            },
             {
                 "date": "2026-09-11",
                 "note": "アプリ本体の画面表示を英語対応(英語→日本語の順で併記)。ダウンロードの約7割が海外からだと分かったのに、バナー・プロンプト・確認ダイアログ・プロバイダ切り替え・APIキーのエラーメッセージなどが日本語のみだったため(初回のGeminiキー案内だけは既に英語対応済みだった)。会話内容そのものやツールの実行結果は対象外(AIは元々ユーザーが使った言語で返す仕様のため)。あわせて、2日前に入れたIME確定と送信を取り違える不具合の修正を、実機のPowerBook G4で確認(変換候補を選ぶ際に数秒静止しても誤送信なし)",
@@ -767,11 +772,16 @@ APPS = [
         "platform": "Tenfourbird 38 / Thunderbird 115 向け",
         "platform_en": "For Tenfourbird 38 / Thunderbird 115",
         "filename": "MailSkin.zip",
-        "version": "1.3",
+        "version": "1.3.1",
         "category": "app",
         "comment": "TigerはもとよりHigh Sierraでも、純正の「メール」はmac.comやGmailに拒絶されて手立てがなく、Thunderbird系を使うしかありませんでした。それなら純正と似た感覚で使ってほしい、という願いを込めて作りました。私の自己満足です。",
         "comment_en": "On Tiger, and even on High Sierra, Apple's own Mail gets turned away by mac.com and Gmail, and I had no way around it. Thunderbird and its relatives were the only choice left. So I made this, hoping they could feel a bit like the original Mail. It's really for my own satisfaction.",
         "changelog": [
+            {
+                "date": "2026-12-22",
+                "note": "1.3.1: 英語の説明書(ReadMe.html)を同梱しました。日本語の説明書は「お読みください.html」です。スキンの中身は1.3と同じなので、1.3を入れた方は入れ直さなくて大丈夫です",
+                "note_en": "1.3.1: Added an English ReadMe (ReadMe.html). The Japanese one is now called お読みください.html. The skin itself is the same as 1.3, so there's no need to reinstall if you already have 1.3.",
+            },
             {
                 "date": "2026-12-20",
                 "note": "1.3: 初公開。Tenfourbird 38とThunderbird 115を、フォルダ・メール一覧・本文の3列表示と、純正の「メール」に似たツールバーに変えます。フォルダ一覧はボタンで開閉でき、そのときもメール一覧の幅は変わりません",
