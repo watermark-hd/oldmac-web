@@ -48,15 +48,39 @@
     </div>
 
     <div class="download-box">
-      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug) }}">Download AquaCloudDisk.dmg</a>
+      {% for f in app.files %}
+      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug, variant=f.key) }}">Download {{ f.filename }}</a>
+      <div class="meta">{{ f.label_en }}</div>
+      {% endfor %}
       <div class="meta">Downloads: {{ download_count }}</div>
       {% if updated_at %}<div class="meta">Last updated: {{ updated_at }} (v{{ app.version }}, public beta)</div>{% endif %}
       <div class="meta"><a href="{{ url_for('aquaclouddisk_privacy', lang=lang) }}">Privacy Policy</a></div>
       <div class="meta"><a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">Source code on GitHub</a></div>
-      <div class="meta">Note: Tiger's stock Safari/curl can't verify today's HTTPS certificates, so downloading here directly can fail. We recommend <a href="{{ url_for('app_detail', lang=lang, slug='aquafox-ja') }}">Aquafox</a> &mdash; the PowerPC-era browser we make a Japanese language pack for &mdash; which handles modern HTTPS fine. Failing that, fetch the file on a modern machine and copy it over.</div>
+      <div class="meta">Note for the PowerPC version: Tiger's stock Safari/curl can't verify today's HTTPS certificates, so downloading here directly can fail. We recommend <a href="{{ url_for('app_detail', lang=lang, slug='aquafox-ja') }}">Aquafox</a> &mdash; the PowerPC-era browser we make a Japanese language pack for &mdash; which handles modern HTTPS fine. Failing that, fetch the file on a modern machine and copy it over.</div>
     </div>
     <p>
       <strong>This is an unofficial app.</strong> It is not made, endorsed or supported by Dropbox, Inc.
+    </p>
+
+    <h2>For Intel Macs</h2>
+    <p>
+      AquaCloudDisk also runs on Intel Macs with macOS 10.13 High Sierra or later (64-bit).
+    </p>
+    <p>
+      <strong>It doesn't sync, so it doesn't fill up your disk.</strong> The official Dropbox app copies your files to
+      your Mac and keeps running in the background. On an old MacBook with a small HDD, this is a big problem.
+      AquaCloudDisk is different. Open it only when you need a file, upload or download it, and close it. Your files
+      stay in your Dropbox, not on your Mac.
+    </p>
+    <ul>
+      <li>Same features as the PowerPC version: browse, upload, download, drag and drop, delete files</li>
+      <li>Files up to 2 GB, and it continues from where it stopped if the connection drops</li>
+      <li>Tested on a MacBook (2010) with macOS 10.13.6</li>
+    </ul>
+    <p>
+      <strong>Next: Intel Macs with Mac OS X 10.6 to 10.12.</strong> These Macs have no official Dropbox app anymore,
+      same as PowerPC Macs. I plan to make a version for them, including 32-bit Macs (Core Duo), when my test Mac is
+      ready. I cannot promise a date, but it is the next goal.
     </p>
 
     <h2>Changelog</h2>
@@ -66,17 +90,17 @@
 
     <h2>Requirements</h2>
     <ul>
-      <li>A PowerPC Mac with Mac OS X 10.4 Tiger</li>
+      <li>A PowerPC Mac with Mac OS X 10.4 Tiger, or an Intel Mac with macOS 10.13 High Sierra or later (64-bit)</li>
       <li>An internet connection and a Dropbox account</li>
       <li>A phone, tablet or newer computer to log in with (browsers on old Macs often cannot open the Dropbox login page)</li>
-      <li><strong>Tested on:</strong> iBook G4 and PowerBook G4 (800MHz), both on 10.4.11. On each, files over 80MB transferred fine. With 0.2, a 730MB file did too.</li>
+      <li><strong>Tested on:</strong> iBook G4 and PowerBook G4 (800MHz), both on 10.4.11. On each, files over 80MB transferred fine. With 0.2, a 730MB file did too. Intel version: MacBook (2010) with macOS 10.13.6.</li>
       <li><strong>Reported by a user:</strong> it works on a Power Mac G5 Quad with Sorbet Leopard. With 0.2, it asked to connect again at every launch. 0.3 tries to fix this, but it is not confirmed yet.</li>
       <li><strong>Not tested yet:</strong> G3, and the standard Mac OS X 10.5 Leopard. Whether it works or not, <a href="{{ url_for('feedback', lang=lang) }}">reports</a> are welcome.</li>
     </ul>
 
     <h2>Install and connect</h2>
     <ol>
-      <li>Open the dmg, drag AquaCloudDisk to your Applications folder, then open it. Nothing else is needed.</li>
+      <li>Open the dmg, drag AquaCloudDisk to your Applications folder, then open it. Nothing else is needed. The first time on an Intel Mac, the app is not signed by Apple: Control-click it and choose Open. On macOS 15 Sequoia and later, use System Settings &gt; Privacy &amp; Security &gt; Open Anyway.</li>
       <li>Click Connect. A QR code appears.</li>
       <li>Scan it with your phone, log in to Dropbox on the page that opens, and allow access.</li>
       <li>Dropbox shows a code. Copy it.</li>
@@ -192,15 +216,37 @@
     </div>
 
     <div class="download-box">
-      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug) }}">AquaCloudDisk.dmg をダウンロード</a>
+      {% for f in app.files %}
+      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug, variant=f.key) }}">{{ f.filename }} をダウンロード</a>
+      <div class="meta">{{ f.label }}</div>
+      {% endfor %}
       <div class="meta">これまでのダウンロード数: {{ download_count }}</div>
       {% if updated_at %}<div class="meta">最終更新日: {{ updated_at }}（v{{ app.version }}・公開テスト版）</div>{% endif %}
       <div class="meta"><a href="{{ url_for('aquaclouddisk_privacy', lang=lang) }}">プライバシーポリシー</a></div>
       <div class="meta"><a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">GitHubでソースコードを見る</a></div>
-      <div class="meta">※ Tiger標準のSafari/curlは現代のHTTPS証明書を検証できないため、ここから直接ダウンロードできない場合があります。当サイトでは <a href="{{ url_for('app_detail', lang=lang, slug='aquafox-ja') }}">Aquafox</a>（当サイトが日本語化パックを配布しているPowerPC向けブラウザ）をおすすめします。現代のHTTPSも普通に扱えます。難しい場合は、現代のMacで取得してからコピーしてください。</div>
+      <div class="meta">※ PowerPC版について：Tiger標準のSafari/curlは現代のHTTPS証明書を検証できないため、ここから直接ダウンロードできない場合があります。当サイトでは <a href="{{ url_for('app_detail', lang=lang, slug='aquafox-ja') }}">Aquafox</a>（当サイトが日本語化パックを配布しているPowerPC向けブラウザ）をおすすめします。現代のHTTPSも普通に扱えます。難しい場合は、現代のMacで取得してからコピーしてください。</div>
     </div>
     <p>
       <strong>非公式アプリです。</strong>Dropbox, Inc. が開発・推奨・サポートするものではありません。
+    </p>
+
+    <h2>Intel Mac版</h2>
+    <p>
+      macOS 10.13 High Sierra以降（64ビット）のIntel Macでも使えるようになりました。
+    </p>
+    <p>
+      <strong>同期しないので、ディスクの容量を食いません。</strong>公式のDropboxアプリは、ファイルをMacにコピーし、裏で動き続けます。
+      容量の小さい古いMacBookでは、これが大きな負担になります。AquaCloudDiskは、必要なときに開いてファイルを出し入れし、
+      閉じるだけ。ファイルはMacではなく、Dropboxに置いたままです。
+    </p>
+    <ul>
+      <li>PowerPC版と同じ機能（一覧、アップロード、ダウンロード、ドラッグ＆ドロップ、ファイルの削除）</li>
+      <li>1ファイル2GBまで。通信が切れても続きから再開</li>
+      <li>MacBook（2010）、macOS 10.13.6で確認</li>
+    </ul>
+    <p>
+      <strong>次の目標：Mac OS X 10.6〜10.12のIntel Mac。</strong>これらのMacも、PowerPCと同じく公式アプリが使えなくなっています。
+      32ビットのMac（Core Duo）も含めて、テスト環境が整い次第、対応版を開発します。時期はまだ約束できません。
     </p>
 
     <h2>更新履歴</h2>
@@ -210,17 +256,17 @@
 
     <h2>動作環境</h2>
     <ul>
-      <li>PowerPC Mac、Mac OS X 10.4 Tiger</li>
+      <li>PowerPC Mac（Mac OS X 10.4 Tiger）、またはIntel Mac（macOS 10.13 High Sierra以降・64ビット）</li>
       <li>インターネット接続と、Dropboxのアカウント</li>
       <li>ログイン用のiPhoneなどのスマートフォン、または新しいパソコン(古いMacのブラウザでは、Dropboxのログイン画面を開けないことが多いため)</li>
-      <li><strong>確認済み:</strong> iBook G4、PowerBook G4(800MHz)。どちらも10.4.11で、80MBを超えるファイルを転送できました。0.2では730MBのファイルも転送できています。</li>
+      <li><strong>確認済み:</strong> iBook G4、PowerBook G4(800MHz)。どちらも10.4.11で、80MBを超えるファイルを転送できました。0.2では730MBのファイルも転送できています。Intel版：MacBook（2010）、macOS 10.13.6。</li>
       <li><strong>利用者からの報告:</strong> Power Mac G5 Quad(Sorbet Leopard)で動いたそうです。0.2では起動のたびに接続し直しになっていました。0.3で対策を入れましたが、直ったかはまだ確認できていません。</li>
       <li><strong>未確認:</strong> G3、通常のMac OS X 10.5 Leopard。動いた・動かなかったの<a href="{{ url_for('feedback', lang=lang) }}">動作報告</a>をお待ちしています。</li>
     </ul>
 
     <h2>インストールと接続</h2>
     <ol>
-      <li>dmgを開き、AquaCloudDiskを「アプリケーション」フォルダにドラッグして開きます。ほかに必要なものはありません。</li>
+      <li>dmgを開き、AquaCloudDiskを「アプリケーション」フォルダにドラッグして開きます。ほかに必要なものはありません。Intel Macで初めて開くときは、Appleの署名が無いため、controlキーを押しながらクリックして「開く」を選んでください。macOS 15 Sequoia以降では「システム設定」→「プライバシーとセキュリティ」→「このまま開く」を使います。</li>
       <li>「接続」を押すと、QRコードが出ます。</li>
       <li>iPhoneなどで読み取り、開いたページでDropboxにログインして許可します。</li>
       <li>Dropboxに表示されたコードをコピーします。</li>

@@ -203,6 +203,14 @@ def get_updated_at(filename):
     return datetime.fromtimestamp(path.stat().st_mtime).strftime("%Y-%m-%d")
 
 
+def get_app_updated_at(app_info):
+    """機種別の配布物("files")があるアプリは、いちばん新しいファイルの日付を使う
+    (たとえばIntel版だけを足したときも、最終更新日がその日になるように)。"""
+    names = [app_info.get("filename")] + [f["filename"] for f in app_info.get("files", [])]
+    dates = [d for d in (get_updated_at(n) for n in names) if d]
+    return max(dates) if dates else None
+
+
 def get_recent_updates(min_shown=3, within_days=30):
     """Flatten every app's changelog into one dated feed for the top page — no
     separate "latest news" data to hand-maintain, it's just apps.py's existing
@@ -260,7 +268,7 @@ def top(lang="ja"):
         lang=lang,
         apps=APPS,
         download_counts=get_download_counts(),
-        updated_ats={a["slug"]: get_updated_at(a["filename"]) for a in APPS},
+        updated_ats={a["slug"]: get_app_updated_at(a) for a in APPS},
         app_icons=get_app_icons(),
         recent_updates=get_recent_updates(),
     )
@@ -277,7 +285,7 @@ def app_detail(lang, slug):
         app=APPS_BY_SLUG[slug],
         download_count=get_download_counts()[slug],
         download_counts=get_download_counts(),
-        updated_at=get_updated_at(APPS_BY_SLUG[slug]["filename"]),
+        updated_at=get_app_updated_at(APPS_BY_SLUG[slug]),
     )
 
 
