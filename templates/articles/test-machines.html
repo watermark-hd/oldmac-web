@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{# アプリページへのリンクを短く書くためのマクロ #}
+{% macro app(slug, label) -%}
+<a href="{{ url_for('app_detail', lang=lang, slug=slug) }}">{{ label }}</a>
+{%- endmacro %}
+
+{% block title %}{% if lang == 'en' %}The Test Machines{% else %}動作確認に使っている機械たち{% endif %}{% endblock %}
+{% block meta_description %}{% if lang == 'en' %}The Macs (and one Windows PC) every app on this site is actually tested on, the ones on their way, and the ones that came before.{% else %}このサイトのアプリを実際に動かして確かめている Mac（と Windows 機）の一覧。準備中の機械と、これまで使ってきた Mac も少しだけ。{% endif %}{% endblock %}
+
+{% block content %}
+
+  <a class="back-link" href="{{ url_for('top', lang=lang) }}">
+    &laquo; {% if lang == 'en' %}Back to Applications{% else %}アプリ一覧に戻る{% endif %}
+  </a>
+
+  {% if lang == 'en' %}
+    <h1>The Test Machines</h1>
+    <p class="article-lede">Not a collection to show off. These are just the machines everything here gets tried on before it goes up.</p>
+
+    <p>
+      &ldquo;Works on Tiger&rdquo; doesn't mean much if nobody checked. So here's the list of what I actually run
+      things on. If your Mac is close to one of these, the odds are good. If it isn't, let me know through the
+      feedback form &mdash; that's how the list grows.
+    </p>
+
+    <h2>Current Test Machines</h2>
+    <table>
+      <tr><th style="width:30%">Machine</th><th style="width:20%">OS</th><th>Apps tested on it</th></tr>
+      <tr>
+        <td>iBook G4 (1.2GHz / 1.25GB)<br><small>The main one. Almost everything starts here.</small></td>
+        <td>Mac OS X 10.4.11 Tiger</td>
+        <td>{{ app('aqualink','AquaLink') }}, {{ app('ppc-claude-agent','PPC Claude Agent') }}, {{ app('retrodng','RetroDNG') }}, {{ app('kodama','Kodama') }}, {{ app('tiger-quicklook','Tiger QuickLook') }}, {{ app('aquafox-ja','Aquafox JA') }}, {{ app('ppc-trackpad-scroll','PPC Trackpad Scroll') }}, {{ app('aquaclouddisk','AquaCloudDisk') }}, {{ app('aquafinder','AquaFinder Legacy') }}, {{ app('keystep','KeyStep') }}, {{ app('lightwriter','LightWriter') }}</td>
+      </tr>
+      <tr>
+        <td>PowerBook G4 Titanium (800MHz)<br><small>The one that came along on assignments. The story is on the {{ app('mailskin','MailSkin') }} page.</small></td>
+        <td>Mac OS X 10.4 Tiger</td>
+        <td>{{ app('aqualink','AquaLink') }}, {{ app('ppc-claude-agent','PPC Claude Agent') }}, {{ app('retrodng','RetroDNG') }}, {{ app('ppc-trackpad-scroll','PPC Trackpad Scroll') }}, {{ app('aquaclouddisk','AquaCloudDisk') }}, {{ app('mailskin','MailSkin') }} (TenFourBird)</td>
+      </tr>
+      <tr>
+        <td>Power Mac G4</td>
+        <td>Mac OS X 10.4 Tiger</td>
+        <td>{{ app('aqualink','AquaLink') }}, {{ app('ppc-claude-agent','PPC Claude Agent') }}, {{ app('retrodng','RetroDNG') }}, {{ app('retrocert','RetroCert') }}, {{ app('exfat-tiger-ppc','exFAT for Tiger') }}</td>
+      </tr>
+      <tr>
+        <td>MacBook (2010)<br><small>The Intel side of things.</small></td>
+        <td>macOS 10.13.6 High Sierra</td>
+        <td>{{ app('aqualink','AquaLink') }}, {{ app('aquaclouddisk','AquaCloudDisk') }} (Intel), {{ app('mailskin','MailSkin') }} (Thunderbird), {{ app('lightwriter','LightWriter') }}, {{ app('advisor','Advisor') }}</td>
+      </tr>
+      <tr>
+        <td>MacBook Air (M2)<br><small>Where the development happens.</small></td>
+        <td>Latest macOS</td>
+        <td>{{ app('aqualink','AquaLink') }}</td>
+      </tr>
+      <tr>
+        <td>NEC LAVIE NM150</td>
+        <td>Windows 11</td>
+        <td>{{ app('aqualink','AquaLink') }}</td>
+      </tr>
+    </table>
+    <p>All three G4s run Tiger. No Leopard machine yet &mdash; which is what the next section is about.</p>
+
+    <h2>On the Way</h2>
+    <ul>
+      <li><strong>iMac G5</strong> &mdash; Leopard. Currently in the mail. Once it's here, it becomes the first
+        Leopard test machine.</li>
+      <li><strong>iMac Core Duo</strong> &mdash; Snow Leopard. Still being set up. The plan is to get
+        {{ app('advisor','Advisor') }} running on it.</li>
+    </ul>
+
+    <h2>The Linux Machines</h2>
+    <p>Not Macs, but they live on the same desk. They're the test bed for the
+      {{ app('mac-snow-leopard-linux','Snow Leopard-style Linux') }} project.</p>
+    <ul>
+      <li>ASUS E406S &mdash; MX Linux</li>
+      <li>ASUS Eee PC 1001H &mdash; elementary OS</li>
+      <li>Toshiba dynabook SS 1N8M &mdash; MX Linux</li>
+    </ul>
+
+    <h2>The Ones That Came Before</h2>
+    <p>Sold, passed on, gone. Okay, maybe this part is a little bit of bragging.</p>
+    <ul>
+      <li><strong>iMac G3 (Graphite, 600MHz)</strong> &mdash; my first Mac. Around the same time I had a self-built
+        PC that started as a Pentium III 600MHz and ended up an Athlon Thunderbird 1.4GHz. The PC was for playing
+        around; the iMac was for real work. What stuck with me is that Photoshop export times weren't all that
+        different between them, and blur filters ran pretty smoothly on the iMac. Strictly speaking the Athlon was
+        faster, of course.</li>
+      <li>Power Mac G3 Blue &amp; White (350MHz) &times; 4</li>
+      <li>Xserve (G5 and Intel Xeon), 4 in total</li>
+      <li>PowerBook G4 (1.67GHz)</li>
+      <li>The first MacBook Air (Core 2 Duo 1.8GHz)</li>
+      <li>MacBook Pro (Core 2 Duo, around 2007)</li>
+      <li>MacBook Air (2012) &mdash; AquaLink's Ventura check was done on this one</li>
+      <li>Two self-built Windows PCs</li>
+    </ul>
+
+  {% else %}
+    <h1>動作確認に使っている機械たち</h1>
+    <p class="article-lede">決して持ってるMacの自慢ではありません。ここに載せるアプリは、まずこの機械たちで動かしてみています。</p>
+
+    <p>
+      「Tigerで動きます」と書いても、どの機械で試したのか分からないと不安だと思うので、一覧にしておきます。
+      お手元のMacが近ければ、たぶん大丈夫です。違う機種で動いた・動かなかったという話があれば、
+      フィードバックから教えてもらえると助かります。
+    </p>
+
+    <h2>今のテスト機</h2>
+    <table>
+      <tr><th style="width:30%">機種</th><th style="width:20%">OS</th><th>確かめたアプリ</th></tr>
+      <tr>
+        <td>iBook G4（1.2GHz / 1.25GB）<br><small>メインのテスト機。たいていここから始まります。</small></td>
+        <td>Mac OS X 10.4.11 Tiger</td>
+        <td>{{ app('aqualink','AquaLink') }}、{{ app('ppc-claude-agent','PPC Claude Agent') }}、{{ app('retrodng','RetroDNG') }}、{{ app('kodama','コダマ') }}、{{ app('tiger-quicklook','Tiger QuickLook') }}、{{ app('aquafox-ja','Aquafox 日本語化パック') }}、{{ app('ppc-trackpad-scroll','PPC Trackpad Scroll') }}、{{ app('aquaclouddisk','AquaCloudDisk') }}、{{ app('aquafinder','AquaFinder Legacy') }}、{{ app('keystep','KeyStep') }}、{{ app('lightwriter','LightWriter') }}</td>
+      </tr>
+      <tr>
+        <td>PowerBook G4 Titanium（800MHz）<br><small>仕事で現場に持ち歩いていた一台。話は{{ app('mailskin','MailSkin') }}のページに書きました。</small></td>
+        <td>Mac OS X 10.4 Tiger</td>
+        <td>{{ app('aqualink','AquaLink') }}、{{ app('ppc-claude-agent','PPC Claude Agent') }}、{{ app('retrodng','RetroDNG') }}、{{ app('ppc-trackpad-scroll','PPC Trackpad Scroll') }}、{{ app('aquaclouddisk','AquaCloudDisk') }}、{{ app('mailskin','MailSkin') }}（TenFourBird）</td>
+      </tr>
+      <tr>
+        <td>Power Mac G4</td>
+        <td>Mac OS X 10.4 Tiger</td>
+        <td>{{ app('aqualink','AquaLink') }}、{{ app('ppc-claude-agent','PPC Claude Agent') }}、{{ app('retrodng','RetroDNG') }}、{{ app('retrocert','RetroCert') }}、{{ app('exfat-tiger-ppc','exFAT for Tiger') }}</td>
+      </tr>
+      <tr>
+        <td>MacBook（2010）<br><small>Intel側の確認はこれで。</small></td>
+        <td>macOS 10.13.6 High Sierra</td>
+        <td>{{ app('aqualink','AquaLink') }}、{{ app('aquaclouddisk','AquaCloudDisk') }}（Intel版）、{{ app('mailskin','MailSkin') }}（Thunderbird）、{{ app('lightwriter','LightWriter') }}、{{ app('advisor','Advisor') }}</td>
+      </tr>
+      <tr>
+        <td>MacBook Air（M2）<br><small>開発はこれでやっています。</small></td>
+        <td>最新のmacOS</td>
+        <td>{{ app('aqualink','AquaLink') }}</td>
+      </tr>
+      <tr>
+        <td>NEC LAVIE NM150</td>
+        <td>Windows 11</td>
+        <td>{{ app('aqualink','AquaLink') }}</td>
+      </tr>
+    </table>
+    <p>G4の3台はぜんぶTigerです。Leopardの機械がまだない、というのが次の話です。</p>
+
+    <h2>準備中</h2>
+    <ul>
+      <li><strong>iMac G5</strong> — Leopard。いま配送中です。届いたら初めてのLeopardテスト機になります。</li>
+      <li><strong>iMac Core Duo</strong> — Snow Leopard。セットアップ中。{{ app('advisor','Advisor') }}をここで動かすのが目標です。</li>
+    </ul>
+
+    <h2>Linuxの機械</h2>
+    <p>Macではないですが、同じ机に並んでいます。{{ app('mac-snow-leopard-linux','Snow Leopard風 Linux') }}の試験台です。</p>
+    <ul>
+      <li>ASUS E406S — MX Linux</li>
+      <li>ASUS Eee PC 1001H — elementary OS</li>
+      <li>東芝 dynabook SS 1N8M — MX Linux</li>
+    </ul>
+
+    <h2>これまでのMac</h2>
+    <p>売ったり譲ったりして、もう手元にないものです。……ここはちょっと自慢かもしれません。</p>
+    <ul>
+      <li><strong>iMac G3（グラファイト、600MHz）</strong> — 最初のMac。同じころ、Pentium III 600MHz から組み替えた
+        Athlon Thunderbird 1.4GHz の自作機もあって、そっちで遊んで、iMacで真面目に仕事をしていました。
+        Photoshopの書き出しの速さはそれほど変わらなかったのが印象に残っています。ぼかしフィルタもそこそこ滑らかでした。
+        厳密に言えば、もちろんAthlonの方が速いんですけどね。</li>
+      <li>Power Mac G3 ブルー&amp;ホワイト（350MHz）× 4台</li>
+      <li>Xserve（G5 と Intel Xeon）合わせて4台</li>
+      <li>PowerBook G4（1.67GHz）</li>
+      <li>初代 MacBook Air（Core 2 Duo 1.8GHz）</li>
+      <li>MacBook Pro（Core 2 Duo、2007年ごろ）</li>
+      <li>MacBook Air（2012）— AquaLinkのVenturaでの確認はこれでやりました</li>
+      <li>自作のWindows機 2台</li>
+    </ul>
+  {% endif %}
+
+{% endblock %}

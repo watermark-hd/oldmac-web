@@ -70,6 +70,10 @@
         <a class="app-card-title" href="{{ url_for('article_why_old_macs', lang=lang) }}">{% if lang == 'en' %}Why Keep Using an Old PowerPC Mac in 2026{% else %}なぜ今、古いPowerPC Macを使い続けるのか{% endif %}</a>
         <p class="app-card-tagline">{% if lang == 'en' %}What breaks on today's networks, and how to bring an old Mac back to life.{% else %}現代のネットワークで困りがちなポイントと、使い続けるための工夫をまとめました。{% endif %}</p>
       </li>
+      <li class="app-card">
+        <a class="app-card-title" href="{{ url_for('article_test_machines', lang=lang) }}">{% if lang == 'en' %}The Test Machines{% else %}動作確認に使っている機械たち{% endif %}</a>
+        <p class="app-card-tagline">{% if lang == 'en' %}Which Macs each app is actually tested on.{% else %}どのアプリをどのMacで確かめたかの一覧です。{% endif %}</p>
+      </li>
     </ul>
   </section>
 

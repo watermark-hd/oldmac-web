@@ -386,6 +386,14 @@ def article_why_old_macs(lang="ja"):
     return render_template("articles/why-old-macs.html", lang=lang)
 
 
+@app.route("/<lang>/articles/test-machines", strict_slashes=False)
+@app.route("/articles/test-machines", defaults={"lang": "ja"}, strict_slashes=False)
+def article_test_machines(lang="ja"):
+    if lang not in SUPPORTED_LANGS:
+        abort(404)
+    return render_template("articles/test-machines.html", lang=lang)
+
+
 @app.route("/<lang>/feedback", strict_slashes=False)
 @app.route("/feedback", defaults={"lang": "ja"}, strict_slashes=False)
 def feedback(lang="ja"):
@@ -645,6 +653,7 @@ def sitemap():
         "/ja/apps/ppc-trackpad-scroll/", "/en/apps/ppc-trackpad-scroll/",
         "/ja/apps/advisor/", "/en/apps/advisor/",
         "/ja/articles/why-old-macs/", "/en/articles/why-old-macs/",
+        "/ja/articles/test-machines/", "/en/articles/test-machines/",
         "/ja/feedback/", "/en/feedback/",
     ]
     entries = "".join(f"  <url><loc>{SITE_URL}{path}</loc></url>\n" for path in paths)
