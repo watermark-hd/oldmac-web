@@ -433,12 +433,17 @@ APPS = [
         "platform": "PowerPC Mac (Tiger) 向け",
         "platform_en": "For PowerPC Macs (Tiger)",
         "filename": "Kodama.dmg",
-        "version": "0.2.8",
+        "version": "0.2.9",
         "github_url": "https://github.com/watermark-hd/kodama",
         "category": "app",
         "comment": "Macって思ったより壊れないんですよ。確かに仕事で使ってましたからメンテナンスはよくしてました。でも倉庫の片隅で眠っているMacたち。減損処理？いやもったいない。無理やり使い道を作った渾身の一作。",
         "comment_en": "Macs don't break as easily as you'd think. Sure, I used to maintain them properly back when they were work machines. But there are still Macs sleeping in the corner of a storage room. Write them off? No way, too good to waste. This is the one I forced a use back into.",
         "changelog": [
+            {
+                "date": "2026-12-24",
+                "note": "v0.2.9: 使うcurlを選べるようになりました（「Kodama」メニューの「curl」から、MacPortsのcurlなど自分で管理しているものを指定可能。初期設定は内蔵のcurlのまま）。ダウンロード中は「▼ブックマーク」の帯の右側に進捗バーと「7.3 MB / 12.0 MB」を表示します。ファイルの種類を知らせない古いサーバーからもダウンロードできるようになりました",
+                "note_en": "v0.2.9: You can now choose which curl to use (Kodama menu > curl, for example the MacPorts curl you keep updated; the built-in curl is still the default). Downloads show a progress bar and \"7.3 MB / 12.0 MB\" on the right of the bookmarks strip. Downloads now also work on old servers that don't send a file type",
+            },
             {
                 "date": "2026-12-22",
                 "note": "v0.2.8: 「移動」メニューとショートカットを追加（戻る ⌘[ / ⌘←、進む ⌘] / ⌘→、再読み込み ⌘R、URL欄を選択 ⌘L）。Google Newsの記事リンクから各ニュースサイトの本文を開けるようになりました。ブックマークの×ボタンは廃止し、名前の変更と削除は右クリックのメニューに一本化",
