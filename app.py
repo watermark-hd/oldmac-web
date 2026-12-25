@@ -650,6 +650,7 @@ def sitemap():
         "/ja/apps/aquaclouddisk/", "/en/apps/aquaclouddisk/",
         "/ja/apps/aquaclouddisk/privacy/", "/en/apps/aquaclouddisk/privacy/",
         "/ja/apps/mailskin/", "/en/apps/mailskin/",
+        "/ja/apps/ppctube/", "/en/apps/ppctube/",
         "/ja/apps/ppc-trackpad-scroll/", "/en/apps/ppc-trackpad-scroll/",
         "/ja/apps/advisor/", "/en/apps/advisor/",
         "/ja/articles/why-old-macs/", "/en/articles/why-old-macs/",

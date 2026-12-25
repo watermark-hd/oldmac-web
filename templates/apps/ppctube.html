@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+
+{% block title %}{% if lang == 'en' %}{{ app.name_en }} – {{ app.platform_en }}{% else %}{{ app.name }} – {{ app.platform }}{% endif %}{% endblock %}
+
+{% block content %}
+
+  <a class="back-link" href="{{ url_for('top', lang=lang) }}">
+    &laquo; {% if lang == 'en' %}Back to Applications{% else %}アプリ一覧に戻る{% endif %}
+  </a>
+
+  <h1>PPCTube</h1>
+  <p class="app-slogan">{% if lang == 'en' %}YouTube on Tiger, without cooking your G4.{% else %}TigerでYouTube。G4でも、ちゃんと見られます。{% endif %}</p>
+  <div>
+    <span class="platform-badge">{% if lang == 'en' %}{{ app.platform_en }}{% else %}{{ app.platform }}{% endif %}</span>
+  </div>
+
+  {% include "partials/developer_note.html" %}
+
+  {% if lang == 'en' %}
+  <div class="tabs">
+    <input type="radio" name="tabset" id="tab-overview" class="tab-input" checked>
+    <label for="tab-overview" class="tab-label">Overview</label>
+    <input type="radio" name="tabset" id="tab-tech" class="tab-input">
+    <label for="tab-tech" class="tab-label">Technical Info</label>
+
+    <div id="panel-overview" class="tab-panel">
+    <p>
+      A small YouTube player for PowerPC Macs. No browser involved: type a search, double-click a video, watch it.
+      It's 360p, not HD, but on my iBook G4 it plays smoothly.
+    </p>
+    <ul>
+      <li>Everything is in the app. No QuickTime Pro, VLC or Python to install first.</li>
+      <li>If your Mac runs hot, switch to 240p Low Power.</li>
+      <li>Full screen, seeking, volume, and thumbnails in the list.</li>
+      <li>Bookmarks for videos and channels, plus your search and viewing history. No Google account; it all stays on your Mac.</li>
+      <li>English and Japanese, following your system language.</li>
+    </ul>
+
+    <div class="screenshot-gallery screenshot-gallery--wide">
+      <div class="screenshot-item">
+        <img src="{{ url_for('static', filename='img/ppctube/main.png') }}" width="980" height="502" alt="PPCTube playing Big Buck Bunny, with the History list on the left">
+        <p class="screenshot-caption">Running on the iBook G4. Video: <em>Big Buck Bunny</em> &copy; Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a></p>
+      </div>
+    </div>
+
+    <div class="download-box">
+      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug) }}">Download {{ app.filename }}</a>
+      <div class="meta">About 17 MB</div>
+      <div class="meta">Downloads: {{ download_count }}</div>
+      {% if updated_at %}<div class="meta">Last updated: {{ updated_at }} (v{{ app.version }})</div>{% endif %}
+      <div class="meta"><a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">Source code on GitHub</a>{% for f in app.extras %} / <a href="{{ url_for('download', lang=lang, slug=app.slug, variant=f.key) }}">{{ f.label_en }}</a>{% endfor %}</div>
+      <div class="meta">Note: Tiger's stock Safari can't verify today's HTTPS certificates, so downloading here directly can fail. <a href="{{ url_for('app_detail', lang=lang, slug='aquafox-ja') }}">Aquafox</a> handles it fine. Failing that, fetch the file on a modern machine and copy it over.</div>
+    </div>
+    <p>
+      <strong>This is an unofficial app.</strong> It has nothing to do with YouTube or Google. Please check YouTube's terms of service before using it.
+    </p>
+
+    <h2>Changelog</h2>
+    <ul>
+      {% with entries=app.changelog, key='note_en' %}{% include "partials/changelog_items.html" %}{% endwith %}
+    </ul>
+
+    <h2>Requirements</h2>
+    <ul>
+      <li>A G4 or later. It won't run on a G3, because the player needs AltiVec.</li>
+      <li>Mac OS X 10.4 Tiger</li>
+      <li>An internet connection</li>
+      <li><strong>Tested on:</strong> iBook G4 (1.2GHz, 10.4.11). A pre-release version (0.2) also worked fine on a PowerBook G4.</li>
+      <li><strong>Not tested yet:</strong> G5, and Mac OS X 10.5 Leopard. If you try either one, <a href="{{ url_for('feedback', lang=lang) }}">let me know</a> how it went.</li>
+    </ul>
+
+    <h2>Install and use</h2>
+    <ol>
+      <li>Open the dmg, drag PPCTube to your Applications folder, and open it.</li>
+      <li>Type something in the search field and press Return. You get 10 videos at a time; Next 10 loads more.</li>
+      <li>Double-click a video to play it.</li>
+    </ol>
+    <p>
+      <strong>Be patient with the first one.</strong> The first video can take up to 2 minutes to start. After that it's
+      usually about 20 seconds. Every now and then YouTube changes its player and you get one more slow start.
+    </p>
+    <ul>
+      <li><strong>Keys:</strong> Space to pause, left and right arrows to skip 10 seconds, F for full screen.</li>
+      <li><strong>Bookmarks:</strong> select a video, then use the + button to add the video or its channel.</li>
+      <li><strong>List too narrow?</strong> Drag the divider between the list and the video.</li>
+    </ul>
+
+    <h2>If videos stop playing</h2>
+    <p>
+      It'll happen sooner or later, because YouTube keeps changing. When a video fails, PPCTube looks for a newer version
+      of the part that reads YouTube (yt-dlp) and offers to install it. Click Update and give it a few minutes. You can
+      also do it yourself with PPCTube &gt; Update YouTube Components&hellip;, and if the new one is worse, Revert to
+      Built-in Components puts the old one back.
+    </p>
+    <p>
+      Still stuck? Tell me with the form below. The Mac model and the message at the bottom of the window help a lot.
+    </p>
+
+    <h2>Remove</h2>
+    <p>
+      Drag PPCTube to the Trash. To clear your bookmarks and history too, open the Library folder in your home folder and
+      trash the PPCTube folder in Application Support, and the one in Caches.
+    </p>
+
+    <p class="credit">
+      Freeware under the MIT License, provided as-is with no warranty. It includes FFmpeg (LGPL), Python, yt-dlp, QuickJS, OpenSSL and others; their licenses are in PPCTube &gt; Licenses. YouTube is a trademark of Google LLC.
+    </p>
+    </div>
+
+    <div id="panel-tech" class="tab-panel">
+    <p>
+      There are three parts: a Cocoa window in Objective-C, a Python 3.12 process that sits in the background and talks to YouTube, and a playback engine in C.
+    </p>
+
+    <h3>Finding the video</h3>
+    <p>
+      That's yt-dlp's job. YouTube also wants you to run some of its JavaScript, so QuickJS is in there too. That's where the wait on the first video comes from: a G4 needs over a minute and a half to chew through YouTube's player code. The result is cached, so the next video skips that step.
+    </p>
+    <p>
+      Python stays running because starting it over for every search was painfully slow.
+    </p>
+
+    <h3>Getting it past Tiger's old TLS</h3>
+    <p>
+      Tiger's own networking can't talk to YouTube's servers anymore. So the Python side does the HTTPS with a modern OpenSSL and hands the video to the player over plain HTTP, inside the Mac only.
+    </p>
+
+    <h3>Playing it</h3>
+    <p>
+      Decoding is FFmpeg 4.4.5 with AltiVec, drawing is OpenGL, sound is CoreAudio. The sound acts as the clock, and the picture follows it.
+    </p>
+    <div class="tech-note">
+      <strong>QuickTime was the easy way, and it ran too hot.</strong> The first version let QuickTime play the video. It worked, but the iBook used about 79% of its CPU at 360p and got really hot. With FFmpeg the same thing takes about 53%, or 38% at 240p. That's the whole reason the app has its own player.
+    </div>
+
+    <h3>Updating yt-dlp safely</h3>
+    <p>
+      New versions come straight from PyPI. The app checks the SHA-256, then tries a real search and a real video in a separate process. It only switches over if that works, and the built-in copy is always kept.
+    </p>
+    <p class="credit">
+      Everything is on <a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>, build notes included.
+    </p>
+    </div>
+  </div>
+  {% else %}
+  <div class="tabs">
+    <input type="radio" name="tabset" id="tab-overview" class="tab-input" checked>
+    <label for="tab-overview" class="tab-label">概要</label>
+    <input type="radio" name="tabset" id="tab-tech" class="tab-input">
+    <label for="tab-tech" class="tab-label">技術情報</label>
+
+    <div id="panel-overview" class="tab-panel">
+    <p>
+      PowerPC Mac用の小さなYouTubeプレーヤーです。ブラウザは使いません。検索して、ダブルクリックしたら始まります。
+      画質は360pまでですが、うちのiBook G4では滑らかに動いています。
+    </p>
+    <ul>
+      <li>必要なものは全部アプリの中に入れました。QuickTime ProもVLCもPythonも要りません。</li>
+      <li>本体が熱くなるときは「240p 省エネ」に切り替えられます。</li>
+      <li>全画面、早送り・巻き戻し、音量、一覧のサムネイル。</li>
+      <li>動画とチャンネルのブックマーク、検索履歴、視聴履歴。Googleアカウントは使わず、記録は自分のMacの中だけに残ります。</li>
+      <li>日本語と英語に対応。OSの言語に合わせて切り替わります。</li>
+    </ul>
+
+    <div class="screenshot-gallery screenshot-gallery--wide">
+      <div class="screenshot-item">
+        <img src="{{ url_for('static', filename='img/ppctube/main.png') }}" width="980" height="502" alt="PPCTubeでBig Buck Bunnyを再生しているところ。左に視聴履歴が並んでいる">
+        <p class="screenshot-caption">iBook G4で再生中（英語表示）。映像: <em>Big Buck Bunny</em> &copy; Blender Foundation、<a href="https://creativecommons.org/licenses/by/3.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 3.0</a></p>
+      </div>
+    </div>
+
+    <div class="download-box">
+      <a class="download-button" href="{{ url_for('download', lang=lang, slug=app.slug) }}">{{ app.filename }} をダウンロード</a>
+      <div class="meta">約17MB</div>
+      <div class="meta">これまでのダウンロード数: {{ download_count }}</div>
+      {% if updated_at %}<div class="meta">最終更新日: {{ updated_at }}（v{{ app.version }}）</div>{% endif %}
+      <div class="meta"><a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">GitHubでソースコードを見る</a>{% for f in app.extras %} / <a href="{{ url_for('download', lang=lang, slug=app.slug, variant=f.key) }}">{{ f.label }}</a>{% endfor %}</div>
+      <div class="meta">※ Tiger標準のSafariは今のHTTPS証明書を検証できず、ここから直接ダウンロードできないことがあります。<a href="{{ url_for('app_detail', lang=lang, slug='aquafox-ja') }}">Aquafox</a>なら大丈夫です。難しいときは、新しいMacなどで取ってからコピーしてください。</div>
+    </div>
+    <p>
+      <strong>非公式アプリです。</strong>YouTubeやGoogleとは関係ありません。お使いになる前に、YouTubeの利用規約もご確認ください。
+    </p>
+
+    <h2>更新履歴</h2>
+    <ul>
+      {% with entries=app.changelog, key='note' %}{% include "partials/changelog_items.html" %}{% endwith %}
+    </ul>
+
+    <h2>動作環境</h2>
+    <ul>
+      <li>G4以降のPowerPC Mac。再生にAltiVecを使うので、G3では動きません。</li>
+      <li>Mac OS X 10.4 Tiger</li>
+      <li>インターネット接続</li>
+      <li><strong>確認済み:</strong> iBook G4（1.2GHz、10.4.11）。PowerBook G4でも、公開前の版（0.2）で問題なく動きました。</li>
+      <li><strong>未確認:</strong> G5と、Mac OS X 10.5 Leopard。試した方がいたら、<a href="{{ url_for('feedback', lang=lang) }}">どうだったか教えてください</a>。</li>
+    </ul>
+
+    <h2>インストールと使い方</h2>
+    <ol>
+      <li>dmgを開いて、PPCTubeを「アプリケーション」フォルダにドラッグし、開きます。</li>
+      <li>検索欄に言葉を入れてReturn。10件ずつ出ます。続きは「次の10件」で。</li>
+      <li>見たい動画をダブルクリックします。</li>
+    </ol>
+    <p>
+      <strong>最初の1本だけは、気長に待ってください。</strong>始まるまで2分ほどかかることがあります。
+      その後はだいたい20秒くらいです。YouTube側のプレーヤーが新しくなると、また1回だけ遅くなります。
+    </p>
+    <ul>
+      <li><strong>キー操作:</strong> スペースで一時停止、左右の矢印で10秒移動、Fで全画面。</li>
+      <li><strong>ブックマーク:</strong> 動画を選んで「＋」を押すと、その動画かチャンネルを登録できます。</li>
+      <li><strong>一覧が狭いとき:</strong> 一覧と映像の境目をドラッグすると幅が変わります。</li>
+    </ul>
+
+    <h2>再生できなくなったら</h2>
+    <p>
+      YouTubeの仕様はよく変わるので、いつかは起きると思います。再生に失敗すると、YouTubeを読み取る部品（yt-dlp）の新しい版を探して、
+      あれば更新するか聞いてきます。「更新」を押して数分待ってください。PPCTubeメニューの「YouTubeを読み取る部品を更新…」から自分で調べることもできます。
+      かえって調子が悪くなったら「内蔵の版に戻す」で元どおりです。
+    </p>
+    <p>
+      それでもだめなら、下のフォームから教えてください。機種と、ウインドウの下に出ている文も書いてもらえると助かります。
+    </p>
+
+    <h2>削除するには</h2>
+    <p>
+      PPCTubeをゴミ箱に入れます。ブックマークと履歴も消すなら、ホームの「ライブラリ」フォルダを開き、「Application Support」と「Caches」の中にあるPPCTubeフォルダも捨ててください。
+    </p>
+
+    <p class="credit">
+      MITライセンスのフリーウェアです。現状のまま、無保証で提供します。FFmpeg（LGPL）、Python、yt-dlp、QuickJS、OpenSSLなどを使っています。それぞれのライセンスはPPCTubeメニューの「ライセンス」にあります。YouTubeはGoogle LLCの商標です。
+    </p>
+    </div>
+
+    <div id="panel-tech" class="tab-panel">
+    <p>
+      中身は3つに分かれています。Objective-C で書いた Cocoa の画面、裏で動きっぱなしの Python 3.12、それと C で書いた再生エンジンです。
+    </p>
+
+    <h3>動画を探すところ</h3>
+    <p>
+      ここは yt-dlp に任せています。YouTubeは JavaScript も実行しないと動画を渡してくれないので、QuickJS も入れました。最初の1本が遅いのはこのせいで、G4だとYouTubeのプレーヤーを読み解くのに1分半以上かかるんです。結果は取っておくので、次からはそこを飛ばせます。
+    </p>
+    <p>
+      Python を動かしっぱなしにしているのは、検索のたびに起動し直すと遅すぎたからです。
+    </p>
+
+    <h3>Tigerの古い通信を避ける</h3>
+    <p>
+      Tigerに付いてくる通信機能では、もうYouTubeのサーバーとつながりません。そこで HTTPS は Python 側が新しい OpenSSL で受け持って、再生エンジンにはMacの中だけの HTTP で渡しています。
+    </p>
+
+    <h3>再生するところ</h3>
+    <p>
+      展開は AltiVec を効かせた FFmpeg 4.4.5、表示は OpenGL、音は CoreAudio です。音を時計代わりにして、映像をそれに合わせています。
+    </p>
+    <div class="tech-note">
+      <strong>QuickTimeで再生したら、熱すぎました。</strong>最初は QuickTime に任せていて、見られることは見られたんです。ただ360pで iBook のCPUを79%くらい使って、本体がかなり熱くなる。FFmpeg に替えたら同じ360pで53%くらい、240pなら38%くらいまで下がりました。再生エンジンを自前で持っているのは、ほぼこれが理由です。
+    </div>
+
+    <h3>yt-dlpの更新で壊さないために</h3>
+    <p>
+      新しい版は PyPI から直接もらいます。SHA-256 を照合して、別のプロセスで実際に検索と動画の読み取りを試し、うまくいったときだけ切り替えます。内蔵の版はいつも残してあります。
+    </p>
+    <p class="credit">
+      ソースもビルドの手順も <a href="{{ app.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a> に置いてあります。
+    </p>
+    </div>
+  </div>
+  {% endif %}
+
+  {% include "partials/feedback_form.html" %}
+
+{% endblock %}
