@@ -808,20 +808,25 @@ APPS = [
         "tags": ["PowerPC"],
         "name": "PPCTube",
         "name_en": "PPCTube",
-        "tagline": "PowerPC MacのためのYouTubeプレーヤー(非公式)。検索してダブルクリックするだけ。ブラウザもVLCも要らず、iBook G4でも360pで滑らかに見られる",
-        "tagline_en": "An unofficial YouTube player for PowerPC Macs. Search, double-click, watch. No browser or VLC needed, and 360p plays smoothly on an iBook G4.",
+        "tagline": "PowerPC MacのためのYouTubeプレーヤー(非公式)。検索してダブルクリックするだけ。ブラウザもVLCも要らず、iBook G4でも滑らかに見られる。G5なら720pも",
+        "tagline_en": "An unofficial YouTube player for PowerPC Macs. Search, double-click, watch. No browser or VLC needed, and it plays smoothly even on an iBook G4. A G5 can do 720p.",
         "platform": "PowerPC Mac (Tiger・G4以降) 向け",
         "platform_en": "For PowerPC Macs (Tiger, G4 or later)",
         "filename": "PPCTube.dmg",
         "extras": [
             {"key": "src", "filename": "PPCTube-src.tar.gz", "label": "ソース一式(FFmpegとQuickJSを含む、約10MB)", "label_en": "Full source archive (with FFmpeg and QuickJS, about 10 MB)"},
         ],
-        "version": "0.5",
+        "version": "0.6",
         "github_url": "https://github.com/watermark-hd/PPCTube",
         "category": "app",
         "comment": "PowerPC Macでも、そこそこサクサクYouTubeを見たい。画質は落ちてもいいから。それだけの理由で作り始めました。ブラウザだとiBook G4には重すぎたし、途中までは本体がかなり熱くなって困ったんですが、今は普通に見られます。夢のようです。",
         "comment_en": "I just wanted to watch YouTube on a PowerPC Mac without it crawling. Lower quality was fine. That's really how this started. A browser was too heavy for my iBook G4, and for a while my own app made it run really hot too. Now it just plays. Feels like a dream, honestly.",
         "changelog": [
+            {
+                "date": "2026-12-26",
+                "note": "0.6: 480pと720pを選べるようになりました。720pはG5向けで、G4なら480pがおすすめです。選んだ画質がない動画は、1つ下の画質で再生して知らせます。映像の展開も1割ほど軽くなりました。iMac G5で動作を確認しています",
+                "note_en": "0.6: You can now pick 480p or 720p. 720p is meant for a G5; on a G4, go with 480p. If a video doesn't come in the quality you picked, it plays the next one down and tells you. Decoding is about 10% lighter too. Tested on an iMac G5.",
+            },
             {
                 "date": "2026-12-25",
                 "note": "0.5: 初公開。検索、360pと240pの再生、全画面、ブックマーク、検索履歴と視聴履歴に対応しています。YouTube側の変更で再生できなくなったときは、読み取り用の部品(yt-dlp)をアプリの中から更新できます",

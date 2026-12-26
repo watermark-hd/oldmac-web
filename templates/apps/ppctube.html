@@ -26,11 +26,11 @@
     <div id="panel-overview" class="tab-panel">
     <p>
       A small YouTube player for PowerPC Macs. No browser involved: type a search, double-click a video, watch it.
-      It's 360p, not HD, but on my iBook G4 it plays smoothly.
+      It plays smoothly on my iBook G4, and the iMac G5 handles 720p with room to spare.
     </p>
     <ul>
       <li>Everything is in the app. No QuickTime Pro, VLC or Python to install first.</li>
-      <li>If your Mac runs hot, switch to 240p Low Power.</li>
+      <li>240p, 360p, 480p and 720p. A G4 is happy up to 480p; 720p is for a G5. If your Mac runs hot, go down to 240p Low Power.</li>
       <li>Full screen, seeking, volume, and thumbnails in the list.</li>
       <li>Bookmarks for videos and channels, plus your search and viewing history. No Google account; it all stays on your Mac.</li>
       <li>English and Japanese, following your system language.</li>
@@ -65,8 +65,8 @@
       <li>A G4 or later. It won't run on a G3, because the player needs AltiVec.</li>
       <li>Mac OS X 10.4 Tiger</li>
       <li>An internet connection</li>
-      <li><strong>Tested on:</strong> iBook G4 (1.2GHz, 10.4.11) and PowerBook G4. It runs nicely on both.</li>
-      <li><strong>Not tested yet:</strong> G5, and Mac OS X 10.5 Leopard. If you try either one, <a href="{{ url_for('feedback', lang=lang) }}">let me know</a> how it went.</li>
+      <li><strong>Tested on:</strong> iBook G4 (1.2GHz, 10.4.11), PowerBook G4 (with 0.5) and iMac G5 (1.8GHz, 1GB). It runs nicely on all three, and 720p is fine on the G5.</li>
+      <li><strong>Not tested yet:</strong> Mac OS X 10.5 Leopard. If you try it, <a href="{{ url_for('feedback', lang=lang) }}">let me know</a> how it went.</li>
     </ul>
 
     <h2>Install and use</h2>
@@ -132,6 +132,9 @@
     <div class="tech-note">
       <strong>QuickTime was the easy way, and it ran too hot.</strong> The first version let QuickTime play the video. It worked, but the iBook used about 79% of its CPU at 360p and got really hot. With FFmpeg the same thing takes about 53%, or 38% at 240p. That's the whole reason the app has its own player.
     </div>
+    <p>
+      At 480p the iBook sits around 65%. At 720p it's pinned at 100% and only draws about 20 of the 30 frames each second, though the sound never breaks up. The 1.8GHz iMac G5 plays 720p at a bit over 60%.
+    </p>
 
     <h3>Updating yt-dlp safely</h3>
     <p>
@@ -152,11 +155,11 @@
     <div id="panel-overview" class="tab-panel">
     <p>
       PowerPC Mac用の小さなYouTubeプレーヤーです。ブラウザは使いません。検索して、ダブルクリックしたら始まります。
-      画質は360pまでですが、うちのiBook G4では滑らかに動いています。
+      うちのiBook G4でも滑らかに動きますし、iMac G5なら720pでも余裕があります。
     </p>
     <ul>
       <li>必要なものは全部アプリの中に入れました。QuickTime ProもVLCもPythonも要りません。</li>
-      <li>本体が熱くなるときは「240p 省エネ」に切り替えられます。</li>
+      <li>画質は240p、360p、480p、720p。G4は480pまで、720pはG5向けです。本体が熱くなるときは「240p 省エネ」に下げてください。</li>
       <li>全画面、早送り・巻き戻し、音量、一覧のサムネイル。</li>
       <li>動画とチャンネルのブックマーク、検索履歴、視聴履歴。Googleアカウントは使わず、記録は自分のMacの中だけに残ります。</li>
       <li>日本語と英語に対応。OSの言語に合わせて切り替わります。</li>
@@ -191,8 +194,8 @@
       <li>G4以降のPowerPC Mac。再生にAltiVecを使うので、G3では動きません。</li>
       <li>Mac OS X 10.4 Tiger</li>
       <li>インターネット接続</li>
-      <li><strong>確認済み:</strong> iBook G4（1.2GHz、10.4.11）とPowerBook G4。どちらも快調に動いています。</li>
-      <li><strong>未確認:</strong> G5と、Mac OS X 10.5 Leopard。試した方がいたら、<a href="{{ url_for('feedback', lang=lang) }}">どうだったか教えてください</a>。</li>
+      <li><strong>確認済み:</strong> iBook G4（1.2GHz、10.4.11）、PowerBook G4（0.5で確認）、iMac G5（1.8GHz、メモリ1GB）。どれも快調で、G5は720pも問題ありません。</li>
+      <li><strong>未確認:</strong> Mac OS X 10.5 Leopard。試した方がいたら、<a href="{{ url_for('feedback', lang=lang) }}">どうだったか教えてください</a>。</li>
     </ul>
 
     <h2>インストールと使い方</h2>
@@ -256,6 +259,9 @@
     <div class="tech-note">
       <strong>QuickTimeで再生したら、熱すぎました。</strong>最初は QuickTime に任せていて、見られることは見られたんです。ただ360pで iBook のCPUを79%くらい使って、本体がかなり熱くなる。FFmpeg に替えたら同じ360pで53%くらい、240pなら38%くらいまで下がりました。再生エンジンを自前で持っているのは、ほぼこれが理由です。
     </div>
+    <p>
+      480pだと iBook で65%くらい。720pでは100%に張り付いて、1秒30コマのうち20コマくらいしか描けていません。それでも音は途切れないので、意外と気づかないんですけどね。iMac G5（1.8GHz）なら720pで6割ちょっとです。
+    </p>
 
     <h3>yt-dlpの更新で壊さないために</h3>
     <p>
